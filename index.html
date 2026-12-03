@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Musée virtuel des réussites de l'Humanité, 2006 → 2046. Visite 3D ou visite accessible.">
+  <title>Musée des réussites de l'Humanité — 2046</title>
+</head>
+<body>
+  <a class="skip" href="#main" id="skip">Aller au contenu</a>
+  <header class="top">
+    <a class="brand" href="#/" id="brand">Musée <span>2006 → 2046</span></a>
+    <nav aria-label="Mode de visite" class="modes">
+      <a id="mode-3d" href="#/3d/hall">Visite 3D</a>
+      <a id="mode-texte" href="#/texte/hall">Visite accessible</a>
+    </nav>
+  </header>
+  <p id="notice" class="notice" role="status" hidden></p>
+  <div id="stage" class="stage" hidden><canvas id="museum" aria-hidden="true"></canvas></div>
+  <main id="main" tabindex="-1"></main>
+  <div id="announcer" class="sr-only" aria-live="polite"></div>
+
+  <dialog id="fiche" aria-labelledby="fiche-title">
+    <h2 id="fiche-title"></h2>
+    <p id="fiche-meta" class="meta"></p>
+    <div id="fiche-body"></div>
+    <button type="button" id="fiche-close">Fermer la fiche</button>
+  </dialog>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

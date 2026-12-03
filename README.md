@@ -38,3 +38,14 @@ git push -u origin defi/<nom>-page
 
 `.claude/skills/` contient les skills chargés automatiquement par Claude Code et par la relecture des PR :
 `web-accessibility` (prioritaire), `frontend-design`, `uxkin-*`, `design-ux-copy`, `design-design-critique`.
+
+## Lancer le musée
+
+```bash
+npm install
+npm run dev      # http://localhost:5173  (#/3d/hall ou #/texte/hall)
+npm run build    # site statique dans dist/
+```
+
+- Contenu des œuvres : `content/exhibits.json` (schéma dans `content/README.md`).
+- Brancher un défi (porte dans le hall) : `defis/README.md`.

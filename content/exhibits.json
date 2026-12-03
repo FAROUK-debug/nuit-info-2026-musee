@@ -1,0 +1,56 @@
+{
+  "museum": {
+    "title": "Musée des réussites de l'Humanité",
+    "subtitle": "2006 → 2046",
+    "story": "Nous sommes en 2046. Une IA vous a envoyé ici pour sauver la mémoire des réussites humaines avant qu'elle ne s'efface. Chaque salle garde vingt ans de souvenirs : visitez-les, lisez-les, transmettez-les."
+  },
+  "rooms": [
+    { "id": "hall", "title": "Le hall", "period": "2046", "intro": "Point de départ de la visite. Choisissez une salle ou franchissez une des portes des défis." },
+    { "id": "2006-2015", "title": "Salle 1 — Les années de la connexion", "period": "2006–2015", "intro": "Le monde se met en réseau et la biologie apprend à lire et à corriger le vivant." },
+    { "id": "2016-2025", "title": "Salle 2 — Les années des grands regards", "period": "2016–2025", "intro": "L'IA résout de vieux problèmes de science et nos télescopes remontent le temps." },
+    { "id": "2026-2035", "title": "Salle 3 — Les années de la réparation", "period": "2026–2035", "intro": "Anticipation : ce que l'Humanité pourrait réussir pendant cette décennie." },
+    { "id": "2036-2046", "title": "Salle 4 — Les années de la mémoire", "period": "2036–2046", "intro": "Anticipation : les réussites racontées par le musée de 2046." },
+    { "id": "temporaire", "title": "Salle temporaire", "period": "Exposition du moment", "intro": "Une exposition qui change : souvenirs proposés par les visiteurs et les équipes." }
+  ],
+  "exhibits": [
+    {
+      "id": "crispr-cas9",
+      "room": "2006-2015",
+      "year": 2012,
+      "title": "CRISPR-Cas9, les ciseaux génétiques",
+      "short": "Emmanuelle Charpentier et Jennifer Doudna montrent qu'on peut couper l'ADN à un endroit choisi.",
+      "long": "En juin 2012, Emmanuelle Charpentier et Jennifer Doudna publient dans la revue Science un outil simple pour couper l'ADN à un endroit précis : CRISPR-Cas9. Il vient d'un système de défense des bactéries contre les virus. Huit ans plus tard, elles reçoivent le prix Nobel de chimie. L'outil sert aujourd'hui à la recherche sur les maladies génétiques et à l'agriculture, et pose des questions éthiques sur la modification du vivant.",
+      "image": null,
+      "model": null,
+      "alt": "",
+      "source": { "label": "Jinek et al., Science, 2012", "url": "https://doi.org/10.1126/science.1225829" },
+      "fiction": false
+    },
+    {
+      "id": "jwst-premieres-images",
+      "room": "2016-2025",
+      "year": 2022,
+      "title": "Les premières images du télescope James Webb",
+      "short": "Le télescope spatial James Webb dévoile ses premières images de l'Univers lointain.",
+      "long": "Lancé le 25 décembre 2021, le télescope spatial James Webb (NASA, ESA et Agence spatiale canadienne) publie ses premières images le 12 juillet 2022. Il observe en infrarouge et voit des galaxies formées quelques centaines de millions d'années après le Big Bang. C'est le plus grand télescope jamais envoyé dans l'espace, fruit de plus de vingt ans de travail de milliers de personnes.",
+      "image": null,
+      "model": null,
+      "alt": "",
+      "source": { "label": "NASA, premières images de Webb, 12 juillet 2022", "url": "https://science.nasa.gov/mission/webb/" },
+      "fiction": false
+    },
+    {
+      "id": "memoire-commune",
+      "room": "2036-2046",
+      "year": 2046,
+      "title": "La mémoire commune",
+      "short": "Anticipation : une archive ouverte où chacun peut lire et vérifier les réussites de l'Humanité.",
+      "long": "Récit d'anticipation du musée. En 2046, les souvenirs numériques s'effacent faute d'avoir été entretenus. Une archive ouverte, accessible à toutes et à tous, en texte comme en 3D, rassemble les réussites humaines avec leurs sources pour qu'on puisse les vérifier. Ce musée en est le premier prototype.",
+      "image": null,
+      "model": null,
+      "alt": "",
+      "source": { "label": "Récit d'anticipation de l'équipe (fiction)", "url": null },
+      "fiction": true
+    }
+  ]
+}
