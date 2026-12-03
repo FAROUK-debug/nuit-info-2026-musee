@@ -1,6 +1,6 @@
 # DocAgent (Quicky Prime)
 
-Équipe : B (Ahmed, Achref)
+Équipe : B (Ahmed, Achref, Dali)
 
 Assistant documentaire IA : soumettre/importer un texte, corriger, reformuler, détecter incohérences, synthèse structurée, aperçu des modifs avant validation, export. Multi-agents encouragé.
 

@@ -7,9 +7,9 @@ Un musée virtuel en 3D, **ouvert et accessible à tous** : visite 3D (Three.js)
 
 | Équipe | Membres | Travail | Dossier |
 |---|---|---|---|
-| A — Musée | Farouk (lead), Linda | Défi national : le musée | racine (`src/`, `content/`) |
-| B | Ahmed (sub-lead), Achref | Info ou intox ? · DocAgent · déploiement | `defis/info-ou-intox`, `defis/docagent` |
-| C | Ali (sub-lead), Chaima, Bochra, Eya, Dali | IA qu'à demander (serveur MCP) | `defis/mcp` |
+| A — Musée | Farouk (lead), Linda, Eya | Défi national : le musée | racine (`src/`, `content/`) |
+| B | Ahmed (sub-lead), Achref, Dali | Info ou intox ? · DocAgent · Description Produit Caméléon · déploiement | `defis/info-ou-intox`, `defis/docagent`, `defis/cameleon` |
+| C | Ali (sub-lead), Chaima, Bochra | IA qu'à demander (serveur MCP) · Cyber Escape Challenge | `defis/mcp`, `defis/cyber-escape` |
 
 ## Règles (à lire avant de coder)
 
