@@ -277,8 +277,270 @@ def tablets(acc):
     for _ in range(40):
         add('ico_sphere', dot, subdivisions=1, radius=0.018, location=(random.uniform(-0.9, 0.9), random.uniform(-0.3, 0.6), random.uniform(0.6, 2.2)))
 
+# ---------- motifs des réussites peu connues (ajoutées pour la mascotte, équipe C) ----------
+def scaled(kind, m, loc, scale, rot=(0, 0, 0), **kw):
+    o = add(kind, m, location=loc, **kw)
+    o.scale, o.rotation_euler = scale, tuple(math.radians(r) for r in rot)
+    return o
+
+def m_pesa(acc):
+    body = mat(rgb('2b2f36'), 0.4)
+    scaled('cube', body, (-0.35, 0, 1.0), (0.22, 0.08, 0.42), (0, 0, 10))
+    scaled('cube', mat(acc, 0.2, emit=3), (-0.33, -0.09, 1.2), (0.16, 0.005, 0.12), (0, 0, 10))
+    key = mat(rgb('bdb5a6'), 0.5)
+    for i in range(3):
+        for j in range(4):
+            scaled('cube', key, (-0.45 + i * 0.1, -0.1, 0.92 - j * 0.08), (0.03, 0.01, 0.025), (0, 0, 10))
+    gold = mat(rgb('e3b04b'), 0.25, metal=1)
+    for k in range(6):  # coins flying out of the phone
+        c = add('cylinder', gold, vertices=24, radius=0.12, depth=0.025, location=(-0.05 + k * 0.17, -0.05, 1.45 + math.sin(k * 0.6) * 0.3))
+        c.rotation_euler = (math.radians(70 + k * 8), math.radians(k * 15), 0)
+
+def svalbard(acc):
+    snow = mat(rgb('eef3f7'), 0.8)
+    m = add('cone', snow, vertices=7, radius1=1.15, radius2=0.1, depth=1.5, location=(0, 0.35, 1.05)); bumpy(m, 0.12)
+    scaled('cube', mat(rgb('6b7480'), 0.4, metal=0.8), (0, -0.4, 0.75), (0.28, 0.25, 0.4))
+    scaled('cube', mat(acc, 0.3, emit=5), (0, -0.66, 0.75), (0.2, 0.005, 0.32))
+    seed = mat(rgb('d9a441'), 0.5)
+    random.seed(31)
+    for _ in range(12):
+        s = add('uv_sphere', seed, segments=10, ring_count=6, radius=0.05, location=(random.uniform(-0.8, 0.8), -0.95, 0.34))
+        s.scale = (1, 0.6, 0.6)
+
+def raspberry(acc):
+    tilt = (60, 0, 0)
+    scaled('cube', mat(rgb('2f8a4a'), 0.5), (0, 0, 1.15), (0.85, 0.55, 0.025), tilt)
+    for x, y, s in ((-0.2, 0.05, 0.18), (0.25, -0.15, 0.12)):
+        c = scaled('cube', mat(rgb('1a1a1a'), 0.3), (x, -0.05 + y * 0.5, 1.15 + y * 0.87), (s, s, 0.03), tilt)
+    pin = mat(rgb('e3b04b'), 0.2, metal=1)
+    for i in range(14):
+        scaled('cube', pin, (-0.7 + i * 0.1, -0.22, 1.55), (0.015, 0.015, 0.06), tilt)
+    for k in range(2):
+        scaled('cube', mat(rgb('c9ced4'), 0.2, metal=1), (0.75, 0.05 - k * 0.15, 0.92 + k * 0.26), (0.12, 0.1, 0.07), tilt)
+    add('ico_sphere', mat(acc, emit=6), subdivisions=1, radius=0.04, location=(-0.6, -0.3, 0.88))
+
+def foldscope(acc):
+    paper = mat(rgb('f1ead8'), 0.7)
+    scaled('cube', paper, (-0.25, 0, 1.2), (0.45, 0.02, 0.3), (0, 0, 8))
+    scaled('cube', paper, (0.3, -0.1, 1.2), (0.25, 0.02, 0.3), (0, 0, 40))
+    scaled('cube', mat(acc, 0.5), (-0.25, -0.025, 1.2), (0.42, 0.005, 0.02), (0, 0, 8))
+    add('uv_sphere', mat(rgb('dff3ff'), 0.02, glass=1), segments=24, ring_count=12, radius=0.07, location=(-0.25, -0.06, 1.3))
+    rod((-0.25, -0.1, 1.3), (-0.25, -1.4, 1.5), 0.02, mat(rgb('fff1c0'), emit=8))
+    random.seed(37)
+    cell = mat(acc, 0.4, emit=2)
+    for _ in range(7):
+        add('ico_sphere', cell, subdivisions=2, radius=random.uniform(0.04, 0.09), location=(random.uniform(-0.9, 0.9), 0.4, random.uniform(1.6, 2.1)))
+
+def future_library(acc):
+    random.seed(41)
+    for k in range(11):
+        a = k / 11 * math.tau
+        x, y = math.cos(a) * 0.95, math.sin(a) * 0.65 + 0.15
+        add('cylinder', mat(rgb('6b4a2b'), 0.8), vertices=6, radius=0.03, depth=0.25, location=(x, y, 0.42))
+        add('cone', mat(rgb('3f8a4f'), 0.7), vertices=7, radius1=0.16, radius2=0, depth=random.uniform(0.45, 0.7), location=(x, y, 0.78))
+    scaled('cube', mat(acc, 0.5), (0, -0.1, 0.95), (0.3, 0.42, 0.07), (70, 0, 15))
+    scaled('cube', mat(rgb('f1ead8'), 0.6), (0.02, -0.12, 0.95), (0.28, 0.4, 0.06), (70, 0, 15))
+    scaled('cube', mat(rgb('e3b04b'), 0.2, metal=1, emit=1), (0, -0.14, 0.95), (0.05, 0.43, 0.08), (70, 0, 15))
+
+def upi(acc):
+    scaled('cube', mat(rgb('22262c'), 0.3), (-0.35, 0, 1.15), (0.25, 0.03, 0.5), (0, 0, 18))
+    scaled('cube', mat(rgb('ffffff'), 0.4, emit=1), (-0.34, -0.035, 1.18), (0.21, 0.005, 0.42), (0, 0, 18))
+    random.seed(43)
+    black = mat(rgb('111111'), 0.5)
+    for i in range(7):
+        for j in range(7):
+            if random.random() < 0.5 or (i in (0, 6) and j in (0, 6)):
+                scaled('cube', black, (0.35 + (i - 3) * 0.07, -0.05, 1.25 + (j - 3) * 0.07), (0.033, 0.01, 0.033))
+    scaled('cube', mat(rgb('ffffff'), 0.4), (0.35, 0, 1.25), (0.28, 0.01, 0.28))
+    rod((-0.2, -0.08, 1.3), (0.1, -0.1, 1.27), 0.012, mat(acc, emit=8))
+    add('ico_sphere', mat(rgb('7fd99a'), emit=6), subdivisions=2, radius=0.08, location=(-0.32, -0.1, 0.95))
+
+def whanganui(acc):
+    water = mat(rgb('3d9fd6'), 0.1, emit=1.2)
+    for i in range(40):
+        t = i / 39
+        x = -1.15 + t * 2.3
+        s = scaled('cube', water, (x, math.sin(t * 7) * 0.35, 0.32), (0.07, 0.17, 0.01), (0, 0, math.degrees(math.cos(t * 7) * 0.6)))
+    hill = mat(rgb('3f7a4a'), 0.8)
+    for x, y, r in ((-0.6, 0.75, 0.45), (0.5, 0.8, 0.55)):
+        h = add('uv_sphere', hill, radius=r, location=(x, y, 0.3)); h.scale.z = 0.7
+    figure(0.25, -0.55, 0, mat(acc, 0.5, emit=1))
+
+def dart(acc):
+    rock = mat(rgb('7b746c'), 0.9)
+    big = add('ico_sphere', rock, subdivisions=4, radius=0.55, location=(0.35, 0.3, 1.25)); bumpy(big, 0.15)
+    small = add('ico_sphere', rock, subdivisions=3, radius=0.17, location=(-0.45, -0.1, 1.55)); bumpy(small, 0.06)
+    scaled('cube', mat(rgb('d9a441'), 0.3, metal=1), (-0.85, -0.3, 1.75), (0.07, 0.07, 0.07))
+    scaled('cube', mat(rgb('2a3a6a'), 0.3, metal=0.5), (-0.85, -0.3, 1.75), (0.32, 0.01, 0.05))
+    rod((-1.3, -0.45, 1.95), (-0.9, -0.31, 1.77), 0.01, mat(acc, emit=4))
+    add('ico_sphere', mat(rgb('fff1c0'), emit=25), subdivisions=2, radius=0.07, location=(-0.6, -0.17, 1.62))
+
+def scroll(acc):
+    o = scaled('cylinder', mat(rgb('1b1714'), 0.95), (0, 0, 0.75), (1, 1, 1), (0, 90, 15), vertices=24, radius=0.22, depth=1.6)
+    bumpy(o, 0.04)
+    purple = mat(rgb('9b4dd6'), 0.3, emit=7)
+    for k in range(8):  # the word « πορφύρας » glowing above the scroll
+        scaled('cube', purple, (-0.55 + k * 0.155, -0.2, 1.45 + math.sin(k) * 0.03), (0.05, 0.008, 0.07 + (k % 3) * 0.02))
+
+def brain_points(acc, seed, n, lobes, link=0.33):
+    random.seed(seed)
+    pts = []
+    for cx, cz, rx, ry, rz in lobes:
+        for _ in range(n):
+            v = Vector((random.gauss(0, 1), random.gauss(0, 1), random.gauss(0, 1))).normalized() * random.random() ** 0.4
+            pts.append(Vector((cx + v.x * rx, v.y * ry, cz + v.z * rz)))
+    dot, line = mat(acc, emit=7), mat(acc, emit=2.5)
+    for p in pts: add('ico_sphere', dot, subdivisions=1, radius=0.025, location=p)
+    for i, p in enumerate(pts):
+        for q in pts[i + 1:i + 6]:
+            if (p - q).length < link: rod(p, q, 0.005, line)
+
+def fly_brain(acc):
+    brain_points(acc, 47, 55, [(-0.45, 1.25, 0.38, 0.3, 0.32), (0.45, 1.25, 0.38, 0.3, 0.32), (0, 1.05, 0.25, 0.25, 0.2)])
+
+def mouse_brain(acc):
+    shell = add('uv_sphere', mat(rgb('cfd6de'), 0.4), segments=20, ring_count=12, radius=0.7, location=(0, 0, 1.2))
+    shell.scale = (1.3, 0.85, 0.7)
+    w = shell.modifiers.new('w', 'WIREFRAME'); w.thickness = 0.008
+    brain_points(acc, 53, 90, [(0, 1.2, 0.8, 0.5, 0.42)], link=0.25)
+
+def wooden_sat(acc):
+    wood = mat(rgb('a8743f'), 0.8)
+    add('cube', wood, location=(0, 0, 1.25)).scale = (0.22, 0.22, 0.22)
+    for z in (1.08, 1.25, 1.42):
+        scaled('cube', mat(rgb('7a5230'), 0.9), (0, -0.225, z), (0.22, 0.003, 0.012))
+    panel = mat(rgb('1f3b70'), 0.2, metal=0.6)
+    for side in (-1, 1):
+        scaled('cube', panel, (side * 0.62, 0, 1.25), (0.35, 0.01, 0.18))
+        rod((side * 0.22, 0, 1.25), (side * 0.28, 0, 1.25), 0.015, mat(rgb('c9ced4'), metal=1))
+    rod((0, 0, 1.47), (0.1, 0, 1.75), 0.01, mat(rgb('c9ced4'), metal=1))
+    add('ico_sphere', mat(rgb('2a6fb0'), 0.5, emit=0.6), subdivisions=3, radius=0.22, location=(-1.1, 1.4, 2.2))
+
+def whale(acc):
+    skin = mat(rgb('4a5260'), 0.6)
+    head = add('cube', skin, location=(-0.4, 0, 1.2)); head.scale = (0.45, 0.25, 0.28)
+    bpy.ops.object.modifier_add(type='BEVEL'); head.modifiers[-1].width = 0.12; head.modifiers[-1].segments = 3
+    body = add('uv_sphere', skin, radius=0.4, location=(0.35, 0, 1.15)); body.scale = (1.4, 0.6, 0.6)
+    tail = add('cone', skin, vertices=4, radius1=0.25, radius2=0, depth=0.4, location=(1.05, 0, 1.15)); tail.scale = (1, 0.15, 1); tail.rotation_euler = (0, math.radians(-90), 0)
+    glow = mat(acc, emit=5)
+    for k, r in enumerate((0.15, 0.27, 0.39)):
+        t = add('torus', glow, major_radius=r, minor_radius=0.012, location=(-1.0, -0.1, 1.25))
+        t.rotation_euler = (math.radians(90), 0, math.radians(80))
+
+def debris(acc):
+    joint, arm = mat(rgb('dcdfe3'), 0.3, metal=0.5), mat(rgb('efe8da'), 0.4)
+    pts = [(-1.0, 0.2, 0.4), (-0.85, 0, 1.2), (-0.3, -0.1, 1.55), (0.05, -0.1, 1.35)]
+    for p, q in zip(pts, pts[1:]): rod(p, q, 0.05, arm)
+    for p in pts: add('uv_sphere', joint, radius=0.08, location=p)
+    old = mat(rgb('8a8f96'), 0.7, metal=0.6)
+    sat = add('cube', old, location=(0.4, 0, 1.25)); sat.scale = (0.2, 0.2, 0.25); sat.rotation_euler = (0.3, 0.5, 0.2)
+    scaled('cube', mat(rgb('3a3f4a'), 0.5), (0.75, 0.1, 1.5), (0.3, 0.01, 0.12), (20, 0, 35))
+    random.seed(59)
+    for _ in range(8):
+        add('ico_sphere', old, subdivisions=1, radius=random.uniform(0.02, 0.05), location=(random.uniform(-0.2, 1.1), random.uniform(-0.2, 0.4), random.uniform(1.6, 2.1)))
+    add('ico_sphere', mat(acc, emit=6), subdivisions=1, radius=0.04, location=(0.05, -0.12, 1.35))
+
+def e_plane(acc):
+    white = mat(rgb('eef1f4'), 0.3)
+    yaw = -40  # three-quarter view, nose toward the camera's right
+    rad = math.radians(yaw)
+    def at(x, y, z): return (x * math.cos(rad) - y * math.sin(rad), x * math.sin(rad) + y * math.cos(rad), z)
+    f = add('cylinder', white, vertices=20, radius=0.14, depth=1.5, location=at(0, 0, 1.2)); f.rotation_euler = (0, math.radians(90), rad)
+    n = add('uv_sphere', white, radius=0.14, location=at(0.75, 0, 1.2)); n.scale = (1.6, 1, 1); n.rotation_euler = (0, 0, rad)
+    scaled('cube', white, at(0.05, 0, 1.22), (0.22, 1.0, 0.02), (0, 0, yaw))
+    scaled('cube', white, at(-0.68, 0, 1.42), (0.12, 0.015, 0.2), (0, 0, yaw))
+    scaled('cube', white, at(-0.68, 0, 1.25), (0.08, 0.32, 0.015), (0, 0, yaw))
+    win = mat(rgb('2a3a5a'), 0.1)
+    for i in range(6): add('uv_sphere', win, radius=0.035, location=at(0.45 - i * 0.16, -0.13, 1.27))
+    prop = mat(acc, 0.3, emit=2)
+    for side in (-1, 1):
+        add('cylinder', mat(rgb('9aa3ad'), 0.3, metal=1), vertices=12, radius=0.05, depth=0.25, location=at(0.25, side * 0.55, 1.2)).rotation_euler = (0, math.radians(90), rad)
+        d = add('cylinder', prop, vertices=24, radius=0.17, depth=0.01, location=at(0.39, side * 0.55, 1.2)); d.rotation_euler = (0, math.radians(90), rad)
+    bolt = mat(acc, emit=9)
+    z = [(0.1, 2.2), (-0.05, 1.95), (0.08, 1.95), (-0.08, 1.65)]
+    for p, q in zip(z, z[1:]): rod((p[0], -0.3, p[1]), (q[0], -0.3, q[1]), 0.025, bolt)
+
+def enzymes(acc):
+    glass = mat(rgb('cfe8ff'), 0.05, glass=1)
+    add('cylinder', glass, vertices=20, radius=0.22, depth=0.75, location=(-0.5, 0, 0.75))
+    add('cone', glass, vertices=20, radius1=0.22, radius2=0.08, depth=0.25, location=(-0.5, 0, 1.25))
+    add('cylinder', mat(acc, 0.4), vertices=20, radius=0.09, depth=0.08, location=(-0.5, 0, 1.41))
+    random.seed(61)
+    cube = mat(acc, 0.3, emit=3)
+    for k in range(18):
+        t = k / 17
+        c = add('cube', cube, location=(-0.2 + t * 1.2, random.uniform(-0.2, 0.2), 0.9 + t * 0.6 + random.uniform(-0.1, 0.1)))
+        c.scale = (0.05, 0.05, 0.05); c.rotation_euler = (random.random() * 3, random.random() * 3, 0)
+    add('ico_sphere', mat(rgb('f2e46f'), emit=4), subdivisions=2, radius=0.09, location=(-0.15, -0.1, 1.15))
+
+def library(acc):
+    wood = mat(rgb('6b4a2b'), 0.8)
+    for z in (0.55, 1.05, 1.55):
+        scaled('cube', wood, (0, 0.35, z), (1.0, 0.25, 0.03))
+    scaled('cube', wood, (0, 0.6, 1.1), (1.0, 0.02, 0.62))
+    random.seed(67)
+    dark, lit = mat(rgb('2a2320'), 0.9), mat(rgb('f28c6f'), 0.4, emit=3)
+    for z in (0.67, 1.17, 1.67):
+        for i in range(9):
+            s = add('cylinder', lit if random.random() < 0.6 else dark, vertices=10, radius=0.08, depth=0.45, location=(-0.85 + i * 0.21, 0.35, z))
+            s.rotation_euler = (math.radians(90), 0, 0)
+
+def coral(acc):
+    random.seed(71)
+    colors = ['f28c6f', 'f2b544', 'e86fb0', 'ff9a3c']
+    def branch(p, d, n, m):
+        if n == 0: return
+        q = p + d * random.uniform(0.18, 0.28)
+        rod(p, q, 0.025 + n * 0.008, m)
+        for _ in range(2):
+            nd = (d + Vector((random.uniform(-0.6, 0.6), random.uniform(-0.6, 0.6), random.uniform(0, 0.4)))).normalized()
+            branch(q, nd, n - 1, m)
+    for k, x in enumerate((-0.6, 0, 0.6)):
+        branch(Vector((x, 0, 0.3)), Vector((0, 0, 1)), 4, mat(rgb(colors[k]), 0.5, emit=1.2))
+    for k in range(5):
+        f = add('uv_sphere', mat(rgb(colors[(k + 1) % 4]), 0.3, emit=0.6), segments=12, ring_count=6, radius=0.06, location=(random.uniform(-0.9, 0.9), -0.4, random.uniform(1.2, 2.0)))
+        f.scale = (1.8, 0.6, 0.9)
+
+def river_rights(acc):
+    metal = mat(rgb('e3b04b'), 0.25, metal=1)
+    rod((0, 0, 0.3), (0, 0, 1.6), 0.03, metal)
+    rod((-0.75, 0, 1.6), (0.75, 0, 1.6), 0.025, metal)
+    for x in (-0.65, 0.65):
+        rod((x, 0, 1.6), (x, 0, 1.25), 0.006, metal)
+        scaled('cylinder', metal, (x, 0, 1.22), (1, 1, 1), vertices=24, radius=0.25, depth=0.03)
+    drop = add('uv_sphere', mat(rgb('3d9fd6'), 0.05, emit=2), radius=0.14, location=(-0.65, 0, 1.38)); drop.scale.z = 1.3
+    add('cone', mat(rgb('3d9fd6'), 0.05, emit=2), vertices=16, radius1=0.12, radius2=0, depth=0.2, location=(-0.65, 0, 1.6))
+    leaf = add('uv_sphere', mat(rgb('5fa35a'), 0.5, emit=0.8), radius=0.16, location=(0.65, -0.05, 1.42)); leaf.scale = (0.7, 0.15, 1.2); leaf.rotation_euler = (0, math.radians(25), 0)
+
+def hope(acc):
+    mars = add('ico_sphere', mat(rgb('b5532e'), 0.95), subdivisions=4, radius=0.6, location=(0.2, 0.3, 1.1)); bumpy(mars, 0.05)
+    o = add('torus', mat(acc, emit=3), major_radius=0.95, minor_radius=0.008, location=(0.2, 0.3, 1.1)); o.rotation_euler = (math.radians(75), 0, math.radians(10))
+    probe = add('cylinder', mat(rgb('e3b04b'), 0.3, metal=1), vertices=6, radius=0.12, depth=0.2, location=(-0.7, -0.4, 1.55))
+    for side in (-1, 1):
+        scaled('cube', mat(rgb('1f3b70'), 0.2, metal=0.6), (-0.7 + side * 0.33, -0.4, 1.55), (0.2, 0.01, 0.1))
+
 # id -> (motif, alt text)
 EXHIBITS = {
+    'm-pesa': (m_pesa, "Illustration 3D : un vieux téléphone à touches d'où s'envolent des pièces dorées."),
+    'reserve-graines-svalbard': (svalbard, "Illustration 3D : une montagne enneigée percée d'une porte lumineuse bleue, avec des graines dorées devant."),
+    'raspberry-pi': (raspberry, "Illustration 3D : une petite carte électronique verte avec ses puces noires et sa rangée de broches dorées."),
+    'foldscope': (foldscope, "Illustration 3D : un microscope en papier plié avec une minuscule lentille, et des cellules bleues qui flottent au-dessus."),
+    'future-library': (future_library, "Illustration 3D : un cercle de jeunes sapins autour d'un livre fermé, scellé par un ruban doré."),
+    'upi-inde': (upi, "Illustration 3D : un téléphone qui scanne un QR code noir et blanc, relié par un trait de lumière violette."),
+    'fleuve-whanganui': (whanganui, "Illustration 3D : un fleuve bleu qui serpente entre des collines vertes, avec une petite personne violette sur la rive."),
+    'dart-asteroide': (dart, "Illustration 3D : une petite sonde dorée qui percute un caillou en orbite autour d'un astéroïde gris, dans un éclair de lumière."),
+    'rouleaux-herculanum': (scroll, "Illustration 3D : un rouleau de papyrus noir et carbonisé, au-dessus duquel brillent des lettres pourpres."),
+    'cerveau-mouche': (fly_brain, "Illustration 3D : un nuage de points lumineux violets reliés par des fils fins, en forme de cerveau de mouche."),
+    'satellites-en-bois': (wooden_sat, "Illustration 3D : un satellite cube en bois avec deux panneaux solaires bleus, et la Terre au loin."),
+    'dictionnaire-cachalots': (whale, "Illustration 3D : un cachalot gris à la grosse tête carrée, devant lequel partent des cercles de son verts."),
+    'debris-spatiaux': (debris, "Illustration 3D : un bras robot blanc qui attrape un vieux satellite gris, entouré de petits débris."),
+    'avion-electrique': (e_plane, "Illustration 3D : un petit avion blanc à hélices, avec un éclair vert lumineux au-dessus."),
+    'recyclage-enzymes': (enzymes, "Illustration 3D : une bouteille en plastique transparente qui se défait en petits cubes verts lumineux."),
+    'cerveau-souris': (mouse_brain, "Illustration 3D : la forme d'un cerveau en fils gris, remplie de points lumineux orange reliés entre eux."),
+    'bibliotheque-herculanum': (library, "Illustration 3D : une étagère en bois remplie de rouleaux, dont beaucoup brillent d'une lumière orange."),
+    'coraux-resistants': (coral, "Illustration 3D : des coraux branchus orange, jaune et rose, avec de petits poissons colorés autour."),
+    'fleuves-ont-des-droits': (river_rights, "Illustration 3D : une balance de la justice dorée, avec une goutte d'eau bleue d'un côté et une feuille verte de l'autre."),
+    'sonde-hope-mars': (hope, "Illustration 3D : une sonde dorée aux panneaux bleus en orbite autour de la planète Mars, rouge et bosselée."),
     'crispr-cas9': (lambda a: helix(a, cut=True), "Illustration 3D : une double hélice d'ADN bleue et blanche, coupée en son milieu par une lame de lumière dorée."),
     'rosetta-philae': (comet, "Illustration 3D : un petit atterrisseur doré, posé sur ses trois pieds au-dessus d'une comète grise et bosselée."),
     'boson-de-higgs': (higgs, "Illustration 3D : des anneaux métalliques de détecteur emboîtés, avec des traits de lumière bleue qui jaillissent d'un point central."),

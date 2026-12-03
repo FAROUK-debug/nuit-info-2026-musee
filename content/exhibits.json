@@ -290,9 +290,9 @@
       "title": "M-Pesa, la banque dans un simple téléphone",
       "short": "Au Kenya, on envoie et on reçoit de l'argent par SMS, avec un téléphone sans Internet, sans avoir de compte en banque.",
       "long": "En mars 2007, l'opérateur kényan Safaricom lance M-Pesa : on dépose de l'argent chez un petit commerçant, puis on l'envoie par SMS à n'importe qui. Des millions de personnes qui n'avaient jamais eu de compte en banque peuvent enfin épargner et recevoir de l'argent de leur famille. Une étude publiée dans Science en 2016 estime que M-Pesa a sorti environ 2 % des foyers kényans de la pauvreté. L'idée a ensuite été copiée dans des dizaines de pays.",
-      "image": null,
+      "image": "assets/exhibits/m-pesa.webp",
       "model": null,
-      "alt": "",
+      "alt": "Illustration 3D : un vieux téléphone à touches d'où s'envolent des pièces dorées.",
       "source": {
         "label": "Suri et Jack, Science, 2016",
         "url": "https://doi.org/10.1126/science.aah5309"
@@ -306,9 +306,9 @@
       "title": "La réserve mondiale de graines du Svalbard",
       "short": "Une « arche de Noé » des plantes, creusée dans la glace arctique, garde les graines de toutes les cultures du monde.",
       "long": "En février 2008, la Norvège ouvre une réserve creusée dans une montagne de l'archipel du Svalbard, près du pôle Nord. Elle garde au froid des copies des graines de presque tous les pays : blé, riz, haricots, des millions d'échantillons. En 2015, elle sert pour la première fois : des chercheurs qui ont dû fuir Alep à cause de la guerre en Syrie récupèrent leurs graines et relancent leurs cultures au Liban et au Maroc. La mémoire de l'agriculture humaine est à l'abri.",
-      "image": null,
+      "image": "assets/exhibits/reserve-graines-svalbard.webp",
       "model": null,
-      "alt": "",
+      "alt": "Illustration 3D : une montagne enneigée percée d'une porte lumineuse bleue, avec des graines dorées devant.",
       "source": {
         "label": "Svalbard Global Seed Vault",
         "url": "https://www.seedvault.no/"
@@ -322,9 +322,9 @@
       "title": "Raspberry Pi, un ordinateur pour 35 dollars",
       "short": "Un ordinateur complet, grand comme une carte de crédit, pour que chaque enfant puisse apprendre à programmer.",
       "long": "En février 2012, une fondation britannique sort le Raspberry Pi : un vrai ordinateur sur une petite carte, vendu environ 35 dollars. L'idée de départ : redonner aux jeunes l'envie de comprendre et de programmer les machines, pas seulement de les utiliser. Des millions d'exemplaires servent depuis dans les écoles, les clubs et les laboratoires, y compris là où un ordinateur classique coûte trop cher.",
-      "image": null,
+      "image": "assets/exhibits/raspberry-pi.webp",
       "model": null,
-      "alt": "",
+      "alt": "Illustration 3D : une petite carte électronique verte avec ses puces noires et sa rangée de broches dorées.",
       "source": {
         "label": "Raspberry Pi Foundation",
         "url": "https://www.raspberrypi.org/about/"
@@ -338,9 +338,9 @@
       "title": "Foldscope, le microscope en papier",
       "short": "Un microscope en papier plié, qui coûte environ un dollar et grossit plus de cent fois.",
       "long": "En 2014, Manu Prakash et son équipe de l'université Stanford présentent le Foldscope : un microscope qu'on fabrique en pliant une feuille de papier, avec une petite lentille. Il coûte environ un dollar, tient dans la poche et grossit plus de cent fois. Des centaines de milliers d'enfants et de chercheurs dans le monde l'utilisent pour observer l'eau, les insectes ou les plantes. La science n'a plus besoin d'un laboratoire coûteux pour commencer.",
-      "image": null,
+      "image": "assets/exhibits/foldscope.webp",
       "model": null,
-      "alt": "",
+      "alt": "Illustration 3D : un microscope en papier plié avec une minuscule lentille, et des cellules bleues qui flottent au-dessus.",
       "source": {
         "label": "Cybulski, Clements et Prakash, PLOS ONE, 2014",
         "url": "https://doi.org/10.1371/journal.pone.0098781"
@@ -354,9 +354,9 @@
       "title": "Future Library, des livres pour 2114",
       "short": "Une œuvre d'art à Oslo : chaque année, un écrivain offre un livre que personne ne lira avant 2114.",
       "long": "En 2014, l'artiste écossaise Katie Paterson lance Future Library à Oslo. Chaque année jusqu'en 2114, un écrivain remet un manuscrit qui reste scellé, sans que personne ne puisse le lire. Mille arbres ont été plantés dans une forêt près d'Oslo : ils serviront à imprimer les cent livres en 2114. Margaret Atwood a été la première autrice. Une œuvre sur la patience et sur la mémoire transmise à des gens qui ne sont pas encore nés.",
-      "image": null,
+      "image": "assets/exhibits/future-library.webp",
       "model": null,
-      "alt": "",
+      "alt": "Illustration 3D : un cercle de jeunes sapins autour d'un livre fermé, scellé par un ruban doré.",
       "source": {
         "label": "Future Library, Katie Paterson",
         "url": "https://www.futurelibrary.no/"
@@ -370,9 +370,9 @@
       "title": "UPI, payer par téléphone dans toute l'Inde",
       "short": "Un système public indien permet de payer instantanément par téléphone, gratuitement, du grand magasin au marchand de rue.",
       "long": "En 2016, l'Inde lance l'UPI (Unified Payments Interface), un réseau public de paiement instantané. Avec un simple téléphone, on paie en quelques secondes, sans frais, en scannant un QR code, même chez un marchand de thé dans la rue. En quelques années, il devient le plus grand système de paiement instantané du monde, avec des milliards de paiements chaque mois. C'est une infrastructure publique et ouverte, que d'autres pays commencent à adopter.",
-      "image": null,
+      "image": "assets/exhibits/upi-inde.webp",
       "model": null,
-      "alt": "",
+      "alt": "Illustration 3D : un téléphone qui scanne un QR code noir et blanc, relié par un trait de lumière violette.",
       "source": {
         "label": "NPCI, Unified Payments Interface",
         "url": "https://www.npci.org.in/what-we-do/upi/product-overview"
@@ -386,9 +386,9 @@
       "title": "Le fleuve Whanganui devient une personne",
       "short": "En Nouvelle-Zélande, une loi reconnaît un fleuve comme une personne juridique, avec des droits, comme un être humain.",
       "long": "En mars 2017, le Parlement de Nouvelle-Zélande adopte une loi qui fait du fleuve Whanganui une personne juridique, appelée Te Awa Tupua. C'est l'aboutissement d'un combat de près de 140 ans mené par les Māori, pour qui le fleuve est un ancêtre. Deux gardiens, l'un nommé par les Māori et l'autre par l'État, parlent en son nom. Polluer le fleuve, c'est désormais porter atteinte à une personne.",
-      "image": null,
+      "image": "assets/exhibits/fleuve-whanganui.webp",
       "model": null,
-      "alt": "",
+      "alt": "Illustration 3D : un fleuve bleu qui serpente entre des collines vertes, avec une petite personne violette sur la rive.",
       "source": {
         "label": "Te Awa Tupua (Whanganui River Claims Settlement) Act 2017",
         "url": "https://www.legislation.govt.nz/act/public/2017/0007/latest/whole.html"
@@ -402,9 +402,9 @@
       "title": "DART, l'humanité dévie un astéroïde",
       "short": "Une sonde de la NASA percute volontairement un petit astéroïde et change sa trajectoire : le premier test de défense de la planète.",
       "long": "Le 26 septembre 2022, la sonde DART de la NASA fonce sur Dimorphos, un petit astéroïde de 160 mètres qui tourne autour d'un plus gros. L'impact raccourcit son tour d'environ 33 minutes : pour la première fois, l'humanité a modifié le mouvement d'un corps céleste. Dimorphos ne menaçait pas la Terre, c'était un test. Il montre qu'on pourrait un jour détourner un astéroïde dangereux.",
-      "image": null,
+      "image": "assets/exhibits/dart-asteroide.webp",
       "model": null,
-      "alt": "",
+      "alt": "Illustration 3D : une petite sonde dorée qui percute un caillou en orbite autour d'un astéroïde gris, dans un éclair de lumière.",
       "source": {
         "label": "NASA, mission DART",
         "url": "https://science.nasa.gov/mission/dart/"
@@ -418,9 +418,9 @@
       "title": "On lit un rouleau brûlé il y a 2 000 ans",
       "short": "Grâce à l'IA, un étudiant lit le premier mot d'un rouleau carbonisé par le Vésuve, sans l'ouvrir : « pourpre ».",
       "long": "En 79, l'éruption du Vésuve carbonise la bibliothèque d'une villa romaine d'Herculanum : des centaines de rouleaux de papyrus, impossibles à dérouler sans les détruire. Des chercheurs les scannent aux rayons X, puis lancent un concours ouvert à tous, le Vesuvius Challenge. En octobre 2023, Luke Farritor, un étudiant de 21 ans, lit avec l'IA le premier mot : « πορφύρας », pourpre. En 2024, trois jeunes chercheurs déchiffrent des passages entiers d'un texte philosophique perdu depuis deux mille ans.",
-      "image": null,
+      "image": "assets/exhibits/rouleaux-herculanum.webp",
       "model": null,
-      "alt": "",
+      "alt": "Illustration 3D : un rouleau de papyrus noir et carbonisé, au-dessus duquel brillent des lettres pourpres.",
       "source": {
         "label": "Vesuvius Challenge",
         "url": "https://scrollprize.org/"
@@ -434,9 +434,9 @@
       "title": "La carte complète du cerveau d'une mouche",
       "short": "Pour la première fois, les 140 000 neurones d'un cerveau adulte et toutes leurs connexions sont cartographiés.",
       "long": "En octobre 2024, le consortium FlyWire publie dans la revue Nature la carte complète du cerveau d'une mouche du vinaigre : environ 140 000 neurones et des dizaines de millions de connexions. Le travail a mêlé l'IA et des centaines de personnes, chercheurs et bénévoles, qui ont vérifié la carte à la main en ligne. C'est la première fois qu'on voit tout le câblage d'un cerveau adulte qui marche, vole et apprend. Une étape vers la compréhension de notre propre cerveau.",
-      "image": null,
+      "image": "assets/exhibits/cerveau-mouche.webp",
       "model": null,
-      "alt": "",
+      "alt": "Illustration 3D : un nuage de points lumineux violets reliés par des fils fins, en forme de cerveau de mouche.",
       "source": {
         "label": "FlyWire, Nature, 2024",
         "url": "https://flywire.ai/"
@@ -450,9 +450,9 @@
       "title": "Les satellites en bois",
       "short": "Anticipation : les petits satellites sont faits en bois, qui brûle sans polluer le ciel de métal en fin de vie.",
       "long": "Récit d'anticipation, inspiré d'un vrai projet. En 2024, l'université de Kyoto et l'entreprise Sumitomo Forestry envoient dans l'espace LignoSat, le premier satellite en bois. Le bois résiste bien dans le vide et, en retombant, il brûle complètement, sans laisser de poussières de métal dans la haute atmosphère. Dans notre récit, dès 2027, les petits satellites d'observation sont construits en bois : un ciel plus propre, grâce au plus vieux matériau de l'humanité.",
-      "image": null,
+      "image": "assets/exhibits/satellites-en-bois.webp",
       "model": null,
-      "alt": "",
+      "alt": "Illustration 3D : un satellite cube en bois avec deux panneaux solaires bleus, et la Terre au loin.",
       "source": {
         "label": "LignoSat, université de Kyoto, 2024 (projet réel, la suite est imaginée)",
         "url": null
@@ -466,9 +466,9 @@
       "title": "Le premier dictionnaire des cachalots",
       "short": "Anticipation : grâce à l'IA, des chercheurs comprennent une dizaine de signaux que les cachalots échangent entre eux.",
       "long": "Récit d'anticipation, inspiré d'un vrai projet. Les cachalots communiquent par séries de clics, appelées « codas ». Le projet CETI enregistre des milliers d'heures de ces clics au large de la Dominique et cherche leur structure avec l'IA. Dans notre récit, en 2030, l'équipe publie un petit dictionnaire : une dizaine de signaux compris, comme un appel entre mère et petit. Pas encore une conversation, mais la première fois qu'on comprend un peu une autre espèce.",
-      "image": null,
+      "image": "assets/exhibits/dictionnaire-cachalots.webp",
       "model": null,
-      "alt": "",
+      "alt": "Illustration 3D : un cachalot gris à la grosse tête carrée, devant lequel partent des cercles de son verts.",
       "source": {
         "label": "Project CETI (projet réel, le dictionnaire est imaginé)",
         "url": "https://www.projectceti.org/"
@@ -482,9 +482,9 @@
       "title": "Le premier satellite mort retiré de l'espace",
       "short": "Anticipation : un robot attrape un vieux satellite en panne et le fait brûler dans l'atmosphère.",
       "long": "Récit d'anticipation, inspiré de vrais projets. Des dizaines de milliers de débris tournent autour de la Terre et menacent les satellites en service. L'Agence spatiale européenne prépare la mission ClearSpace-1, et en 2024 la mission japonaise ADRAS-J s'est approchée d'un vieux morceau de fusée. Dans notre récit, en 2032, un robot attrape un satellite mort et le guide vers l'atmosphère, où il brûle : le premier nettoyage de l'espace.",
-      "image": null,
+      "image": "assets/exhibits/debris-spatiaux.webp",
       "model": null,
-      "alt": "",
+      "alt": "Illustration 3D : un bras robot blanc qui attrape un vieux satellite gris, entouré de petits débris.",
       "source": {
         "label": "ESA, ClearSpace-1 (projet réel, la date est imaginée)",
         "url": "https://www.esa.int/Space_Safety/ClearSpace-1"
@@ -498,9 +498,9 @@
       "title": "Les premiers vols de passagers 100 % électriques",
       "short": "Anticipation : de petits avions électriques relient des villes proches, sans carburant ni émissions en vol.",
       "long": "Récit d'anticipation, inspiré de vrais essais. De petits avions électriques volent déjà en essai, et la Norvège s'est fixé l'objectif de rendre ses vols intérieurs courts électriques d'ici 2040. Dans notre récit, en 2033, une première ligne régulière transporte une vingtaine de passagers entre deux villes proches, avec des batteries rechargées à l'électricité renouvelable. Pour les longs vols, il faudra encore attendre.",
-      "image": null,
+      "image": "assets/exhibits/avion-electrique.webp",
       "model": null,
-      "alt": "",
+      "alt": "Illustration 3D : un petit avion blanc à hélices, avec un éclair vert lumineux au-dessus.",
       "source": {
         "label": "Objectif de la Norvège pour 2040 et essais d'avions électriques (faits réels, la ligne est imaginée)",
         "url": null
@@ -514,9 +514,9 @@
       "title": "Le plastique recyclé par des enzymes",
       "short": "Anticipation : des usines recyclent le plastique à l'infini grâce à des enzymes, comme une bactérie découverte au Japon.",
       "long": "Récit d'anticipation, inspiré d'une vraie découverte. En 2016, des chercheurs japonais découvrent une bactérie, Ideonella sakaiensis, capable de « manger » le plastique des bouteilles. Des enzymes améliorées découpent ce plastique en ses briques de base, qui permettent de refaire du plastique neuf, sans perte de qualité. Une entreprise française a déjà bâti une usine pilote. Dans notre récit, en 2034, des usines recyclent ainsi les bouteilles du monde entier.",
-      "image": null,
+      "image": "assets/exhibits/recyclage-enzymes.webp",
       "model": null,
-      "alt": "",
+      "alt": "Illustration 3D : une bouteille en plastique transparente qui se défait en petits cubes verts lumineux.",
       "source": {
         "label": "Yoshida et al., Science, 2016 (découverte réelle, la suite est imaginée)",
         "url": "https://doi.org/10.1126/science.aad6359"
@@ -530,9 +530,9 @@
       "title": "La carte complète du cerveau d'une souris",
       "short": "Anticipation : après la mouche, les 70 millions de neurones d'un cerveau de souris sont cartographiés.",
       "long": "Récit d'anticipation, inspiré de vrais travaux. En 2024, on a cartographié tout le cerveau d'une mouche, et en 2025 le projet MICrONS a publié la carte d'un millimètre cube de cerveau de souris. Dans notre récit, en 2039, le cerveau entier d'une souris est cartographié, environ 70 millions de neurones. Pour la première fois, on comprend comment un cerveau de mammifère est câblé, ce qui aide à étudier la mémoire.",
-      "image": null,
+      "image": "assets/exhibits/cerveau-souris.webp",
       "model": null,
-      "alt": "",
+      "alt": "Illustration 3D : la forme d'un cerveau en fils gris, remplie de points lumineux orange reliés entre eux.",
       "source": {
         "label": "FlyWire 2024 et MICrONS 2025 (travaux réels, la suite est imaginée)",
         "url": null
@@ -546,9 +546,9 @@
       "title": "Les livres perdus d'Herculanum sont lus",
       "short": "Anticipation : des centaines de rouleaux brûlés par le Vésuve sont lus, et des livres perdus de l'Antiquité reviennent.",
       "long": "Récit d'anticipation, suite d'une réussite de la salle 2. Après le premier mot lu en 2023, les chercheurs améliorent les scanners et l'IA, rouleau après rouleau. Dans notre récit, en 2041, des centaines de rouleaux de la villa d'Herculanum ont été lus. On y retrouve des textes de l'Antiquité qu'on croyait perdus pour toujours. Une bibliothèque entière revient à la mémoire de l'humanité.",
-      "image": null,
+      "image": "assets/exhibits/bibliotheque-herculanum.webp",
       "model": null,
-      "alt": "",
+      "alt": "Illustration 3D : une étagère en bois remplie de rouleaux, dont beaucoup brillent d'une lumière orange.",
       "source": {
         "label": "Vesuvius Challenge (projet réel, la suite est imaginée)",
         "url": "https://scrollprize.org/"
@@ -562,9 +562,9 @@
       "title": "Un récif sauvé par des coraux résistants",
       "short": "Anticipation : des coraux élevés pour résister aux vagues de chaleur font revivre une partie de la Grande Barrière.",
       "long": "Récit d'anticipation, inspiré de vrais travaux. Les vagues de chaleur dans l'océan blanchissent et tuent les coraux. En Australie, des scientifiques sélectionnent déjà des coraux qui résistent mieux à la chaleur et les replantent sur les récifs. Dans notre récit, en 2043, une grande zone de la Grande Barrière de corail, replantée ainsi, a retrouvé ses poissons et ses couleurs.",
-      "image": null,
+      "image": "assets/exhibits/coraux-resistants.webp",
       "model": null,
-      "alt": "",
+      "alt": "Illustration 3D : des coraux branchus orange, jaune et rose, avec de petits poissons colorés autour.",
       "source": {
         "label": "Australian Institute of Marine Science (travaux réels, la réussite est imaginée)",
         "url": "https://www.aims.gov.au/"
@@ -578,9 +578,9 @@
       "title": "Des fleuves avec des droits sur tous les continents",
       "short": "Anticipation : sur chaque continent, au moins un grand fleuve est reconnu comme une personne qui a des droits.",
       "long": "Récit d'anticipation, suite d'une réussite de la salle 2. Après le fleuve Whanganui en 2017, d'autres pays ont donné des droits à la nature : l'Équateur dans sa Constitution, la Colombie pour le fleuve Atrato, l'Espagne pour la lagune de la Mar Menor. Dans notre récit, en 2045, chaque continent a au moins un grand fleuve qui a ses gardiens et peut être défendu devant un tribunal.",
-      "image": null,
+      "image": "assets/exhibits/fleuves-ont-des-droits.webp",
       "model": null,
-      "alt": "",
+      "alt": "Illustration 3D : une balance de la justice dorée, avec une goutte d'eau bleue d'un côté et une feuille verte de l'autre.",
       "source": {
         "label": "Whanganui 2017, Atrato 2016, Mar Menor 2022 (faits réels, la suite est imaginée)",
         "url": null
@@ -594,9 +594,9 @@
       "title": "La sonde Hope arrive autour de Mars",
       "short": "La première mission interplanétaire d'un pays arabe : la sonde des Émirats arabes unis se met en orbite autour de Mars.",
       "long": "Le 9 février 2021, la sonde Hope (Al-Amal, « l'espoir ») des Émirats arabes unis se place en orbite autour de Mars. C'est la première mission vers une autre planète menée par un pays arabe, construite avec des universités américaines et une jeune équipe émirienne. Elle étudie l'atmosphère et la météo de Mars sur toute une année martienne, et ses données sont ouvertes à tous les chercheurs.",
-      "image": null,
+      "image": "assets/exhibits/sonde-hope-mars.webp",
       "model": null,
-      "alt": "",
+      "alt": "Illustration 3D : une sonde dorée aux panneaux bleus en orbite autour de la planète Mars, rouge et bosselée.",
       "source": {
         "label": "Emirates Mars Mission",
         "url": "https://www.emiratesmarsmission.ae/"
