@@ -78,3 +78,9 @@ dialog button { font: inherit; font-weight: 700; background: var(--amber); color
 @media (max-width: 40rem) {
   body[data-mode='3d'] main { position: absolute; left: 0; right: 0; bottom: 0; margin: .5rem; max-width: none; max-height: 45vh; }
 }
+@media (max-width: 40rem) {
+  .top { padding: .5rem .75rem; gap: .4rem; }
+  .brand span, .modes .long { display: none; } /* "3D · 3D légère · accessible" fits one row at 320px */
+  .modes { flex-wrap: nowrap; border-radius: 12px; }
+  .modes a { padding: .4rem .6rem; }
+}
