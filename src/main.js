@@ -36,6 +36,7 @@ function notice(msg) {
 // Suggested visit for this device; the visitor always chooses.
 function suggestedMode() {
   if (!window.WebGL2RenderingContext) return 'texte';
+  // Missing deviceMemory/hardwareConcurrency (Safari, Firefox) counts as a strong device.
   const weak = (navigator.deviceMemory && navigator.deviceMemory <= 4) || navigator.hardwareConcurrency <= 4;
   return weak ? 'points' : '3d';
 }

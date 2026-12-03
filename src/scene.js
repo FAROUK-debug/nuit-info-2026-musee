@@ -111,7 +111,7 @@ export function createMuseum3D(canvas, onPick) {
     group.traverse((o) => o.isMesh && meshes.push(o));
     for (const m of meshes) {
       const sampler = new MeshSurfaceSampler(m).build();
-      const area = sampler.distribution.at(-1) * m.scale.x * m.scale.y; // total surface, m²
+      const area = sampler.distribution.at(-1) * m.scale.x * m.scale.y; // rough surface in m², the 900 minimum covers stretched objects
       const n = Math.round(Math.min(6000, Math.max(900, area * 60)));
       const pos = new Float32Array(n * 3), p = new THREE.Vector3();
       for (let k = 0; k < n; k++) { sampler.sample(p); p.toArray(pos, k * 3); }
@@ -125,7 +125,7 @@ export function createMuseum3D(canvas, onPick) {
       dots.userData = m.userData;
       m.parent.add(dots);
       m.removeFromParent();
-      m.geometry.dispose(); src.dispose();
+      m.geometry.dispose(); src.map?.dispose(); src.dispose();
       const i = picks.indexOf(m);
       if (i >= 0) picks[i] = dots;
     }
