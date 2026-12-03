@@ -38,3 +38,8 @@ git push -u origin defi/mascotte-page
 
 `.claude/skills/` contient les skills chargés automatiquement par Claude Code et par la relecture des PR :
 `web-accessibility` (prioritaire), `frontend-design`, `uxkin-*`, `design-ux-copy`, `design-design-critique`.
+
+## Liens
+
+- Repo : https://github.com/FAROUK-debug/nuit-info-2026-musee
+- Site en ligne : (bientôt, déployé par Ahmed)
