@@ -1,0 +1,44 @@
+/* Cyber Escape — on top of the museum styles (src/style.css) */
+.puzzle, .vault, .vault-open { border-top: 1px solid var(--line); margin-top: 2.5rem; }
+code, pre { font-family: ui-monospace, Consolas, monospace; }
+.cipher code { display: inline-block; font-size: 1.3rem; letter-spacing: .15em; padding: .5rem .8rem; background: var(--ink-2); border: 1px solid var(--line); border-radius: 6px; }
+
+.locks { list-style: none; padding: 0; display: grid; gap: .5rem; }
+.locks li { padding: .6rem .9rem; border: 1px solid var(--line); border-radius: 6px; background: var(--ink-2); }
+.locks li::before { content: '🔒 ' / ''; }
+.locks li.open { border-color: var(--amber); }
+.locks li.open::before { content: '🔓 ' / ''; }
+.locks li.open strong { color: var(--amber); }
+
+.wheel { padding: 1rem; background: var(--ink-2); border: 1px solid var(--line); border-radius: 8px; }
+.wheel input[type='range'] { width: 100%; min-height: 44px; accent-color: var(--amber); }
+#decoded { font-size: 1.15rem; letter-spacing: .1em; }
+
+.log { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; }
+.log table { border-collapse: collapse; width: 100%; font: .95rem/1.4 ui-monospace, Consolas, monospace; }
+.log caption { text-align: left; padding: .6rem .8rem; color: var(--muted); font-family: var(--body); }
+.log th, .log td { text-align: left; padding: .35rem .8rem; border-top: 1px solid var(--line); white-space: nowrap; }
+.log th { color: var(--amber); }
+
+.old-form fieldset { border: 1px dashed var(--line); border-radius: 8px; padding: 1rem; display: grid; gap: .3rem; color: var(--muted); }
+.old-form input { font: inherit; padding: .4rem; }
+.source-code { overflow-x: auto; padding: 1rem; background: #0b0e12; border: 1px solid var(--line); border-radius: 8px; white-space: pre-wrap; word-break: break-all; }
+
+details { margin: .6rem 0; }
+summary { cursor: pointer; color: var(--amber); min-height: 44px; display: flex; align-items: center; }
+
+form[data-puzzle] { display: flex; flex-wrap: wrap; gap: .5rem; align-items: end; margin-top: 1rem; }
+form[data-puzzle] label { flex-basis: 100%; font-weight: 700; }
+form[data-puzzle] input, #b64-in { font: inherit; min-height: 44px; padding: .4rem .7rem; color: var(--paper); background: var(--ink-2); border: 2px solid var(--muted); border-radius: 6px; flex: 1 1 14rem; }
+form[data-puzzle] input[aria-invalid='true'] { border-color: #ff8a80; }
+#b64-in { display: block; width: 100%; margin-top: .3rem; }
+main button { font: inherit; font-weight: 700; background: var(--amber); color: var(--ink); border: 0; border-radius: 6px; padding: .6rem 1.2rem; min-height: 44px; cursor: pointer; }
+main button:disabled { background: var(--line); color: var(--paper); cursor: default; }
+#show-source { background: transparent; color: var(--amber); border: 2px solid var(--amber); margin: .5rem 0; }
+.feedback { flex-basis: 100%; margin: .3rem 0 0; min-height: 1.6em; }
+form.solved .feedback { color: var(--amber); font-weight: 700; }
+form.solved input { border-color: var(--amber); }
+
+.vault-open { padding: 1rem 1.25rem 1.5rem; border: 2px solid var(--amber); border-radius: 10px; background: var(--ink-2); }
+.vault-3d { height: 18rem; margin: 1rem 0; border-radius: 10px; overflow: hidden; }
+.vault-3d canvas { display: block; width: 100%; height: 100%; }
