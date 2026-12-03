@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cyber Escape : la chambre forte de 2046 — Musée 2046</title>
+  <!-- Styles du musée (couleurs, polices, focus visible). Gardez cette ligne. -->
+  <script type="module" src="/src/defi.js"></script>
+  <link rel="stylesheet" href="./escape.css">
+</head>
+<body>
+  <a class="skip" href="#main">Aller au contenu</a>
+  <header class="top">
+    <a class="brand" href="../../">Musée <span>2006 → 2046</span></a>
+    <nav aria-label="Retour"><a href="../../">Retour au hall du musée</a></nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <h1>Cyber Escape : la chambre forte de 2046</h1>
+    <p class="lede">Cette nuit, quelqu'un s'est introduit dans l'archive du musée et a effacé une œuvre. Depuis, la chambre forte qui garde la mémoire commune est verrouillée par trois serrures. Résolvez les trois énigmes pour l'ouvrir.</p>
+    <p>Pas de chrono : prenez votre temps. Chaque énigme a des indices. Les accents et les majuscules ne comptent pas.</p>
+
+    <section class="vault" aria-labelledby="vault-title">
+      <h2 id="vault-title">La porte de la chambre forte</h2>
+      <div id="vault-3d" class="vault-3d" hidden></div>
+      <ol class="locks">
+        <li data-lock="crypto">Serrure 1, cryptographie : <strong>fermée</strong></li>
+        <li data-lock="forensics">Serrure 2, analyse de traces : <strong>fermée</strong></li>
+        <li data-lock="web">Serrure 3, sécurité web : <strong>fermée</strong></li>
+      </ol>
+    </section>
+
+    <!-- Énigme 1 : cryptographie (chiffre de César) -->
+    <section class="puzzle" id="crypto" aria-labelledby="crypto-title">
+      <h2 id="crypto-title">Énigme 1 : le message de la fiche CRISPR</h2>
+      <p>Au dos de la fiche <a href="../../#/texte/2006-2015">« CRISPR-Cas9, les ciseaux génétiques »</a>, le conservateur a laissé un message chiffré avant de partir :</p>
+      <p class="cipher" lang="und"><code id="cipher">OH PRW GH SDVVH HVW FLVHDXA</code></p>
+      <p>Il utilisait le plus vieux chiffre du monde : chaque lettre est remplacée par une lettre plus loin dans l'alphabet. Faites tourner la roue pour retrouver le message.</p>
+      <div class="wheel">
+        <label for="shift">Décalage de la roue : <output id="shift-value" for="shift">0</output></label>
+        <input type="range" id="shift" min="0" max="25" value="0">
+        <p>Message décodé : <code id="decoded">OH PRW GH SDVVH HVW FLVHDXA</code></p>
+      </div>
+      <details><summary>Indice 1</summary><p>Jules César utilisait ce chiffre avec un petit décalage, moins de 5.</p></details>
+      <details><summary>Indice 2</summary><p>Avec un décalage de 3, le message devient lisible. La réponse est le dernier mot.</p></details>
+      <form data-puzzle="crypto" novalidate>
+        <label for="crypto-answer">Mot de passe du conservateur</label>
+        <input id="crypto-answer" name="answer" autocomplete="off" spellcheck="false" aria-describedby="crypto-feedback">
+        <button type="submit">Essayer</button>
+        <p id="crypto-feedback" class="feedback" role="status"></p>
+      </form>
+    </section>
+
+    <!-- Énigme 2 : forensics (journal du serveur) -->
+    <section class="puzzle" id="forensics" aria-labelledby="forensics-title">
+      <h2 id="forensics-title">Énigme 2 : le journal de la nuit de l'attaque</h2>
+      <p>Le serveur de l'archive note chaque visite. Voici son journal de la nuit du 3 décembre 2046. Une œuvre a disparu : <a href="../../#/texte/2016-2025">« Les premières images du télescope James Webb »</a>. Trouvez l'adresse IP de l'intrus.</p>
+      <div class="log" tabindex="0" role="region" aria-labelledby="log-caption">
+        <table>
+          <caption id="log-caption">Journal du serveur, 3 décembre 2046, 12 lignes</caption>
+          <thead><tr><th scope="col">Heure</th><th scope="col">Adresse IP</th><th scope="col">Compte</th><th scope="col">Action</th><th scope="col">Résultat</th></tr></thead>
+          <tbody>
+            <tr><td>02:10:04</td><td>10.0.0.5</td><td>conservateur</td><td>lire /archives/crispr-cas9</td><td>200 OK</td></tr>
+            <tr><td>02:11:37</td><td>198.51.100.23</td><td>visiteur</td><td>lire /salles/2016-2025</td><td>200 OK</td></tr>
+            <tr><td>02:13:02</td><td>192.0.2.15</td><td>admin</td><td>connexion</td><td>401 mot de passe refusé</td></tr>
+            <tr><td>02:14:15</td><td>203.0.113.42</td><td>admin</td><td>connexion</td><td>401 mot de passe refusé</td></tr>
+            <tr><td>02:14:16</td><td>203.0.113.42</td><td>admin</td><td>connexion</td><td>401 mot de passe refusé</td></tr>
+            <tr><td>02:14:17</td><td>203.0.113.42</td><td>admin</td><td>connexion</td><td>401 mot de passe refusé</td></tr>
+            <tr><td>02:14:18</td><td>203.0.113.42</td><td>admin</td><td>connexion</td><td>401 mot de passe refusé</td></tr>
+            <tr><td>02:14:19</td><td>203.0.113.42</td><td>admin</td><td>connexion</td><td>200 connexion réussie</td></tr>
+            <tr><td>02:15:40</td><td>198.51.100.23</td><td>visiteur</td><td>lire /archives/jwst-premieres-images</td><td>200 OK</td></tr>
+            <tr><td>02:16:02</td><td>203.0.113.42</td><td>admin</td><td>effacer /archives/jwst-premieres-images</td><td>204 effacé</td></tr>
+            <tr><td>02:16:05</td><td>10.0.0.5</td><td>conservateur</td><td>lire /archives/jwst-premieres-images</td><td>404 introuvable</td></tr>
+            <tr><td>02:17:30</td><td>203.0.113.42</td><td>admin</td><td>effacer /journaux/acces</td><td>403 refusé</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <details><summary>Indice 1</summary><p>Cherchez la ligne où l'œuvre est effacée, pas celle où elle est seulement lue.</p></details>
+      <details><summary>Indice 2</summary><p>Plusieurs mots de passe refusés à une seconde d'écart, puis une connexion réussie : c'est une attaque par force brute.</p></details>
+      <form data-puzzle="forensics" novalidate>
+        <label for="forensics-answer">Adresse IP de l'intrus</label>
+        <input id="forensics-answer" name="answer" autocomplete="off" spellcheck="false" inputmode="decimal" aria-describedby="forensics-feedback">
+        <button type="submit">Essayer</button>
+        <p id="forensics-feedback" class="feedback" role="status"></p>
+      </form>
+    </section>
+
+    <!-- Énigme 3 : sécurité web (champ caché dans le code HTML) -->
+    <section class="puzzle" id="web" aria-labelledby="web-title">
+      <h2 id="web-title">Énigme 3 : le vieux formulaire de l'archive</h2>
+      <p>Pour entrer, l'intrus a fouillé l'ancien formulaire de connexion de l'archive. Ce qu'on ne voit pas à l'écran n'est pas secret pour autant : le code de la page cache une clé de secours.</p>
+      <form id="old-form" class="old-form" aria-label="Ancien formulaire de connexion (désactivé)">
+        <!-- dev : clé de secours de l'archive, encodée en base64. À retirer avant la mise en ligne ! -->
+        <input type="hidden" name="cle_secours" value="TFVNSUVSRQ==">
+        <fieldset disabled>
+          <legend>Connexion à l'archive (formulaire de 2045, désactivé)</legend>
+          <label for="old-user">Identifiant</label> <input id="old-user" name="user">
+          <label for="old-pass">Mot de passe</label> <input id="old-pass" name="pass" type="password">
+        </fieldset>
+      </form>
+      <button type="button" id="show-source" aria-expanded="false" aria-controls="source">Afficher le code source du formulaire</button>
+      <pre id="source" class="source-code" tabindex="0" hidden></pre>
+      <details><summary>Indice 1</summary><p>Un champ <code>type="hidden"</code> n'apparaît pas à l'écran, mais il est dans le code. Le commentaire du développeur dit comment il est encodé.</p></details>
+      <details>
+        <summary>Indice 2 : un décodeur base64</summary>
+        <p>Le base64 transforme du texte en lettres, chiffres et signes <code>=</code>. Il ne protège rien : n'importe qui peut le décoder.</p>
+        <label for="b64-in">Texte en base64</label>
+        <input id="b64-in" autocomplete="off" spellcheck="false">
+        <p>Texte décodé : <output id="b64-out" for="b64-in"></output></p>
+      </details>
+      <form data-puzzle="web" novalidate>
+        <label for="web-answer">Clé de secours décodée</label>
+        <input id="web-answer" name="answer" autocomplete="off" spellcheck="false" aria-describedby="web-feedback">
+        <button type="submit">Essayer</button>
+        <p id="web-feedback" class="feedback" role="status"></p>
+      </form>
+    </section>
+
+    <section id="vault-open" class="vault-open" aria-labelledby="open-title" hidden>
+      <h2 id="open-title" tabindex="-1">La chambre forte est ouverte</h2>
+      <p>Les trois serrures cèdent. À l'intérieur, une copie de sauvegarde de l'archive : l'œuvre effacée est intacte. Grâce à vous, <a href="../../#/texte/2036-2046">la mémoire commune</a> est sauvée.</p>
+      <p>Ce que vous venez d'apprendre : un chiffre de César se casse en 26 essais, un journal de serveur raconte une attaque, et un champ caché n'est jamais secret.</p>
+      <button type="button" id="reset">Refermer la chambre forte et recommencer</button>
+    </section>
+  </main>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
