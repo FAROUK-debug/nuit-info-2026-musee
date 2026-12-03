@@ -22,6 +22,7 @@ async function check(client, tag) {
   assert.ok((await call(client, 'get_exhibit', { id: 'nope' })).error);
   assert.ok((await call(client, 'sign_guestbook', { name: 'Ali', message: '<script>' })).error, 'HTML refusé');
   assert.ok((await call(client, 'sign_guestbook', { name: 'Ali', message: 'voir https://x.io' })).error, 'lien refusé');
+  assert.ok(!(await call(client, 'sign_guestbook', { name: 'Ali', message: `J'adore <3 (${tag})` })).error, '<3 accepté');
   assert.ok(!(await call(client, 'sign_guestbook', { name: 'Ali', message: `Bravo au musée ! (${tag})` })).error);
   assert.match((await call(client, 'read_guestbook')).text, /Bravo au musée/);
 }
