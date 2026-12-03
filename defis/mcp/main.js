@@ -7,7 +7,7 @@ const status = document.getElementById('gb-status');
 async function load() {
   try {
     const r = await fetch(`${base}/guestbook`);
-    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    if (!r.ok) throw new Error(r.status);
     const book = await r.json();
     list.replaceChildren(...book.map((e) => {
       const li = document.createElement('li');
