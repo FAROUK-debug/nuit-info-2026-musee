@@ -1,0 +1,39 @@
+# Copy to .github/workflows/claude-review.yml in the museum repo.
+# Needs: Claude GitHub App installed on the repo, secret CLAUDE_CODE_OAUTH_TOKEN (from `claude setup-token`).
+name: Claude PR review
+on:
+  pull_request:
+    types: [opened, synchronize, ready_for_review, reopened]
+
+concurrency:            # a new push cancels the old review, saves quota
+  group: review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  review:
+    if: github.event.pull_request.draft == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pull-requests: write
+      issues: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 1
+      - uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          prompt: |
+            Review pull request #${{ github.event.pull_request.number }} in ${{ github.repository }},
+            opened by @${{ github.event.pull_request.user.login }} for La Nuit de l'Info museum project.
+            Use the web-accessibility skill in .claude/skills for any UI change.
+            Check: does it work, does it break the main museum journey or the accessible visit,
+            accessibility (keyboard, labels, contrast, reduced motion), obvious bugs, secrets committed.
+            Post ONE comment addressed to the author by name, in French, with a verdict line:
+            ✅ OK pour merge | ⚠️ Merge après corrections | ❌ Bloque le merge,
+            then a short numbered list of problems with file:line and the exact fix.
+            Block only for real breakage; this is a one-night hackathon, minor issues are notes.
+          claude_args: '--model claude-sonnet-5-5 --max-turns 12'
