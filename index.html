@@ -28,6 +28,23 @@
     <button type="button" id="fiche-close">Fermer la fiche</button>
   </dialog>
 
+  <dialog id="quiz" aria-labelledby="quiz-title">
+    <form id="quiz-form" novalidate>
+      <h2 id="quiz-title"></h2>
+      <fieldset>
+        <legend id="quiz-q"></legend>
+        <div id="quiz-choices" class="quiz-choices"></div>
+      </fieldset>
+      <p id="quiz-feedback" role="status"></p>
+      <div class="quiz-actions">
+        <button type="submit" id="quiz-ok">Valider</button>
+        <button type="button" id="quiz-skip" class="secondary"></button>
+        <button type="button" id="quiz-next" hidden>Continuer la visite</button>
+      </div>
+      <p id="quiz-credits" class="meta"></p>
+    </form>
+  </dialog>
+
   <script type="module" src="/src/main.js"></script>
 </body>
 </html>
