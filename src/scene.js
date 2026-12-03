@@ -127,7 +127,7 @@ export function createMuseum3D(canvas, onPick) {
       geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
       const src = m.material;
       const glow = src.emissive?.getHex() && src.emissiveIntensity > 0.3; // lit door panels keep their glow colour
-      const color = (glow ? src.emissive : src.color).clone();
+      const color = src.map ? new THREE.Color(0x8fa3b8) : (glow ? src.emissive : src.color).clone(); // pictures: muted dots until restored
       const dots = new THREE.Points(geo, new THREE.PointsMaterial({ color, size: 0.06, toneMapped: false }));
       dots.position.copy(m.position); dots.rotation.copy(m.rotation); dots.scale.copy(m.scale);
       dots.userData = m.userData;
@@ -172,8 +172,8 @@ export function createMuseum3D(canvas, onPick) {
     if (e.image) {
       const tex = new THREE.TextureLoader().load(e.image, requestRender);
       tex.colorSpace = THREE.SRGBColorSpace;
-      const pic = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 1.1), new THREE.MeshBasicMaterial({ map: tex }));
-      pic.position.y = 1.9;
+      const pic = new THREE.Mesh(new THREE.PlaneGeometry(2.0, 1.5), new THREE.MeshBasicMaterial({ map: tex }));
+      pic.position.y = 2.05;
       g.add(pic);
     } else {
       const gem = new THREE.Mesh(new THREE.IcosahedronGeometry(0.35, 0), new THREE.MeshStandardMaterial({ color: accent, metalness: 1, roughness: 0.25, flatShading: true }));
