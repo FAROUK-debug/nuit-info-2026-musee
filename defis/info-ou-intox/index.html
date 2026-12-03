@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Info ou intox ? — Musée 2046</title>
+  <meta name="description" content="Collez un texte : le musée vous dit s'il est fiable, et pourquoi.">
+  <!-- Styles du musée (couleurs, polices, focus visible). Gardez cette ligne. -->
+  <script type="module" src="/src/defi.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="skip">Aller au contenu</a>
+  <header class="top">
+    <a class="brand" href="../../">Musée <span>2006 → 2046</span></a>
+    <div class="top-right">
+      <div class="lang" role="group" aria-label="Langue / Language">
+        <button type="button" data-lang="fr" aria-pressed="true" lang="fr"><span aria-hidden="true">FR</span><span class="sr-only">Français</span></button>
+        <button type="button" data-lang="en" aria-pressed="false" lang="en"><span aria-hidden="true">EN</span><span class="sr-only">English</span></button>
+      </div>
+      <nav aria-label="Retour" data-i18n-aria="navBack"><a href="../../" data-i18n="back">Retour au hall du musée</a></nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <h1 data-i18n="title">Info ou intox ?</h1>
+    <p class="lede" data-i18n="lede">Collez un texte : le musée relève les signaux de fiabilité, critère par critère, et vous dit ce qui reste incertain.</p>
+
+    <form id="form" class="intox-form" novalidate>
+      <fieldset class="presets">
+        <legend data-i18n="presetsLegend">Essayer un exemple du musée</legend>
+        <p class="hint" id="presets-hint" data-i18n="presetsHint">Trois textes écrits par l'équipe à partir des fiches du musée.</p>
+        <div class="preset-buttons">
+          <button type="button" class="preset" data-preset="fiable" aria-describedby="presets-hint"><span data-i18n="presetFiable">Exemple fiable</span></button>
+          <button type="button" class="preset" data-preset="trompeur" aria-describedby="presets-hint"><span data-i18n="presetTrompeur">Exemple trompeur</span></button>
+          <button type="button" class="preset" data-preset="difficile" aria-describedby="presets-hint"><span data-i18n="presetDifficile">Exemple difficile</span></button>
+        </div>
+      </fieldset>
+
+      <label for="texte" class="field-label" data-i18n="textareaLabel">Texte à analyser</label>
+      <p class="hint" id="texte-hint" data-i18n="textareaHint">Un article, une publication, un message reçu… 20 000 caractères au plus.</p>
+      <textarea id="texte" name="texte" rows="10" maxlength="20000" aria-describedby="texte-hint texte-count texte-error" spellcheck="false"></textarea>
+      <div class="form-foot">
+        <p id="texte-count" class="count" aria-live="off">0 / 20 000</p>
+        <p id="texte-error" class="error" role="alert"></p>
+      </div>
+      <div class="actions">
+        <button type="submit" id="analyser" class="primary" data-i18n="analyse">Analyser</button>
+        <button type="button" id="effacer" class="secondary" data-i18n="clear">Effacer</button>
+      </div>
+    </form>
+
+    <section id="resultat" class="resultat" aria-live="polite" aria-label="Résultat" data-i18n-aria="resultTitle">
+      <p id="status" class="status"></p>
+      <div id="score-wrap" hidden>
+      <h2 id="resultat-titre" tabindex="-1" data-i18n="resultTitle">Résultat</h2>
+      <div class="score-card" id="score-card">
+        <p class="score-num"><span id="score-valeur">0</span><span class="score-sur">/100</span></p>
+        <div class="score-text">
+          <p class="score-niveau" id="score-niveau"></p>
+          <p class="score-resume" id="score-resume"></p>
+          <p class="mode-badge" id="mode-badge" hidden></p>
+        </div>
+        <div class="score-bar" aria-hidden="true"><span id="score-bar-fill"></span>
+          <i style="left:45%"></i><i style="left:75%"></i>
+        </div>
+      </div>
+      <p class="disclaimer" data-i18n="disclaimer">« Ce score mesure des signaux de fiabilité dans le texte. Il ne dit pas si c'est vrai : nous ne vérifions pas le monde entier. »</p>
+      </div>
+    </section>
+
+    <div id="details" hidden>
+      <section class="box incertain" aria-labelledby="incertain-titre">
+        <h2 id="incertain-titre" data-i18n="uncertainTitle">Ce qui reste incertain</h2>
+        <ul id="incertain-liste"></ul>
+      </section>
+
+      <section aria-labelledby="criteres-titre">
+        <h2 id="criteres-titre" data-i18n="criteriaTitle">Le détail, critère par critère</h2>
+        <p class="legend-states" data-i18n-html="statesLegend"></p>
+        <ol id="criteres" class="criteres"></ol>
+      </section>
+
+      <section aria-labelledby="annote-titre">
+        <h2 id="annote-titre" data-i18n="annotatedTitle">Le texte annoté</h2>
+        <p class="hint" data-i18n="annotatedHint">Les passages surlignés sont ceux cités par les critères ; le numéro renvoie au critère.</p>
+        <div id="annote" class="annote" tabindex="0" role="region" aria-labelledby="annote-titre"></div>
+      </section>
+
+      <p class="trace" id="trace"></p>
+    </div>
+
+    <details class="methode">
+      <summary data-i18n="methodTitle">Méthode &amp; limites</summary>
+      <div id="methode-contenu"></div>
+    </details>
+  </main>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
