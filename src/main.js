@@ -198,8 +198,10 @@ function render3D(roomId, look) {
     });
     el.addEventListener('click', () => {
       museum3d.goTo(i);
-      if (stops[i].exhibit) openFiche(stops[i].exhibit, el);
-      else if (!stops[i].href) announce(`${stops[i].label} : bientôt ouvert.`);
+      if (!stops[i].exhibit) { if (!stops[i].href) announce(`${stops[i].label} : bientôt ouvert.`); return; }
+      const wait = museum3d.restore(i); // light look: let the visitor see the memory come back first
+      if (wait) announce('Le souvenir revient…');
+      setTimeout(() => openFiche(stops[i].exhibit, el), wait);
     });
     el.addEventListener('keydown', (ev) => {
       const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[ev.key];

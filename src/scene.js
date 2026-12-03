@@ -33,8 +33,16 @@ export function createMuseum3D(canvas, onPick) {
 
   // ---- render on demand (saves battery, nothing moves unless asked) ----
   let queued = false, tween = null;
+  let anims = []; // per-frame callbacks (t from 0 to 1), used by restore()
   function render() {
     queued = false;
+    const now = performance.now();
+    anims = anims.filter((a) => {
+      const t = Math.min(1, (now - a.start) / a.ms);
+      a.step(t);
+      return t < 1;
+    });
+    if (anims.length) requestRender();
     if (tween) {
       const t = Math.min(1, (performance.now() - tween.start) / 700);
       const k = t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2; // ease-in-out
@@ -76,7 +84,7 @@ export function createMuseum3D(canvas, onPick) {
     scene.environmentIntensity = 0.6;
     renderer.setPixelRatio(points ? 1 : Math.min(devicePixelRatio, 2));
     room = new THREE.Group();
-    views = []; picks = [];
+    views = []; picks = []; memories = []; anims = [];
     const accent = ROOM_COLORS[roomId] ?? 0xf2b544;
 
     const floor = new THREE.Mesh(new THREE.CircleGeometry(R + 2, 48), new THREE.MeshStandardMaterial({ color: 0x1d232c, roughness: 0.9 }));
@@ -124,11 +132,36 @@ export function createMuseum3D(canvas, onPick) {
       dots.position.copy(m.position); dots.rotation.copy(m.rotation); dots.scale.copy(m.scale);
       dots.userData = m.userData;
       m.parent.add(dots);
-      m.removeFromParent();
-      m.geometry.dispose(); src.map?.dispose(); src.dispose();
-      const i = picks.indexOf(m);
-      if (i >= 0) picks[i] = dots;
+      m.visible = false; // kept (and still clickable) so the memory can come back
+      memories.push({ dots, mesh: m, i: m.userData.i });
     }
+  }
+
+  // "The memory comes back": an exhibit's dots scatter, gather onto its shape, then the solid object reappears.
+  let memories = [];
+  function restore(i) { // returns how long the animation lasts, in ms (0 = nothing to wait for)
+    let ms = 0;
+    for (const mem of memories.filter((x) => x.i === i && !x.done)) {
+      mem.done = true;
+      const { dots, mesh } = mem;
+      const mat = mesh.material; // no env map in the light look: less metal, a soft glow so it stays readable
+      if (mat.metalness > 0.4) mat.metalness = 0.4;
+      if (mat.emissive && !mat.emissive.getHex()) { mat.emissive.copy(mat.color); mat.emissiveIntensity = 0.25; }
+      const finish = () => { dots.visible = false; mesh.visible = true; };
+      if (reduceMotion.matches) { finish(); continue; }
+      const attr = dots.geometry.attributes.position;
+      const target = attr.array.slice();
+      const start = target.map((v) => v + (Math.random() - 0.5) * 2.4);
+      ms = 900;
+      anims.push({ start: performance.now(), ms, step: (t) => {
+        const k = 1 - (1 - t) ** 3; // ease-out
+        for (let j = 0; j < target.length; j++) attr.array[j] = start[j] + (target[j] - start[j]) * k;
+        attr.needsUpdate = true;
+        if (t === 1) finish();
+      } });
+    }
+    requestRender();
+    return ms;
   }
 
   function exhibitMesh(e, accent) {
@@ -184,5 +217,5 @@ export function createMuseum3D(canvas, onPick) {
     if (hit) onPick(hit.object.userData.i);
   });
 
-  return { showRoom, goTo };
+  return { showRoom, goTo, restore };
 }
