@@ -11,8 +11,16 @@ const main = $('main');
 const roomOrder = data.rooms.map((r) => r.id);
 const exhibitsOf = (roomId) => data.exhibits.filter((e) => e.room === roomId).sort((a, b) => a.year - b.year);
 
-let museum3d = null; // created on first 3D visit, then reused
+let museum3d = null; // created on first 3D visit, then reused for both looks
 let current = { mode: null, room: null };
+let silentFocus = false; // focus moved by script: don't move the camera or re-announce
+
+const MODES = {
+  '3d': { label: 'Visite 3D', desc: 'Le musée en 3D complète, pour un ordinateur ou un téléphone récent.' },
+  points: { label: 'Visite 3D légère', desc: 'Le même musée dessiné en points lumineux, comme un souvenir : rapide même sur un appareil ancien.' },
+  texte: { label: 'Visite accessible', desc: 'Tout le contenu en texte, au clavier et au lecteur d’écran. La plus légère de toutes.' },
+};
+const is3D = (mode) => mode === '3d' || mode === 'points';
 
 export function announce(msg) {
   const a = $('announcer');
@@ -25,21 +33,27 @@ function notice(msg) {
   $('notice').textContent = msg || '';
 }
 
-// ---- Routing: #/<mode>/<room>  (mode = 3d | texte) ----
+// Suggested visit for this device; the visitor always chooses.
+function suggestedMode() {
+  if (!window.WebGL2RenderingContext) return 'texte';
+  // Missing deviceMemory/hardwareConcurrency (Safari, Firefox) counts as a strong device.
+  const weak = (navigator.deviceMemory && navigator.deviceMemory <= 4) || navigator.hardwareConcurrency <= 4;
+  return weak ? 'points' : '3d';
+}
+
+// ---- Routing: #/ = entry screen, #/<mode>/<room> (mode = 3d | points | texte) ----
 function parseHash() {
   const [mode, room] = location.hash.replace(/^#\/?/, '').split('/');
-  return {
-    mode: mode === '3d' || mode === 'texte' ? mode : localStorage.getItem('mode') || '3d',
-    room: roomOrder.includes(room) ? room : 'hall',
-  };
+  return { mode: MODES[mode] ? mode : null, room: roomOrder.includes(room) ? room : 'hall' };
 }
 const href = (mode, room) => `#/${mode}/${room}`;
 
 async function route() {
   let { mode, room } = parseHash();
-  if (mode === '3d' && !museum3d) {
+  notice('');
+  if (is3D(mode) && !museum3d) {
     try {
-      const { createMuseum3D } = await import('./scene.js'); // three.js only loads for the 3D visit
+      const { createMuseum3D } = await import('./scene.js'); // three.js only loads for the 3D visits
       museum3d = createMuseum3D($('museum'), (i) => main.querySelectorAll('.stop')[i]?.click());
     } catch (err) {
       console.error(err);
@@ -47,28 +61,47 @@ async function route() {
       mode = 'texte';
     }
   }
-  localStorage.setItem('mode', mode);
+  if (mode) localStorage.setItem('mode', mode);
   const changed = mode !== current.mode || room !== current.room;
   current = { mode, room };
   renderChrome();
-  mode === '3d' ? render3D(room) : renderTexte(room);
+  if (!mode) renderAccueil();
+  else if (is3D(mode)) render3D(room, mode);
+  else renderTexte(room);
   if (changed) {
     const h1 = main.querySelector('h1');
     document.title = `${h1.textContent} — Musée 2046`;
+    silentFocus = true;
     h1.focus();
+    silentFocus = false;
   }
 }
 
 function renderChrome() {
   const { mode, room } = current;
-  for (const m of ['3d', 'texte']) {
+  for (const m of Object.keys(MODES)) {
     const a = $(`mode-${m}`);
     a.href = href(m, room);
     m === mode ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
   }
-  $('brand').href = href(mode, 'hall');
-  $('stage').hidden = mode !== '3d';
-  document.body.dataset.mode = mode;
+  $('stage').hidden = !is3D(mode);
+  document.body.dataset.mode = is3D(mode) ? '3d' : mode || 'accueil';
+}
+
+// ---- Entry screen: story + three equal choices ----
+function renderAccueil() {
+  const suggested = suggestedMode();
+  const last = localStorage.getItem('mode');
+  main.innerHTML = `
+    <h1 tabindex="-1">${esc(data.museum.title)} <span class="period">${esc(data.museum.subtitle)}</span></h1>
+    <p class="lede">${esc(data.museum.story)}</p>
+    <h2>Choisissez votre visite</h2>
+    <p>Les trois visites montrent les mêmes salles et les mêmes œuvres. Vous pourrez changer à tout moment avec les boutons en haut de la page.</p>
+    <ul class="cards choices">${Object.entries(MODES).map(([m, { label, desc }]) => `<li><a href="${href(m, 'hall')}">
+      <strong>${label}</strong> <span>${desc}</span>
+      ${m === suggested ? '<em class="tag">Conseillée pour cet appareil</em>' : ''}
+      ${m === last && m !== suggested ? '<em class="tag">Votre dernier choix</em>' : ''}
+    </a></li>`).join('')}</ul>`;
 }
 
 // Doors of the hall: one per room, then one per défi module
@@ -126,18 +159,18 @@ function articleHTML(e) {
 }
 const metaHTML = (e) => `${e.year}${e.fiction ? ' · <span class="tag">Anticipation</span>' : ''}`;
 function bodyHTML(e) {
-  return `${e.image ? `<figure><img src="${esc(e.image)}" alt="${esc(e.alt)}" loading="lazy"></figure>` : ''}
+  return `${e.image && e.alt ? `<figure><img src="${esc(e.image)}" alt="${esc(e.alt)}" loading="lazy"></figure>` : ''}
     <p class="lede">${esc(e.short)}</p>
     <p>${esc(e.long)}</p>
     <p class="source">Source : ${e.source.url ? `<a href="${esc(e.source.url)}">${esc(e.source.label)}</a>` : esc(e.source.label)}</p>`;
 }
 
 // ---- 3D visit: the canvas is decoration, the DOM list below drives it ----
-function render3D(roomId) {
+function render3D(roomId, look) {
   const room = data.rooms.find((r) => r.id === roomId);
   let stops;
   if (roomId === 'hall') {
-    const { rooms, doors } = hallDoors('3d');
+    const { rooms, doors } = hallDoors(look);
     stops = [...rooms, ...doors];
   } else {
     stops = exhibitsOf(roomId).map((e) => ({ label: e.title, sub: e.year, kind: 'exhibit', exhibit: e }));
@@ -152,13 +185,14 @@ function render3D(roomId) {
         : s.href ? `<a class="stop" data-i="${i}" href="${esc(s.href)}">${esc(s.label)} <span>${esc(s.sub)}</span></a>`
         : `<button type="button" class="stop" data-i="${i}" aria-disabled="true">${esc(s.label)} <span>${esc(s.sub)}</span></button>`
       }</li>`).join('') || '<li>Les œuvres arrivent bientôt.</li>'}</ul>
-      ${roomNav('3d', roomId)}
+      ${roomNav(look, roomId)}
     </section>`;
 
-  museum3d.showRoom(roomId, stops);
+  museum3d.showRoom(roomId, stops, look);
   const els = [...main.querySelectorAll('.stop')];
   els.forEach((el, i) => {
     el.addEventListener('focus', () => {
+      if (silentFocus) return;
       museum3d.goTo(i);
       announce(stops[i].exhibit ? `${stops[i].label}, ${stops[i].sub}. ${stops[i].exhibit.short}` : `${stops[i].label}. ${stops[i].sub}`);
     });
@@ -187,7 +221,11 @@ function openFiche(e, from) {
   $('fiche').showModal();
 }
 $('fiche-close').addEventListener('click', () => $('fiche').close());
-$('fiche').addEventListener('close', () => opener?.focus());
+$('fiche').addEventListener('close', () => {
+  silentFocus = true;
+  opener?.focus();
+  silentFocus = false;
+});
 
 // Skip link without breaking the hash router
 $('skip').addEventListener('click', (ev) => { ev.preventDefault(); main.focus(); });

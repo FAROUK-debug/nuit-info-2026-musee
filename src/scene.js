@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { MeshSurfaceSampler } from 'three/addons/math/MeshSurfaceSampler.js';
 
 const ROOM_COLORS = {
   hall: 0xf2b544, '2006-2015': 0x6fc3df, '2016-2025': 0xb48cf2,
@@ -17,9 +18,7 @@ export function createMuseum3D(canvas, onPick) {
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0x12161c);
   scene.fog = new THREE.Fog(0x12161c, 10, 26);
-  // Env map so metal materials reflect something instead of rendering black
-  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
-  scene.environmentIntensity = 0.6;
+  let envMap = null; // built on first solid room only: the light look never pays for it
   scene.add(new THREE.HemisphereLight(0xfff4e0, 0x202630, 0.6));
 
   const camera = new THREE.PerspectiveCamera(55, 1, 0.1, 100);
@@ -64,8 +63,18 @@ export function createMuseum3D(canvas, onPick) {
     });
   }
 
-  function showRoom(roomId, stops) {
+  function showRoom(roomId, stops, look = '3d') {
     if (room) { scene.remove(room); dispose(room); }
+    const points = look === 'points';
+    if (!points && !envMap) {
+      // Env map so metal materials reflect something instead of rendering black
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      envMap = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+      pmrem.dispose();
+    }
+    scene.environment = points ? null : envMap;
+    scene.environmentIntensity = 0.6;
+    renderer.setPixelRatio(points ? 1 : Math.min(devicePixelRatio, 2));
     room = new THREE.Group();
     views = []; picks = [];
     const accent = ROOM_COLORS[roomId] ?? 0xf2b544;
@@ -90,9 +99,36 @@ export function createMuseum3D(canvas, onPick) {
       room.add(item);
       views.push({ pos: pos.clone().multiplyScalar(0.2).setY(1.6), look: pos.clone().setY(1.4) });
     });
+    if (points) toPoints(room);
     scene.add(room);
     if (views[0]) jump(views[0]);
     requestRender();
+  }
+
+  // Light look: every surface becomes a cloud of dots (one cheap draw per object, no lighting)
+  function toPoints(group) {
+    const meshes = [];
+    group.traverse((o) => o.isMesh && meshes.push(o));
+    for (const m of meshes) {
+      const sampler = new MeshSurfaceSampler(m).build();
+      const area = sampler.distribution.at(-1) * m.scale.x * m.scale.y; // rough surface in m², the 900 minimum covers stretched objects
+      const n = Math.round(Math.min(6000, Math.max(900, area * 60)));
+      const pos = new Float32Array(n * 3), p = new THREE.Vector3();
+      for (let k = 0; k < n; k++) { sampler.sample(p); p.toArray(pos, k * 3); }
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      const src = m.material;
+      const glow = src.emissive?.getHex() && src.emissiveIntensity > 0.3; // lit door panels keep their glow colour
+      const color = (glow ? src.emissive : src.color).clone();
+      const dots = new THREE.Points(geo, new THREE.PointsMaterial({ color, size: 0.06, toneMapped: false }));
+      dots.position.copy(m.position); dots.rotation.copy(m.rotation); dots.scale.copy(m.scale);
+      dots.userData = m.userData;
+      m.parent.add(dots);
+      m.removeFromParent();
+      m.geometry.dispose(); src.map?.dispose(); src.dispose();
+      const i = picks.indexOf(m);
+      if (i >= 0) picks[i] = dots;
+    }
   }
 
   function exhibitMesh(e, accent) {
@@ -139,6 +175,7 @@ export function createMuseum3D(canvas, onPick) {
 
   // Mouse/touch: same action as the matching DOM button
   const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+  ray.params.Points.threshold = 0.15;
   canvas.addEventListener('click', (ev) => {
     const r = canvas.getBoundingClientRect();
     ndc.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1);

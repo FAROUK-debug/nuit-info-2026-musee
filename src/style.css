@@ -29,8 +29,8 @@ h1:focus { outline: none; } /* focused by script on page change, not by the user
   padding: .75rem clamp(1rem, 3vw, 2rem); background: var(--ink); border-bottom: 1px solid var(--line); }
 .brand { font: 600 1.25rem var(--display); color: var(--paper); text-decoration: none; }
 .brand span { color: var(--muted); font: 400 .95rem var(--body); margin-left: .4rem; }
-.modes { display: flex; gap: .25rem; padding: .25rem; border: 1px solid var(--line); border-radius: 999px; }
-.modes a { padding: .45rem 1rem; border-radius: 999px; color: var(--paper); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+.modes { display: flex; flex-wrap: wrap; gap: .25rem; padding: .25rem; border: 1px solid var(--line); border-radius: 999px; }
+.modes a { padding: .45rem .85rem; border-radius: 999px; color: var(--paper); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
 .modes a[aria-current='page'] { background: var(--amber); color: var(--ink); font-weight: 700; }
 .notice { margin: 0; padding: .75rem 2rem; background: var(--ink-2); border-bottom: 2px solid var(--amber); }
 
@@ -48,6 +48,8 @@ img { max-width: 100%; height: auto; border-radius: 6px; }
 .cards a, .cards p { display: block; height: 100%; margin: 0; padding: 1rem 1.1rem; border: 1px solid var(--line); border-radius: 8px; background: var(--ink-2); color: var(--paper); text-decoration: none; }
 .cards a:hover { border-color: var(--amber); }
 .cards span { display: block; color: var(--muted); font-size: .95rem; margin-top: .25rem; }
+.choices .tag { display: inline-block; margin-top: .6rem; font-style: normal; }
+.choices strong { font: 600 1.25rem var(--display); }
 .room-nav ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; margin-top: 3rem; }
 
 /* ---- 3D visit ---- */
