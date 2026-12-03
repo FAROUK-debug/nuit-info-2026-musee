@@ -9,12 +9,12 @@ Un musée virtuel en 3D, **ouvert et accessible à tous** : visite 3D (Three.js)
 |---|---|---|---|
 | A — Musée | Farouk (lead), Linda, Eya | Défi national : le musée | racine (`src/`, `content/`) |
 | B | Ahmed (sub-lead), Achref, Dali | Info ou intox ? · DocAgent · Description Produit Caméléon · déploiement | `defis/info-ou-intox`, `defis/docagent`, `defis/cameleon` |
-| C | Ali (sub-lead), Chaima, Bochra | IA qu'à demander (serveur MCP) · Cyber Escape Challenge | `defis/mcp`, `defis/cyber-escape` |
+| C | Ali (sub-lead), Chaima, Bochra | Mascotte d'antan · Cyber Escape Challenge | `defis/mascotte`, `defis/cyber-escape` |
 
 ## Règles (à lire avant de coder)
 
 1. **Jamais de push sur `main`.** Une branche par tâche : `defi/<nom>-<tache>` ou `musee/<tache>`.
-2. **Chaque défi a sa branche** : `defi/mcp`, `defi/cyber-escape`, `defi/info-ou-intox`, `defi/docagent`, `defi/cameleon`.
+2. **Chaque défi a sa branche** : `defi/mascotte`, `defi/cyber-escape`, `defi/info-ou-intox`, `defi/docagent`, `defi/cameleon`.
    Vos PR de défi visent **la branche de votre défi**, pas `main`. Farouk fusionne ensuite la branche du défi dans `main` quand elle est stable.
    Les PR du musée (`musee/*`) visent `main`.
 3. **Tout passe par une Pull Request.** Claude relit chaque PR et poste un commentaire en français :

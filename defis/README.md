@@ -9,7 +9,7 @@ Chaque défi a **une porte dans le hall** du musée (visite 3D et visite accessi
 ```
 
 Tant qu'il n'y a pas d'`index.html`, la porte s'affiche « bientôt ouvert ».
-Option : `"href": "https://..."` pour envoyer la porte vers une adresse externe (ex. la doc du serveur MCP).
+Option : `"href": "https://..."` pour envoyer la porte vers une adresse externe.
 
 ## 2. La page : `index.html`
 

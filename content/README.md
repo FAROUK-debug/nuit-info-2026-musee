@@ -1,6 +1,6 @@
 # Contenu du musée — `exhibits.json`
 
-Un seul fichier nourrit **les deux visites** (3D et accessible). Les équipes MCP, DocAgent et Info ou intox le lisent aussi : **ne changez pas les noms des champs** sans prévenir Farouk.
+Un seul fichier nourrit **les deux visites** (3D et accessible). Les équipes DocAgent, Info ou intox et Mascotte le lisent aussi : **ne changez pas les noms des champs** sans prévenir Farouk.
 
 ## Structure
 
