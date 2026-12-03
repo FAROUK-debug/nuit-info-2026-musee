@@ -92,54 +92,6 @@
       "fiction": false
     },
     {
-      "id": "ondes-gravitationnelles",
-      "room": "2006-2015",
-      "year": 2015,
-      "title": "On entend l'Univers : les ondes gravitationnelles",
-      "short": "Les détecteurs LIGO captent pour la première fois une vibration de l'espace-temps, prédite par Einstein cent ans plus tôt.",
-      "long": "Le 14 septembre 2015, les deux détecteurs LIGO aux États-Unis enregistrent une minuscule vibration de l'espace-temps. Elle vient de la fusion de deux trous noirs, à environ 1,3 milliard d'années-lumière. Einstein avait prédit ces ondes en 1916 sans croire qu'on les mesurerait un jour. La découverte, annoncée en février 2016, vaut le prix Nobel de physique 2017 à Rainer Weiss, Barry Barish et Kip Thorne.",
-      "image": "assets/exhibits/ondes-gravitationnelles.webp",
-      "model": null,
-      "alt": "Illustration 3D : deux petites sphères côte à côte au centre de cercles de lumière bleue de plus en plus grands, comme des ondes.",
-      "source": {
-        "label": "Abbott et al., Physical Review Letters, 2016",
-        "url": "https://doi.org/10.1103/PhysRevLett.116.061102"
-      },
-      "fiction": false
-    },
-    {
-      "id": "accord-de-paris",
-      "room": "2006-2015",
-      "year": 2015,
-      "title": "L'Accord de Paris sur le climat",
-      "short": "Presque tous les pays du monde s'engagent ensemble à limiter le réchauffement climatique.",
-      "long": "Le 12 décembre 2015, à la COP21 de Paris, 196 parties adoptent un accord commun : contenir le réchauffement bien en dessous de 2 °C par rapport à l'ère préindustrielle, et poursuivre les efforts pour le limiter à 1,5 °C. Chaque pays présente ses propres objectifs et doit les renforcer tous les cinq ans. C'est la première fois que le monde entier signe un plan commun contre le changement climatique.",
-      "image": "assets/exhibits/accord-de-paris.webp",
-      "model": null,
-      "alt": "Illustration 3D : la Terre en bleu et vert, entourée d'un anneau lumineux qui la protège.",
-      "source": {
-        "label": "ONU Climat (CCNUCC), l'Accord de Paris",
-        "url": "https://unfccc.int/process-and-meetings/the-paris-agreement"
-      },
-      "fiction": false
-    },
-    {
-      "id": "alphago",
-      "room": "2016-2025",
-      "year": 2016,
-      "title": "AlphaGo bat un champion de go",
-      "short": "Un programme d'IA bat Lee Sedol, l'un des meilleurs joueurs de go, un jeu qu'on croyait trop complexe pour les machines.",
-      "long": "En mars 2016 à Séoul, le programme AlphaGo de DeepMind bat le champion sud-coréen Lee Sedol 4 parties à 1. Le go compte plus de positions possibles que d'atomes dans l'Univers observable : impossible de tout calculer. AlphaGo a appris en étudiant des parties humaines puis en jouant contre lui-même. Ce succès lance une décennie où l'apprentissage profond s'attaque à des problèmes scientifiques réels.",
-      "image": "assets/exhibits/alphago.webp",
-      "model": null,
-      "alt": "Illustration 3D : un plateau de go en bois avec des pierres noires et blanches, et un point lumineux violet au-dessus d'une intersection.",
-      "source": {
-        "label": "Silver et al., Nature, 2016",
-        "url": "https://doi.org/10.1038/nature16961"
-      },
-      "fiction": false
-    },
-    {
       "id": "trou-noir-image",
       "room": "2016-2025",
       "year": 2019,
@@ -152,22 +104,6 @@
       "source": {
         "label": "Event Horizon Telescope Collaboration, The Astrophysical Journal Letters, 2019",
         "url": "https://doi.org/10.3847/2041-8213/ab0ec7"
-      },
-      "fiction": false
-    },
-    {
-      "id": "vaccins-arn",
-      "room": "2016-2025",
-      "year": 2020,
-      "title": "Les vaccins à ARN messager",
-      "short": "Moins d'un an après l'apparition de la Covid-19, des vaccins d'un type nouveau sont autorisés et protègent des millions de personnes.",
-      "long": "En décembre 2020, les premiers vaccins à ARN messager contre la Covid-19 sont autorisés, moins d'un an après le début de la pandémie. Ils reposent sur des décennies de recherche, notamment celle de Katalin Karikó et Drew Weissman, qui ont trouvé comment rendre l'ARN messager utilisable sans déclencher d'inflammation. Ils reçoivent le prix Nobel de médecine en 2023. Cette technologie est maintenant étudiée contre d'autres maladies.",
-      "image": "assets/exhibits/vaccins-arn.webp",
-      "model": null,
-      "alt": "Illustration 3D : un flacon de vaccin en verre au liquide violet, à côté d'un brin d'ARN en spirale lumineuse.",
-      "source": {
-        "label": "Prix Nobel de physiologie ou médecine 2023",
-        "url": "https://www.nobelprize.org/prizes/medicine/2023/summary/"
       },
       "fiction": false
     },
@@ -236,38 +172,6 @@
       "fiction": true
     },
     {
-      "id": "oceans-proteges",
-      "room": "2026-2035",
-      "year": 2030,
-      "title": "30 % des océans protégés",
-      "short": "Anticipation : l'objectif mondial de protéger 30 % des terres et des mers d'ici 2030 est atteint.",
-      "long": "Récit d'anticipation, inspiré d'un vrai engagement. En décembre 2022, le cadre mondial pour la biodiversité de Kunming-Montréal fixe un objectif : protéger au moins 30 % des terres et des mers d'ici 2030. Dans notre récit, l'objectif est tenu : des réserves marines reliées entre elles laissent les poissons, les coraux et les herbiers se reconstituer, et la pêche locale y gagne.",
-      "image": "assets/exhibits/oceans-proteges.webp",
-      "model": null,
-      "alt": "Illustration 3D : la Terre entourée de trois anneaux verts lumineux qui représentent les zones marines protégées.",
-      "source": {
-        "label": "Convention sur la diversité biologique, cible 3 (objectif réel, la réussite est imaginée)",
-        "url": "https://www.cbd.int/gbf/targets/3"
-      },
-      "fiction": true
-    },
-    {
-      "id": "paludisme-recul",
-      "room": "2026-2035",
-      "year": 2032,
-      "title": "Le paludisme en net recul",
-      "short": "Anticipation : grâce aux vaccins et aux moustiquaires, le paludisme ne tue presque plus d'enfants.",
-      "long": "Récit d'anticipation, inspiré de faits réels. Le paludisme tue encore des centaines de milliers de personnes par an, surtout des enfants en Afrique. Depuis 2021, l'OMS recommande les premiers vaccins contre cette maladie. Dans notre récit, vaccins, moustiquaires et traitements rapides, distribués largement, font chuter les décès d'enfants à presque zéro dans les pays les plus touchés.",
-      "image": "assets/exhibits/paludisme-recul.webp",
-      "model": null,
-      "alt": "Illustration 3D : un flacon de vaccin en verre au liquide vert, à côté d'une spirale lumineuse.",
-      "source": {
-        "label": "OMS, fiche d'information sur le paludisme (faits réels, la réussite est imaginée)",
-        "url": "https://www.who.int/news-room/fact-sheets/detail/malaria"
-      },
-      "fiction": true
-    },
-    {
       "id": "electricite-pour-tous",
       "room": "2026-2035",
       "year": 2035,
@@ -312,22 +216,6 @@
       "source": {
         "label": "PNUE et OMM, Évaluation scientifique de l'appauvrissement de la couche d'ozone, 2023 (prévision réelle)",
         "url": "https://ozone.unep.org/science/assessment/sap"
-      },
-      "fiction": true
-    },
-    {
-      "id": "ecole-toutes-langues",
-      "room": "2036-2046",
-      "year": 2042,
-      "title": "L'école ouverte dans toutes les langues",
-      "short": "Anticipation : une école en ligne gratuite enseigne dans des milliers de langues, même hors connexion.",
-      "long": "Récit d'anticipation du musée. Beaucoup d'enfants apprennent encore dans une langue qu'ils ne parlent pas à la maison. Dans notre récit, une école publique en ligne, libre et gratuite, propose les cours de base dans des milliers de langues, y compris les langues rares et les langues des signes. Elle marche sur un vieux téléphone et sans connexion permanente, et des enseignants humains restent au centre.",
-      "image": "assets/exhibits/ecole-toutes-langues.webp",
-      "model": null,
-      "alt": "Illustration 3D : un livre ouvert d'où s'envolent de petits signes lumineux orange.",
-      "source": {
-        "label": "Récit d'anticipation du musée (fiction)",
-        "url": null
       },
       "fiction": true
     },
@@ -392,6 +280,326 @@
       "source": {
         "label": "Abu-Shawareb et al., Physical Review Letters, 2024",
         "url": "https://doi.org/10.1103/PhysRevLett.132.065102"
+      },
+      "fiction": false
+    },
+    {
+      "id": "m-pesa",
+      "room": "2006-2015",
+      "year": 2007,
+      "title": "M-Pesa, la banque dans un simple téléphone",
+      "short": "Au Kenya, on envoie et on reçoit de l'argent par SMS, avec un téléphone sans Internet, sans avoir de compte en banque.",
+      "long": "En mars 2007, l'opérateur kényan Safaricom lance M-Pesa : on dépose de l'argent chez un petit commerçant, puis on l'envoie par SMS à n'importe qui. Des millions de personnes qui n'avaient jamais eu de compte en banque peuvent enfin épargner et recevoir de l'argent de leur famille. Une étude publiée dans Science en 2016 estime que M-Pesa a sorti environ 2 % des foyers kényans de la pauvreté. L'idée a ensuite été copiée dans des dizaines de pays.",
+      "image": null,
+      "model": null,
+      "alt": "",
+      "source": {
+        "label": "Suri et Jack, Science, 2016",
+        "url": "https://doi.org/10.1126/science.aah5309"
+      },
+      "fiction": false
+    },
+    {
+      "id": "reserve-graines-svalbard",
+      "room": "2006-2015",
+      "year": 2008,
+      "title": "La réserve mondiale de graines du Svalbard",
+      "short": "Une « arche de Noé » des plantes, creusée dans la glace arctique, garde les graines de toutes les cultures du monde.",
+      "long": "En février 2008, la Norvège ouvre une réserve creusée dans une montagne de l'archipel du Svalbard, près du pôle Nord. Elle garde au froid des copies des graines de presque tous les pays : blé, riz, haricots, des millions d'échantillons. En 2015, elle sert pour la première fois : des chercheurs qui ont dû fuir Alep à cause de la guerre en Syrie récupèrent leurs graines et relancent leurs cultures au Liban et au Maroc. La mémoire de l'agriculture humaine est à l'abri.",
+      "image": null,
+      "model": null,
+      "alt": "",
+      "source": {
+        "label": "Svalbard Global Seed Vault",
+        "url": "https://www.seedvault.no/"
+      },
+      "fiction": false
+    },
+    {
+      "id": "raspberry-pi",
+      "room": "2006-2015",
+      "year": 2012,
+      "title": "Raspberry Pi, un ordinateur pour 35 dollars",
+      "short": "Un ordinateur complet, grand comme une carte de crédit, pour que chaque enfant puisse apprendre à programmer.",
+      "long": "En février 2012, une fondation britannique sort le Raspberry Pi : un vrai ordinateur sur une petite carte, vendu environ 35 dollars. L'idée de départ : redonner aux jeunes l'envie de comprendre et de programmer les machines, pas seulement de les utiliser. Des millions d'exemplaires servent depuis dans les écoles, les clubs et les laboratoires, y compris là où un ordinateur classique coûte trop cher.",
+      "image": null,
+      "model": null,
+      "alt": "",
+      "source": {
+        "label": "Raspberry Pi Foundation",
+        "url": "https://www.raspberrypi.org/about/"
+      },
+      "fiction": false
+    },
+    {
+      "id": "foldscope",
+      "room": "2006-2015",
+      "year": 2014,
+      "title": "Foldscope, le microscope en papier",
+      "short": "Un microscope en papier plié, qui coûte environ un dollar et grossit plus de cent fois.",
+      "long": "En 2014, Manu Prakash et son équipe de l'université Stanford présentent le Foldscope : un microscope qu'on fabrique en pliant une feuille de papier, avec une petite lentille. Il coûte environ un dollar, tient dans la poche et grossit plus de cent fois. Des centaines de milliers d'enfants et de chercheurs dans le monde l'utilisent pour observer l'eau, les insectes ou les plantes. La science n'a plus besoin d'un laboratoire coûteux pour commencer.",
+      "image": null,
+      "model": null,
+      "alt": "",
+      "source": {
+        "label": "Cybulski, Clements et Prakash, PLOS ONE, 2014",
+        "url": "https://doi.org/10.1371/journal.pone.0098781"
+      },
+      "fiction": false
+    },
+    {
+      "id": "future-library",
+      "room": "2006-2015",
+      "year": 2014,
+      "title": "Future Library, des livres pour 2114",
+      "short": "Une œuvre d'art à Oslo : chaque année, un écrivain offre un livre que personne ne lira avant 2114.",
+      "long": "En 2014, l'artiste écossaise Katie Paterson lance Future Library à Oslo. Chaque année jusqu'en 2114, un écrivain remet un manuscrit qui reste scellé, sans que personne ne puisse le lire. Mille arbres ont été plantés dans une forêt près d'Oslo : ils serviront à imprimer les cent livres en 2114. Margaret Atwood a été la première autrice. Une œuvre sur la patience et sur la mémoire transmise à des gens qui ne sont pas encore nés.",
+      "image": null,
+      "model": null,
+      "alt": "",
+      "source": {
+        "label": "Future Library, Katie Paterson",
+        "url": "https://www.futurelibrary.no/"
+      },
+      "fiction": false
+    },
+    {
+      "id": "upi-inde",
+      "room": "2016-2025",
+      "year": 2016,
+      "title": "UPI, payer par téléphone dans toute l'Inde",
+      "short": "Un système public indien permet de payer instantanément par téléphone, gratuitement, du grand magasin au marchand de rue.",
+      "long": "En 2016, l'Inde lance l'UPI (Unified Payments Interface), un réseau public de paiement instantané. Avec un simple téléphone, on paie en quelques secondes, sans frais, en scannant un QR code, même chez un marchand de thé dans la rue. En quelques années, il devient le plus grand système de paiement instantané du monde, avec des milliards de paiements chaque mois. C'est une infrastructure publique et ouverte, que d'autres pays commencent à adopter.",
+      "image": null,
+      "model": null,
+      "alt": "",
+      "source": {
+        "label": "NPCI, Unified Payments Interface",
+        "url": "https://www.npci.org.in/what-we-do/upi/product-overview"
+      },
+      "fiction": false
+    },
+    {
+      "id": "fleuve-whanganui",
+      "room": "2016-2025",
+      "year": 2017,
+      "title": "Le fleuve Whanganui devient une personne",
+      "short": "En Nouvelle-Zélande, une loi reconnaît un fleuve comme une personne juridique, avec des droits, comme un être humain.",
+      "long": "En mars 2017, le Parlement de Nouvelle-Zélande adopte une loi qui fait du fleuve Whanganui une personne juridique, appelée Te Awa Tupua. C'est l'aboutissement d'un combat de près de 140 ans mené par les Māori, pour qui le fleuve est un ancêtre. Deux gardiens, l'un nommé par les Māori et l'autre par l'État, parlent en son nom. Polluer le fleuve, c'est désormais porter atteinte à une personne.",
+      "image": null,
+      "model": null,
+      "alt": "",
+      "source": {
+        "label": "Te Awa Tupua (Whanganui River Claims Settlement) Act 2017",
+        "url": "https://www.legislation.govt.nz/act/public/2017/0007/latest/whole.html"
+      },
+      "fiction": false
+    },
+    {
+      "id": "dart-asteroide",
+      "room": "2016-2025",
+      "year": 2022,
+      "title": "DART, l'humanité dévie un astéroïde",
+      "short": "Une sonde de la NASA percute volontairement un petit astéroïde et change sa trajectoire : le premier test de défense de la planète.",
+      "long": "Le 26 septembre 2022, la sonde DART de la NASA fonce sur Dimorphos, un petit astéroïde de 160 mètres qui tourne autour d'un plus gros. L'impact raccourcit son tour d'environ 33 minutes : pour la première fois, l'humanité a modifié le mouvement d'un corps céleste. Dimorphos ne menaçait pas la Terre, c'était un test. Il montre qu'on pourrait un jour détourner un astéroïde dangereux.",
+      "image": null,
+      "model": null,
+      "alt": "",
+      "source": {
+        "label": "NASA, mission DART",
+        "url": "https://science.nasa.gov/mission/dart/"
+      },
+      "fiction": false
+    },
+    {
+      "id": "rouleaux-herculanum",
+      "room": "2016-2025",
+      "year": 2023,
+      "title": "On lit un rouleau brûlé il y a 2 000 ans",
+      "short": "Grâce à l'IA, un étudiant lit le premier mot d'un rouleau carbonisé par le Vésuve, sans l'ouvrir : « pourpre ».",
+      "long": "En 79, l'éruption du Vésuve carbonise la bibliothèque d'une villa romaine d'Herculanum : des centaines de rouleaux de papyrus, impossibles à dérouler sans les détruire. Des chercheurs les scannent aux rayons X, puis lancent un concours ouvert à tous, le Vesuvius Challenge. En octobre 2023, Luke Farritor, un étudiant de 21 ans, lit avec l'IA le premier mot : « πορφύρας », pourpre. En 2024, trois jeunes chercheurs déchiffrent des passages entiers d'un texte philosophique perdu depuis deux mille ans.",
+      "image": null,
+      "model": null,
+      "alt": "",
+      "source": {
+        "label": "Vesuvius Challenge",
+        "url": "https://scrollprize.org/"
+      },
+      "fiction": false
+    },
+    {
+      "id": "cerveau-mouche",
+      "room": "2016-2025",
+      "year": 2024,
+      "title": "La carte complète du cerveau d'une mouche",
+      "short": "Pour la première fois, les 140 000 neurones d'un cerveau adulte et toutes leurs connexions sont cartographiés.",
+      "long": "En octobre 2024, le consortium FlyWire publie dans la revue Nature la carte complète du cerveau d'une mouche du vinaigre : environ 140 000 neurones et des dizaines de millions de connexions. Le travail a mêlé l'IA et des centaines de personnes, chercheurs et bénévoles, qui ont vérifié la carte à la main en ligne. C'est la première fois qu'on voit tout le câblage d'un cerveau adulte qui marche, vole et apprend. Une étape vers la compréhension de notre propre cerveau.",
+      "image": null,
+      "model": null,
+      "alt": "",
+      "source": {
+        "label": "FlyWire, Nature, 2024",
+        "url": "https://flywire.ai/"
+      },
+      "fiction": false
+    },
+    {
+      "id": "satellites-en-bois",
+      "room": "2026-2035",
+      "year": 2027,
+      "title": "Les satellites en bois",
+      "short": "Anticipation : les petits satellites sont faits en bois, qui brûle sans polluer le ciel de métal en fin de vie.",
+      "long": "Récit d'anticipation, inspiré d'un vrai projet. En 2024, l'université de Kyoto et l'entreprise Sumitomo Forestry envoient dans l'espace LignoSat, le premier satellite en bois. Le bois résiste bien dans le vide et, en retombant, il brûle complètement, sans laisser de poussières de métal dans la haute atmosphère. Dans notre récit, dès 2027, les petits satellites d'observation sont construits en bois : un ciel plus propre, grâce au plus vieux matériau de l'humanité.",
+      "image": null,
+      "model": null,
+      "alt": "",
+      "source": {
+        "label": "LignoSat, université de Kyoto, 2024 (projet réel, la suite est imaginée)",
+        "url": null
+      },
+      "fiction": true
+    },
+    {
+      "id": "dictionnaire-cachalots",
+      "room": "2026-2035",
+      "year": 2030,
+      "title": "Le premier dictionnaire des cachalots",
+      "short": "Anticipation : grâce à l'IA, des chercheurs comprennent une dizaine de signaux que les cachalots échangent entre eux.",
+      "long": "Récit d'anticipation, inspiré d'un vrai projet. Les cachalots communiquent par séries de clics, appelées « codas ». Le projet CETI enregistre des milliers d'heures de ces clics au large de la Dominique et cherche leur structure avec l'IA. Dans notre récit, en 2030, l'équipe publie un petit dictionnaire : une dizaine de signaux compris, comme un appel entre mère et petit. Pas encore une conversation, mais la première fois qu'on comprend un peu une autre espèce.",
+      "image": null,
+      "model": null,
+      "alt": "",
+      "source": {
+        "label": "Project CETI (projet réel, le dictionnaire est imaginé)",
+        "url": "https://www.projectceti.org/"
+      },
+      "fiction": true
+    },
+    {
+      "id": "debris-spatiaux",
+      "room": "2026-2035",
+      "year": 2032,
+      "title": "Le premier satellite mort retiré de l'espace",
+      "short": "Anticipation : un robot attrape un vieux satellite en panne et le fait brûler dans l'atmosphère.",
+      "long": "Récit d'anticipation, inspiré de vrais projets. Des dizaines de milliers de débris tournent autour de la Terre et menacent les satellites en service. L'Agence spatiale européenne prépare la mission ClearSpace-1, et en 2024 la mission japonaise ADRAS-J s'est approchée d'un vieux morceau de fusée. Dans notre récit, en 2032, un robot attrape un satellite mort et le guide vers l'atmosphère, où il brûle : le premier nettoyage de l'espace.",
+      "image": null,
+      "model": null,
+      "alt": "",
+      "source": {
+        "label": "ESA, ClearSpace-1 (projet réel, la date est imaginée)",
+        "url": "https://www.esa.int/Space_Safety/ClearSpace-1"
+      },
+      "fiction": true
+    },
+    {
+      "id": "avion-electrique",
+      "room": "2026-2035",
+      "year": 2033,
+      "title": "Les premiers vols de passagers 100 % électriques",
+      "short": "Anticipation : de petits avions électriques relient des villes proches, sans carburant ni émissions en vol.",
+      "long": "Récit d'anticipation, inspiré de vrais essais. De petits avions électriques volent déjà en essai, et la Norvège s'est fixé l'objectif de rendre ses vols intérieurs courts électriques d'ici 2040. Dans notre récit, en 2033, une première ligne régulière transporte une vingtaine de passagers entre deux villes proches, avec des batteries rechargées à l'électricité renouvelable. Pour les longs vols, il faudra encore attendre.",
+      "image": null,
+      "model": null,
+      "alt": "",
+      "source": {
+        "label": "Objectif de la Norvège pour 2040 et essais d'avions électriques (faits réels, la ligne est imaginée)",
+        "url": null
+      },
+      "fiction": true
+    },
+    {
+      "id": "recyclage-enzymes",
+      "room": "2026-2035",
+      "year": 2034,
+      "title": "Le plastique recyclé par des enzymes",
+      "short": "Anticipation : des usines recyclent le plastique à l'infini grâce à des enzymes, comme une bactérie découverte au Japon.",
+      "long": "Récit d'anticipation, inspiré d'une vraie découverte. En 2016, des chercheurs japonais découvrent une bactérie, Ideonella sakaiensis, capable de « manger » le plastique des bouteilles. Des enzymes améliorées découpent ce plastique en ses briques de base, qui permettent de refaire du plastique neuf, sans perte de qualité. Une entreprise française a déjà bâti une usine pilote. Dans notre récit, en 2034, des usines recyclent ainsi les bouteilles du monde entier.",
+      "image": null,
+      "model": null,
+      "alt": "",
+      "source": {
+        "label": "Yoshida et al., Science, 2016 (découverte réelle, la suite est imaginée)",
+        "url": "https://doi.org/10.1126/science.aad6359"
+      },
+      "fiction": true
+    },
+    {
+      "id": "cerveau-souris",
+      "room": "2036-2046",
+      "year": 2039,
+      "title": "La carte complète du cerveau d'une souris",
+      "short": "Anticipation : après la mouche, les 70 millions de neurones d'un cerveau de souris sont cartographiés.",
+      "long": "Récit d'anticipation, inspiré de vrais travaux. En 2024, on a cartographié tout le cerveau d'une mouche, et en 2025 le projet MICrONS a publié la carte d'un millimètre cube de cerveau de souris. Dans notre récit, en 2039, le cerveau entier d'une souris est cartographié, environ 70 millions de neurones. Pour la première fois, on comprend comment un cerveau de mammifère est câblé, ce qui aide à étudier la mémoire.",
+      "image": null,
+      "model": null,
+      "alt": "",
+      "source": {
+        "label": "FlyWire 2024 et MICrONS 2025 (travaux réels, la suite est imaginée)",
+        "url": null
+      },
+      "fiction": true
+    },
+    {
+      "id": "bibliotheque-herculanum",
+      "room": "2036-2046",
+      "year": 2041,
+      "title": "Les livres perdus d'Herculanum sont lus",
+      "short": "Anticipation : des centaines de rouleaux brûlés par le Vésuve sont lus, et des livres perdus de l'Antiquité reviennent.",
+      "long": "Récit d'anticipation, suite d'une réussite de la salle 2. Après le premier mot lu en 2023, les chercheurs améliorent les scanners et l'IA, rouleau après rouleau. Dans notre récit, en 2041, des centaines de rouleaux de la villa d'Herculanum ont été lus. On y retrouve des textes de l'Antiquité qu'on croyait perdus pour toujours. Une bibliothèque entière revient à la mémoire de l'humanité.",
+      "image": null,
+      "model": null,
+      "alt": "",
+      "source": {
+        "label": "Vesuvius Challenge (projet réel, la suite est imaginée)",
+        "url": "https://scrollprize.org/"
+      },
+      "fiction": true
+    },
+    {
+      "id": "coraux-resistants",
+      "room": "2036-2046",
+      "year": 2043,
+      "title": "Un récif sauvé par des coraux résistants",
+      "short": "Anticipation : des coraux élevés pour résister aux vagues de chaleur font revivre une partie de la Grande Barrière.",
+      "long": "Récit d'anticipation, inspiré de vrais travaux. Les vagues de chaleur dans l'océan blanchissent et tuent les coraux. En Australie, des scientifiques sélectionnent déjà des coraux qui résistent mieux à la chaleur et les replantent sur les récifs. Dans notre récit, en 2043, une grande zone de la Grande Barrière de corail, replantée ainsi, a retrouvé ses poissons et ses couleurs.",
+      "image": null,
+      "model": null,
+      "alt": "",
+      "source": {
+        "label": "Australian Institute of Marine Science (travaux réels, la réussite est imaginée)",
+        "url": "https://www.aims.gov.au/"
+      },
+      "fiction": true
+    },
+    {
+      "id": "fleuves-ont-des-droits",
+      "room": "2036-2046",
+      "year": 2045,
+      "title": "Des fleuves avec des droits sur tous les continents",
+      "short": "Anticipation : sur chaque continent, au moins un grand fleuve est reconnu comme une personne qui a des droits.",
+      "long": "Récit d'anticipation, suite d'une réussite de la salle 2. Après le fleuve Whanganui en 2017, d'autres pays ont donné des droits à la nature : l'Équateur dans sa Constitution, la Colombie pour le fleuve Atrato, l'Espagne pour la lagune de la Mar Menor. Dans notre récit, en 2045, chaque continent a au moins un grand fleuve qui a ses gardiens et peut être défendu devant un tribunal.",
+      "image": null,
+      "model": null,
+      "alt": "",
+      "source": {
+        "label": "Whanganui 2017, Atrato 2016, Mar Menor 2022 (faits réels, la suite est imaginée)",
+        "url": null
+      },
+      "fiction": true
+    },
+    {
+      "id": "sonde-hope-mars",
+      "room": "temporaire",
+      "year": 2021,
+      "title": "La sonde Hope arrive autour de Mars",
+      "short": "La première mission interplanétaire d'un pays arabe : la sonde des Émirats arabes unis se met en orbite autour de Mars.",
+      "long": "Le 9 février 2021, la sonde Hope (Al-Amal, « l'espoir ») des Émirats arabes unis se place en orbite autour de Mars. C'est la première mission vers une autre planète menée par un pays arabe, construite avec des universités américaines et une jeune équipe émirienne. Elle étudie l'atmosphère et la météo de Mars sur toute une année martienne, et ses données sont ouvertes à tous les chercheurs.",
+      "image": null,
+      "model": null,
+      "alt": "",
+      "source": {
+        "label": "Emirates Mars Mission",
+        "url": "https://www.emiratesmarsmission.ae/"
       },
       "fiction": false
     }

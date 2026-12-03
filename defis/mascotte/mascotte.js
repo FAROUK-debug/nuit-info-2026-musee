@@ -29,7 +29,6 @@ const T = {
     oeuvre: (d) => `« ${d.title} », ${d.year}. Entrée pour ouvrir la fiche.`,
     souvenir: (n, total) => `Ça me revient ! Mémoire : ${n}${total ? `/${total}` : ''}.`,
     memoirePleine: "Toute ma mémoire est revenue. Merci, vous avez sauvé le musée !",
-    question: 'Une question pour passer. Prenez votre temps : vous pouvez aussi passer.',
     juste: (d) => `Bravo, c'est juste !${d.credits != null ? ` Crédits : ${d.credits}.` : ''}`,
     faux: "Pas tout à fait. La réponse est dans les fiches de cette salle : relisez-les, elle y est.",
     passe: 'Pas de souci, on y reviendra.',
@@ -56,7 +55,6 @@ const T = {
     oeuvre: (d) => `"${d.title}", ${d.year}. Enter opens the card.`,
     souvenir: (n, total) => `It's coming back! Memory: ${n}${total ? `/${total}` : ''}.`,
     memoirePleine: 'All my memory is back. Thank you, you saved the museum!',
-    question: 'A question to move on. Take your time: you can also skip.',
     juste: (d) => `Well done, that's right!${d.credits != null ? ` Credits: ${d.credits}.` : ''}`,
     faux: "Not quite. The answer is in this room's cards: read them again, it's there.",
     passe: "No problem, we'll come back to it.",
@@ -83,7 +81,6 @@ const T = {
     oeuvre: (d) => `«${d.title}»، ${d.year}. Enter لفتح البطاقة.`,
     souvenir: (n, total) => `بدأت أتذكر! الذاكرة: ${n}${total ? `/${total}` : ''}.`,
     memoirePleine: 'عادت إليّ ذاكرتي كلها. شكرًا، لقد أنقذت المتحف!',
-    question: 'سؤال للمرور. خذ وقتك، ويمكنك التخطي أيضًا.',
     juste: (d) => `أحسنت، إجابة صحيحة!${d.credits != null ? ` الرصيد: ${d.credits}.` : ''}`,
     faux: 'ليس تمامًا. الإجابة في بطاقات هذه القاعة: أعد قراءتها.',
     passe: 'لا بأس، سنعود إليه لاحقًا.',
@@ -280,14 +277,21 @@ window.mascotte = {
     if (total && lues.size >= total) say(t().memoirePleine, 'content', 0);
     else say(t().souvenir(lues.size, total), 'content', 1);
   },
-  question() { if (!guideActif()) say(t().question, 'reflechit', 1); else pose('reflechit'); },
+  question() { pose('reflechit'); }, // la question est dans une fenêtre du musée : Mnémo écoute, il ne parle pas par-dessus
   reponse(d) {
     if (guideActif()) return pose(d.juste ? 'content' : 'reflechit');
+    // Une fenêtre modale cache le reste de la page : Mnémo parle quand elle se ferme.
+    const modale = document.querySelector('dialog[open]');
+    if (modale) return modale.addEventListener('close', () => window.mascotte.reponse(d), { once: true });
     if (d.passe) say(t().passe, 'repos', 1);
     else if (d.juste) say(t().juste(d), 'content', 1);
     else say(t().faux, 'reflechit', 0); // une erreur aide toujours, même en « discrète »
   },
-  fin(d) { say(t().fin(d), 'content', 0); },
+  fin(d) {
+    const modale = document.querySelector('dialog[open]');
+    if (modale) return modale.addEventListener('close', () => window.mascotte.fin(d), { once: true });
+    say(t().fin(d), 'content', 0);
+  },
 };
 
 render();
