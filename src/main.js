@@ -4,6 +4,7 @@ import '@fontsource-variable/fraunces';
 import './style.css';
 import data from '../content/exhibits.json';
 import { mascotte } from './mascotte.js';
+import '../defis/mascotte/mascotte.js'; // Mnémo, la mascotte (équipe C)
 import { ask, owed, visited, score } from './quiz.js';
 import { loadVisitorExhibits } from './visiteurs.js';
 
@@ -383,7 +384,8 @@ window.musee = {
 };
 
 // The voice guide is served by équipe B on the same domain; the museum works without it
-import(/* @vite-ignore */ '/guide/guide.js').catch(() => {});
+const guideUrl = '/guide/guide.js'; // dans une variable : Vite ne cherche pas à le résoudre en dev
+import(/* @vite-ignore */ guideUrl).catch(() => {});
 
 window.addEventListener('hashchange', route);
 loadVisitorExhibits(data.exhibits).finally(route);

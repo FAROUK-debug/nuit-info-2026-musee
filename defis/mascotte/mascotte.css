@@ -1,0 +1,86 @@
+/* Mnémo : coin bas, ne cache jamais le contenu principal plus que nécessaire. Couleurs du musée (src/style.css). */
+.mnemo {
+  position: fixed; inset-block-end: 1rem; inset-inline-end: 1rem; z-index: 900;
+  display: flex; flex-direction: column; align-items: flex-end; gap: .5rem;
+  max-inline-size: min(22rem, calc(100vw - 2rem));
+  font-family: var(--body, system-ui, sans-serif); color: var(--paper, #efe8da);
+}
+.mnemo-sr, .mnemo-live { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.mnemo-bulle {
+  position: relative; background: var(--ink-2, #1d232c); border: 2px solid var(--amber, #f2b544);
+  border-radius: 1rem; padding: .9rem 2.2rem .9rem 1rem; box-shadow: 0 .5rem 1.5rem #0008;
+}
+.mnemo-bulle[hidden] { display: none; }
+.mnemo-texte { margin: 0; line-height: 1.45; }
+.mnemo-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-block-start: .6rem; }
+.mnemo-actions:empty { display: none; }
+.mnemo button { font: inherit; cursor: pointer; }
+.mnemo-actions button, .mnemo-reduire {
+  background: var(--amber, #f2b544); color: var(--ink, #12161c); border: 0; border-radius: .5rem; padding: .4rem .8rem; font-weight: 700;
+}
+.mnemo-fermer {
+  position: absolute; inset-block-start: .3rem; inset-inline-end: .3rem; inline-size: 1.8rem; block-size: 1.8rem;
+  background: none; color: var(--paper, #efe8da); border: 0; font-size: 1.3rem; line-height: 1;
+}
+
+.mnemo-reglages { background: var(--ink-2, #1d232c); border: 1px solid var(--line, #3a4350); border-radius: .75rem; padding: .4rem .8rem; font-size: .9rem; }
+.mnemo-reglages summary { cursor: pointer; color: var(--muted, #bdb5a6); }
+.mnemo-reglages[open] { display: grid; gap: .5rem; padding-block-end: .8rem; }
+.mnemo-reglages label { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
+.mnemo-reglages input[type=range] { accent-color: var(--amber, #f2b544); }
+.mnemo-reglages input[type=checkbox] { accent-color: var(--amber, #f2b544); inline-size: 1.1rem; block-size: 1.1rem; }
+
+.mnemo-hibou { background: none; border: 0; padding: 0; border-radius: 50%; }
+.mnemo-hibou img { display: block; inline-size: 96px; block-size: 96px; object-fit: contain; filter: drop-shadow(0 .3rem .5rem #0009); }
+
+/* Réduit : juste un petit hibou, réglages et bulle cachés */
+.mnemo.reduit .mnemo-reglages, .mnemo.reduit .mnemo-bulle { display: none; }
+.mnemo.reduit .mnemo-hibou img { inline-size: 48px; block-size: 48px; opacity: .75; }
+
+/* Le mouvement seulement pour qui l'accepte */
+@media (prefers-reduced-motion: no-preference) {
+  .mnemo-bulle:not([hidden]) { animation: mnemo-entre .25s ease-out; }
+  .mnemo-hibou[aria-expanded=true] img { animation: mnemo-respire 2.4s ease-in-out infinite; }
+  .mnemo.clippy .mnemo-hibou img { animation: mnemo-sautille .6s ease-in-out infinite; }
+}
+@keyframes mnemo-entre { from { opacity: 0; transform: translateY(.5rem); } }
+@keyframes mnemo-respire { 50% { transform: translateY(-4px); } }
+@keyframes mnemo-sautille { 25% { transform: rotate(-8deg) translateY(-6px); } 75% { transform: rotate(8deg) translateY(-6px); } }
+
+/* Corps : barre de mémoire + hibou */
+.mnemo-corps { display: flex; align-items: flex-end; gap: .5rem; }
+.mnemo-memoire { display: grid; gap: .2rem; font-size: .75rem; color: var(--muted, #bdb5a6); text-align: end; }
+.mnemo-memoire progress { inline-size: 5rem; block-size: .5rem; accent-color: var(--amber, #f2b544); }
+.mnemo.reduit .mnemo-memoire { display: none; }
+.mnemo-guide:empty { display: none; }
+
+/* ---- Costumes d'époque : Mnémo voyage dans le temps avec la salle ---- */
+/* 2006 : pixels et bulle brillante « Web 2.0 » */
+.mnemo.e2006 .mnemo-hibou img { image-rendering: pixelated; }
+.mnemo.e2006 .mnemo-bulle {
+  background: linear-gradient(#ffffff, #d7e8fb 55%, #b9d6f6); color: #0b2a5b; border: 2px solid #3a78c9; border-radius: .5rem;
+  font-family: Tahoma, Verdana, sans-serif; box-shadow: inset 0 1px 0 #fff, 0 3px 6px #0006;
+}
+.mnemo.e2006 .mnemo-fermer { color: #0b2a5b; }
+/* 2016 : design plat, carte de notification */
+.mnemo.e2016 .mnemo-bulle { background: #fafafa; color: #1c1c1c; border: 0; border-radius: .25rem; box-shadow: 0 2px 4px #0004, 0 8px 16px #0003; }
+.mnemo.e2016 .mnemo-fermer { color: #1c1c1c; }
+.mnemo.e2016 .mnemo-hibou img { filter: saturate(1.4) drop-shadow(0 2px 2px #0006); }
+/* 2026 : verre dépoli, lumière douce */
+.mnemo.e2026 .mnemo-bulle {
+  background: #ffffff22; border: 1px solid #ffffff55; border-radius: 1.25rem; color: var(--paper, #efe8da);
+  backdrop-filter: blur(14px) brightness(.55); -webkit-backdrop-filter: blur(14px) brightness(.55); box-shadow: 0 0 2rem #9fd3ff33;
+}
+.mnemo.e2026 .mnemo-hibou img { filter: drop-shadow(0 0 .6rem #9fd3ff88); }
+/* 2036 : hologramme bleu, lignes de balayage */
+.mnemo.e2036 .mnemo-bulle {
+  background: repeating-linear-gradient(#06222bee 0 3px, #0a3340ee 3px 4px); color: #a8f3ff; border: 1px solid #5fe1ff;
+  border-radius: .25rem; font-family: ui-monospace, Consolas, monospace; box-shadow: 0 0 1rem #5fe1ff66;
+}
+.mnemo.e2036 .mnemo-fermer { color: #a8f3ff; }
+.mnemo.e2036 .mnemo-hibou img { filter: grayscale(1) sepia(1) hue-rotate(150deg) saturate(4) brightness(1.15) drop-shadow(0 0 .6rem #5fe1ff); opacity: .85; }
+@media (prefers-reduced-motion: no-preference) {
+  .mnemo.e2036 .mnemo-hibou img { animation: mnemo-holo 3s steps(1) infinite; }
+}
+@keyframes mnemo-holo { 0%, 92%, 100% { opacity: .85; } 94% { opacity: .55; } 96% { opacity: .8; } }
