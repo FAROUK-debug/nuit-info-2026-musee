@@ -50,9 +50,9 @@
       "title": "CRISPR-Cas9, les ciseaux génétiques",
       "short": "Emmanuelle Charpentier et Jennifer Doudna montrent qu'on peut couper l'ADN à un endroit choisi.",
       "long": "En juin 2012, Emmanuelle Charpentier et Jennifer Doudna publient dans la revue Science un outil simple pour couper l'ADN à un endroit précis : CRISPR-Cas9. Il vient d'un système de défense des bactéries contre les virus. Huit ans plus tard, elles reçoivent le prix Nobel de chimie. L'outil sert aujourd'hui à la recherche sur les maladies génétiques et à l'agriculture, et pose des questions éthiques sur la modification du vivant.",
-      "image": null,
+      "image": "assets/exhibits/crispr-cas9.webp",
       "model": null,
-      "alt": "",
+      "alt": "Illustration 3D : une double hélice d'ADN bleue et blanche, coupée en son milieu par une lame de lumière dorée.",
       "source": {
         "label": "Jinek et al., Science, 2012",
         "url": "https://doi.org/10.1126/science.1225829"
@@ -66,9 +66,9 @@
       "title": "Philae se pose sur une comète",
       "short": "Pour la première fois, un robot européen se pose sur le noyau d'une comète, à plus de 500 millions de km de la Terre.",
       "long": "Le 12 novembre 2014, le petit atterrisseur Philae quitte la sonde Rosetta de l'Agence spatiale européenne et se pose sur la comète 67P/Tchourioumov-Guérassimenko. Rosetta avait voyagé dix ans pour la rejoindre. Philae rebondit et finit à l'ombre d'une falaise, mais envoie ses premières mesures. Les comètes gardent des matériaux de la naissance du Système solaire : les étudier, c'est lire nos origines.",
-      "image": null,
+      "image": "assets/exhibits/rosetta-philae.webp",
       "model": null,
-      "alt": "",
+      "alt": "Illustration 3D : un petit atterrisseur doré, posé sur ses trois pieds au-dessus d'une comète grise et bosselée.",
       "source": {
         "label": "ESA, mission Rosetta",
         "url": "https://www.esa.int/Science_Exploration/Space_Science/Rosetta"
@@ -82,9 +82,9 @@
       "title": "La découverte du boson de Higgs",
       "short": "Au CERN, près de Genève, deux expériences observent la particule qui explique pourquoi la matière a une masse.",
       "long": "Le 4 juillet 2012, les équipes des expériences ATLAS et CMS du Grand collisionneur de hadrons (LHC) du CERN annoncent la découverte d'une nouvelle particule : le boson de Higgs, prédit en 1964. Des milliers de chercheurs de plus de cent pays y ont travaillé. En 2013, François Englert et Peter Higgs reçoivent le prix Nobel de physique pour l'avoir imaginé.",
-      "image": null,
+      "image": "assets/exhibits/boson-de-higgs.webp",
       "model": null,
-      "alt": "",
+      "alt": "Illustration 3D : des anneaux métalliques de détecteur emboîtés, avec des traits de lumière bleue qui jaillissent d'un point central.",
       "source": {
         "label": "CERN, le boson de Higgs",
         "url": "https://home.cern/science/physics/higgs-boson"
@@ -98,9 +98,9 @@
       "title": "On entend l'Univers : les ondes gravitationnelles",
       "short": "Les détecteurs LIGO captent pour la première fois une vibration de l'espace-temps, prédite par Einstein cent ans plus tôt.",
       "long": "Le 14 septembre 2015, les deux détecteurs LIGO aux États-Unis enregistrent une minuscule vibration de l'espace-temps. Elle vient de la fusion de deux trous noirs, à environ 1,3 milliard d'années-lumière. Einstein avait prédit ces ondes en 1916 sans croire qu'on les mesurerait un jour. La découverte, annoncée en février 2016, vaut le prix Nobel de physique 2017 à Rainer Weiss, Barry Barish et Kip Thorne.",
-      "image": null,
+      "image": "assets/exhibits/ondes-gravitationnelles.webp",
       "model": null,
-      "alt": "",
+      "alt": "Illustration 3D : deux petites sphères côte à côte au centre de cercles de lumière bleue de plus en plus grands, comme des ondes.",
       "source": {
         "label": "Abbott et al., Physical Review Letters, 2016",
         "url": "https://doi.org/10.1103/PhysRevLett.116.061102"
@@ -114,9 +114,9 @@
       "title": "L'Accord de Paris sur le climat",
       "short": "Presque tous les pays du monde s'engagent ensemble à limiter le réchauffement climatique.",
       "long": "Le 12 décembre 2015, à la COP21 de Paris, 196 parties adoptent un accord commun : contenir le réchauffement bien en dessous de 2 °C par rapport à l'ère préindustrielle, et poursuivre les efforts pour le limiter à 1,5 °C. Chaque pays présente ses propres objectifs et doit les renforcer tous les cinq ans. C'est la première fois que le monde entier signe un plan commun contre le changement climatique.",
-      "image": null,
+      "image": "assets/exhibits/accord-de-paris.webp",
       "model": null,
-      "alt": "",
+      "alt": "Illustration 3D : la Terre en bleu et vert, entourée d'un anneau lumineux qui la protège.",
       "source": {
         "label": "ONU Climat (CCNUCC), l'Accord de Paris",
         "url": "https://unfccc.int/process-and-meetings/the-paris-agreement"
@@ -130,9 +130,9 @@
       "title": "AlphaGo bat un champion de go",
       "short": "Un programme d'IA bat Lee Sedol, l'un des meilleurs joueurs de go, un jeu qu'on croyait trop complexe pour les machines.",
       "long": "En mars 2016 à Séoul, le programme AlphaGo de DeepMind bat le champion sud-coréen Lee Sedol 4 parties à 1. Le go compte plus de positions possibles que d'atomes dans l'Univers observable : impossible de tout calculer. AlphaGo a appris en étudiant des parties humaines puis en jouant contre lui-même. Ce succès lance une décennie où l'apprentissage profond s'attaque à des problèmes scientifiques réels.",
-      "image": null,
+      "image": "assets/exhibits/alphago.webp",
       "model": null,
-      "alt": "",
+      "alt": "Illustration 3D : un plateau de go en bois avec des pierres noires et blanches, et un point lumineux violet au-dessus d'une intersection.",
       "source": {
         "label": "Silver et al., Nature, 2016",
         "url": "https://doi.org/10.1038/nature16961"
@@ -146,9 +146,9 @@
       "title": "La première image d'un trou noir",
       "short": "Un réseau de radiotélescopes de la taille de la Terre photographie l'ombre du trou noir géant de la galaxie M87.",
       "long": "Le 10 avril 2019, la collaboration Event Horizon Telescope publie la première image d'un trou noir : un anneau de lumière autour d'une ombre, au cœur de la galaxie M87, à 55 millions d'années-lumière. Ce trou noir pèse environ 6,5 milliards de fois la masse du Soleil. Pour le voir, huit observatoires répartis sur plusieurs continents ont observé ensemble, comme un seul télescope géant.",
-      "image": null,
+      "image": "assets/exhibits/trou-noir-image.webp",
       "model": null,
-      "alt": "",
+      "alt": "Illustration 3D : une sphère noire entourée d'un anneau orange brillant, comme la première image du trou noir de M87.",
       "source": {
         "label": "Event Horizon Telescope Collaboration, The Astrophysical Journal Letters, 2019",
         "url": "https://doi.org/10.3847/2041-8213/ab0ec7"
@@ -162,9 +162,9 @@
       "title": "Les vaccins à ARN messager",
       "short": "Moins d'un an après l'apparition de la Covid-19, des vaccins d'un type nouveau sont autorisés et protègent des millions de personnes.",
       "long": "En décembre 2020, les premiers vaccins à ARN messager contre la Covid-19 sont autorisés, moins d'un an après le début de la pandémie. Ils reposent sur des décennies de recherche, notamment celle de Katalin Karikó et Drew Weissman, qui ont trouvé comment rendre l'ARN messager utilisable sans déclencher d'inflammation. Ils reçoivent le prix Nobel de médecine en 2023. Cette technologie est maintenant étudiée contre d'autres maladies.",
-      "image": null,
+      "image": "assets/exhibits/vaccins-arn.webp",
       "model": null,
-      "alt": "",
+      "alt": "Illustration 3D : un flacon de vaccin en verre au liquide violet, à côté d'un brin d'ARN en spirale lumineuse.",
       "source": {
         "label": "Prix Nobel de physiologie ou médecine 2023",
         "url": "https://www.nobelprize.org/prizes/medicine/2023/summary/"
@@ -178,9 +178,9 @@
       "title": "Les premières images du télescope James Webb",
       "short": "Le télescope spatial James Webb dévoile ses premières images de l'Univers lointain.",
       "long": "Lancé le 25 décembre 2021, le télescope spatial James Webb (NASA, ESA et Agence spatiale canadienne) publie ses premières images le 12 juillet 2022. Il observe en infrarouge et voit des galaxies formées quelques centaines de millions d'années après le Big Bang. C'est le plus grand télescope jamais envoyé dans l'espace, fruit de plus de vingt ans de travail de milliers de personnes.",
-      "image": null,
+      "image": "assets/exhibits/jwst-premieres-images.webp",
       "model": null,
-      "alt": "",
+      "alt": "Illustration 3D : le miroir doré du télescope James Webb, fait de 18 hexagones, au-dessus de son pare-soleil en couches.",
       "source": {
         "label": "NASA, premières images de Webb, 12 juillet 2022",
         "url": "https://science.nasa.gov/mission/webb/"
@@ -194,9 +194,9 @@
       "title": "AlphaFold prédit la forme des protéines",
       "short": "Une IA prédit la forme 3D des protéines avec une précision proche de l'expérience, un problème ouvert depuis 50 ans.",
       "long": "En novembre 2020, au concours scientifique CASP14, le programme AlphaFold de DeepMind prédit la forme en 3D des protéines presque aussi bien que les expériences de laboratoire, qui prennent souvent des mois. Connaître cette forme aide à comprendre les maladies et à concevoir des médicaments. Des centaines de millions de structures prédites sont mises en accès libre pour les chercheurs du monde entier. Le prix Nobel de chimie 2024 récompense Demis Hassabis, John Jumper et David Baker.",
-      "image": null,
+      "image": "assets/exhibits/alphafold.webp",
       "model": null,
-      "alt": "",
+      "alt": "Illustration 3D : une chaîne de protéine violette repliée en spirales et en boucles.",
       "source": {
         "label": "Prix Nobel de chimie 2024",
         "url": "https://www.nobelprize.org/prizes/chemistry/2024/summary/"
@@ -210,9 +210,9 @@
       "title": "Le retour des humains sur la Lune",
       "short": "Anticipation : avec le programme Artemis, des astronautes, dont la première femme, marchent à nouveau sur la Lune.",
       "long": "Récit d'anticipation, inspiré d'un vrai programme. La NASA et ses partenaires, dont l'Agence spatiale européenne, préparent avec Artemis le retour d'humains sur la Lune, plus de cinquante ans après Apollo. Dans notre récit, l'équipage qui se pose près du pôle Sud compte la première femme à marcher sur la Lune. Le but : apprendre à vivre loin de la Terre et utiliser la glace d'eau cachée dans les cratères.",
-      "image": null,
+      "image": "assets/exhibits/retour-lune.webp",
       "model": null,
-      "alt": "",
+      "alt": "Illustration 3D : la Lune grise avec un petit drapeau planté sur le dessus, et la Terre bleue au loin.",
       "source": {
         "label": "NASA, programme Artemis (projet réel, la date est imaginée)",
         "url": "https://www.nasa.gov/humans-in-space/artemis/"
@@ -226,9 +226,9 @@
       "title": "Les langues des signes traduites en direct",
       "short": "Anticipation : des lunettes traduisent en direct les langues des signes en parole, et la parole en signes.",
       "long": "Récit d'anticipation du musée. Plus de 70 millions de personnes sourdes dans le monde utilisent plus de 300 langues des signes différentes. Dans notre récit, des outils ouverts, construits avec les communautés sourdes et pas à leur place, traduisent en direct une conversation dans les deux sens. Les écoles, les hôpitaux et les services publics deviennent enfin accessibles sans attendre un interprète.",
-      "image": null,
+      "image": "assets/exhibits/traduction-langue-des-signes.webp",
       "model": null,
-      "alt": "",
+      "alt": "Illustration 3D : deux personnes face à face, reliées par des cercles de lumière verte, comme une conversation traduite.",
       "source": {
         "label": "Récit d'anticipation du musée (fiction)",
         "url": null
@@ -242,9 +242,9 @@
       "title": "30 % des océans protégés",
       "short": "Anticipation : l'objectif mondial de protéger 30 % des terres et des mers d'ici 2030 est atteint.",
       "long": "Récit d'anticipation, inspiré d'un vrai engagement. En décembre 2022, le cadre mondial pour la biodiversité de Kunming-Montréal fixe un objectif : protéger au moins 30 % des terres et des mers d'ici 2030. Dans notre récit, l'objectif est tenu : des réserves marines reliées entre elles laissent les poissons, les coraux et les herbiers se reconstituer, et la pêche locale y gagne.",
-      "image": null,
+      "image": "assets/exhibits/oceans-proteges.webp",
       "model": null,
-      "alt": "",
+      "alt": "Illustration 3D : la Terre entourée de trois anneaux verts lumineux qui représentent les zones marines protégées.",
       "source": {
         "label": "Convention sur la diversité biologique, cible 3 (objectif réel, la réussite est imaginée)",
         "url": "https://www.cbd.int/gbf/targets/3"
@@ -258,9 +258,9 @@
       "title": "Le paludisme en net recul",
       "short": "Anticipation : grâce aux vaccins et aux moustiquaires, le paludisme ne tue presque plus d'enfants.",
       "long": "Récit d'anticipation, inspiré de faits réels. Le paludisme tue encore des centaines de milliers de personnes par an, surtout des enfants en Afrique. Depuis 2021, l'OMS recommande les premiers vaccins contre cette maladie. Dans notre récit, vaccins, moustiquaires et traitements rapides, distribués largement, font chuter les décès d'enfants à presque zéro dans les pays les plus touchés.",
-      "image": null,
+      "image": "assets/exhibits/paludisme-recul.webp",
       "model": null,
-      "alt": "",
+      "alt": "Illustration 3D : un flacon de vaccin en verre au liquide vert, à côté d'une spirale lumineuse.",
       "source": {
         "label": "OMS, fiche d'information sur le paludisme (faits réels, la réussite est imaginée)",
         "url": "https://www.who.int/news-room/fact-sheets/detail/malaria"
@@ -274,9 +274,9 @@
       "title": "L'électricité pour tous",
       "short": "Anticipation : grâce au solaire et aux mini-réseaux, chaque foyer du monde a enfin accès à l'électricité.",
       "long": "Récit d'anticipation, inspiré d'un vrai objectif. L'objectif de développement durable n° 7 de l'ONU vise une énergie fiable, durable et moderne pour tous. Des centaines de millions de personnes vivent encore sans électricité. Dans notre récit, des panneaux solaires bon marché, des batteries et des mini-réseaux de village atteignent les derniers foyers : lumière pour étudier le soir, frigos pour les vaccins, pompes pour l'eau.",
-      "image": null,
+      "image": "assets/exhibits/electricite-pour-tous.webp",
       "model": null,
-      "alt": "",
+      "alt": "Illustration 3D : la Terre parsemée de petites lumières jaunes, une par village enfin éclairé.",
       "source": {
         "label": "ONU, objectif de développement durable n° 7 (objectif réel, la réussite est imaginée)",
         "url": "https://sdgs.un.org/goals/goal7"
@@ -290,9 +290,9 @@
       "title": "Les premiers pas sur Mars",
       "short": "Anticipation : une équipe internationale d'astronautes se pose sur Mars et y reste un mois.",
       "long": "Récit d'anticipation du musée. Après des années de missions robotiques, un équipage venu de plusieurs pays se pose sur Mars. Le voyage dure environ six mois dans chaque sens. Pendant un mois, l'équipe cherche des traces de vie ancienne et teste la fabrication d'oxygène à partir de l'atmosphère martienne. L'image de la Terre, petit point bleu dans le ciel de Mars, fait le tour du monde.",
-      "image": null,
+      "image": "assets/exhibits/humains-sur-mars.webp",
       "model": null,
-      "alt": "",
+      "alt": "Illustration 3D : la planète Mars rouge avec un petit dôme de verre et deux minuscules silhouettes posés sur le dessus.",
       "source": {
         "label": "Récit d'anticipation du musée (fiction)",
         "url": null
@@ -306,9 +306,9 @@
       "title": "La couche d'ozone réparée",
       "short": "Anticipation fondée sur la science : la couche d'ozone retrouve son état de 1980 sur la plus grande partie du globe.",
       "long": "Récit d'anticipation, fondé sur une vraie prévision. En 1987, le Protocole de Montréal interdit peu à peu les gaz qui détruisaient la couche d'ozone, notre bouclier contre les rayons ultraviolets. En 2023, les scientifiques de l'ONU prévoient qu'elle retrouvera son état de 1980 vers 2040 sur la plus grande partie du globe (plus tard au-dessus des pôles). La preuve qu'un accord mondial peut réparer une erreur planétaire.",
-      "image": null,
+      "image": "assets/exhibits/couche-ozone.webp",
       "model": null,
-      "alt": "",
+      "alt": "Illustration 3D : la Terre protégée par une bulle de verre bleu clair, comme la couche d'ozone.",
       "source": {
         "label": "PNUE et OMM, Évaluation scientifique de l'appauvrissement de la couche d'ozone, 2023 (prévision réelle)",
         "url": "https://ozone.unep.org/science/assessment/sap"
@@ -322,9 +322,9 @@
       "title": "L'école ouverte dans toutes les langues",
       "short": "Anticipation : une école en ligne gratuite enseigne dans des milliers de langues, même hors connexion.",
       "long": "Récit d'anticipation du musée. Beaucoup d'enfants apprennent encore dans une langue qu'ils ne parlent pas à la maison. Dans notre récit, une école publique en ligne, libre et gratuite, propose les cours de base dans des milliers de langues, y compris les langues rares et les langues des signes. Elle marche sur un vieux téléphone et sans connexion permanente, et des enseignants humains restent au centre.",
-      "image": null,
+      "image": "assets/exhibits/ecole-toutes-langues.webp",
       "model": null,
-      "alt": "",
+      "alt": "Illustration 3D : un livre ouvert d'où s'envolent de petits signes lumineux orange.",
       "source": {
         "label": "Récit d'anticipation du musée (fiction)",
         "url": null
@@ -338,9 +338,9 @@
       "title": "La fusion nucléaire produit de l'électricité",
       "short": "Anticipation : une centrale à fusion, l'énergie du Soleil, envoie pour la première fois de l'électricité sur le réseau.",
       "long": "Récit d'anticipation, inspiré de vrais projets. La fusion nucléaire assemble des atomes légers, comme au cœur du Soleil, sans produire de déchets à vie longue ni de CO2. Le réacteur expérimental international ITER se construit en France, et en 2022 un laboratoire américain a produit plus d'énergie de fusion que l'énergie des lasers utilisée. Dans notre récit, une première centrale de démonstration alimente une ville.",
-      "image": null,
+      "image": "assets/exhibits/fusion-electricite.webp",
       "model": null,
-      "alt": "",
+      "alt": "Illustration 3D : un réacteur à fusion en forme d'anneau métallique, traversé par un anneau de plasma rose.",
       "source": {
         "label": "ITER, l'organisation internationale (projet réel, la date est imaginée)",
         "url": "https://www.iter.org/"
@@ -354,9 +354,9 @@
       "title": "La mémoire commune",
       "short": "Anticipation : une archive ouverte où chacun peut lire et vérifier les réussites de l'Humanité.",
       "long": "Récit d'anticipation du musée. En 2046, les souvenirs numériques s'effacent faute d'avoir été entretenus. Une archive ouverte, accessible à toutes et à tous, en texte comme en 3D, rassemble les réussites humaines avec leurs sources pour qu'on puisse les vérifier. Ce musée en est le premier prototype.",
-      "image": null,
+      "image": "assets/exhibits/memoire-commune.webp",
       "model": null,
-      "alt": "",
+      "alt": "Illustration 3D : une pile de tablettes lumineuses orange et blanches qui s'élève, entourée de points de lumière.",
       "source": {
         "label": "Récit d'anticipation de l'équipe (fiction)",
         "url": null
@@ -370,9 +370,9 @@
       "title": "Le prix Nobel de la paix au Quartet tunisien",
       "short": "Quatre organisations tunisiennes reçoivent le prix Nobel de la paix pour avoir sauvé le dialogue et la démocratie.",
       "long": "Le 9 octobre 2015, le prix Nobel de la paix est attribué au Quartet du dialogue national tunisien : l'UGTT (syndicat des travailleurs), l'UTICA (patronat), la Ligue tunisienne des droits de l'homme et l'Ordre national des avocats. En 2013, alors que le pays risquait la violence, ils ont réuni les partis autour d'une même table. Ce dialogue a permis une nouvelle Constitution et des élections libres.",
-      "image": null,
+      "image": "assets/exhibits/quartet-tunisien.webp",
       "model": null,
-      "alt": "",
+      "alt": "Illustration 3D : quatre personnages en rouge et blanc autour d'une table ronde, avec une médaille dorée au centre.",
       "source": {
         "label": "Prix Nobel de la paix 2015",
         "url": "https://www.nobelprize.org/prizes/peace/2015/summary/"
@@ -386,9 +386,9 @@
       "title": "L'ignition de la fusion au laser",
       "short": "Pour la première fois, une expérience de fusion produit plus d'énergie que celle des lasers qui l'ont allumée.",
       "long": "Le 5 décembre 2022, au National Ignition Facility (Californie), 192 lasers frappent une minuscule capsule d'hydrogène. La fusion libère environ 3,15 mégajoules, plus que les 2,05 mégajoules apportés par les lasers : c'est l'« ignition », recherchée depuis des décennies. On est encore loin d'une centrale, car les lasers consomment bien plus d'électricité, mais la preuve scientifique est faite.",
-      "image": null,
+      "image": "assets/exhibits/fusion-ignition.webp",
       "model": null,
-      "alt": "",
+      "alt": "Illustration 3D : des dizaines de faisceaux laser bleus qui convergent vers un point lumineux central.",
       "source": {
         "label": "Abu-Shawareb et al., Physical Review Letters, 2024",
         "url": "https://doi.org/10.1103/PhysRevLett.132.065102"
