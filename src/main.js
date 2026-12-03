@@ -5,6 +5,7 @@ import './style.css';
 import data from '../content/exhibits.json';
 import { mascotte } from './mascotte.js';
 import { ask, owed, visited, score } from './quiz.js';
+import { loadVisitorExhibits } from './visiteurs.js';
 
 const defis = __DEFIS__; // from vite.config.js: [{ id, title, description, team, href }]
 const $ = (id) => document.getElementById(id);
@@ -14,7 +15,8 @@ const roomOrder = data.rooms.map((r) => r.id);
 const exhibitsOf = (roomId) => data.exhibits.filter((e) => e.room === roomId).sort((a, b) => a.year - b.year);
 
 let museum3d = null; // created on first 3D visit, then reused for both looks
-let current = { mode: null, room: null };
+let current = { mode: null, room: null, oeuvre: null };
+let showStop = null; // 3D: move the camera to stop i, announce it, tell the guide (set by render3D)
 let silentFocus = false; // focus moved by script: don't move the camera or re-announce
 
 const MODES = {
@@ -76,18 +78,19 @@ async function route() {
     if (!ok) {
       history.replaceState(null, '', current.mode ? href(current.mode, current.room) : href(mode, 'hall'));
       if (!current.mode) route();
+      else routeDone();
       return;
     }
   }
   const changed = mode !== current.mode || room !== current.room;
-  current = { mode, room };
+  current = { mode, room, oeuvre: changed ? null : current.oeuvre };
   renderChrome();
   if (!mode) renderAccueil();
   else if (is3D(mode)) render3D(room, mode);
   else renderTexte(room);
   if (mode) {
     visited(room);
-    if (changed) mascotte('salle', { room, title: roomTitle(room), period: data.rooms.find((r) => r.id === room).period, mode, oeuvres: exhibitsOf(room).map((e) => e.title) });
+    if (changed) mascotte('salle', { salle: room, room, title: roomTitle(room), period: data.rooms.find((r) => r.id === room).period, mode, oeuvres: exhibitsOf(room).map((e) => e.title) });
   }
   if (changed) {
     const h1 = main.querySelector('h1');
@@ -96,6 +99,7 @@ async function route() {
     h1.focus();
     silentFocus = false;
   }
+  routeDone();
 }
 
 function renderChrome() {
@@ -194,12 +198,13 @@ function renderTexte(roomId) {
 
 function articleHTML(e) {
   return `<article class="exhibit" id="${esc(e.id)}">
-    <h2>${esc(e.title)}</h2>
+    <h2 tabindex="-1">${esc(e.title)}</h2>
     <p class="meta">${metaHTML(e)}</p>
     ${bodyHTML(e)}
   </article>`;
 }
-const metaHTML = (e) => `${e.year}${e.fiction ? ' · <span class="tag">Anticipation</span>' : ''}`;
+const metaHTML = (e) => `${e.year}${e.fiction ? ' · <span class="tag">Anticipation</span>' : ''}${
+  e.origine === 'visiteur' ? ' · <span class="tag">Proposé par un visiteur · vérifié par DocAgent et l’équipe</span>' : ''}`;
 function bodyHTML(e) {
   return `${e.image && e.alt ? `<figure><img src="${esc(e.image)}" alt="${esc(e.alt)}" loading="lazy"></figure>` : ''}
     <p class="lede">${esc(e.short)}</p>
@@ -233,13 +238,13 @@ function render3D(roomId, look) {
 
   museum3d.showRoom(roomId, stops, look);
   const els = [...main.querySelectorAll('.stop')];
+  showStop = (i) => {
+    museum3d.goTo(i);
+    announce(stops[i].exhibit ? `${stops[i].label}, ${stops[i].sub}. ${stops[i].exhibit.short}` : `${stops[i].label}. ${stops[i].sub}`);
+    if (stops[i].exhibit) focusOeuvre(stops[i].exhibit);
+  };
   els.forEach((el, i) => {
-    el.addEventListener('focus', () => {
-      if (silentFocus) return;
-      museum3d.goTo(i);
-      announce(stops[i].exhibit ? `${stops[i].label}, ${stops[i].sub}. ${stops[i].exhibit.short}` : `${stops[i].label}. ${stops[i].sub}`);
-      if (stops[i].exhibit) mascotte('oeuvre', { ...pick(stops[i].exhibit), ouverte: false });
-    });
+    el.addEventListener('focus', () => { if (!silentFocus) showStop(i); });
     el.addEventListener('click', () => {
       museum3d.goTo(i);
       if (!stops[i].exhibit) { if (!stops[i].href) announce(`${stops[i].label} : bientôt ouvert.`); return; }
@@ -258,11 +263,16 @@ function render3D(roomId, look) {
 }
 
 // ---- Exhibit card (native dialog: focus trap + Escape for free) ----
-let opener = null;
-const pick = (e) => ({ id: e.id, title: e.title, year: e.year, short: e.short });
+let opener = null, ficheOeuvre = null;
+const pick = (e) => ({ oeuvre: e.id, id: e.id, title: e.title, year: e.year, short: e.short });
+function focusOeuvre(e) {
+  current.oeuvre = e.id;
+  mascotte('oeuvre', pick(e));
+}
 function openFiche(e, from) {
   opener = from;
-  mascotte('oeuvre', { ...pick(e), ouverte: true });
+  ficheOeuvre = e;
+  mascotte('fiche', { ...pick(e), ouverte: true });
   $('fiche-title').textContent = e.title;
   $('fiche-meta').innerHTML = metaHTML(e);
   $('fiche-body').innerHTML = bodyHTML(e);
@@ -270,6 +280,7 @@ function openFiche(e, from) {
 }
 $('fiche-close').addEventListener('click', () => $('fiche').close());
 $('fiche').addEventListener('close', () => {
+  mascotte('fiche', { ...pick(ficheOeuvre), ouverte: false });
   silentFocus = true;
   opener?.focus();
   silentFocus = false;
@@ -278,5 +289,101 @@ $('fiche').addEventListener('close', () => {
 // Skip link without breaking the hash router
 $('skip').addEventListener('click', (ev) => { ev.preventDefault(); main.focus(); });
 
+// ---- Remote control for the voice guide (équipe B): each call does exactly what a click does ----
+let routeWaiters = [];
+function routeDone() {
+  routeWaiters.forEach((w) => w());
+  routeWaiters = [];
+}
+function navigate(hash) {
+  if (location.hash === hash) return Promise.resolve();
+  return new Promise((resolve) => {
+    routeWaiters.push(resolve);
+    location.hash = hash;
+  });
+}
+const fail = (msg) => Promise.reject(new Error(msg));
+const findRoom = (id) => data.rooms.find((r) => r.id === id);
+const findOeuvre = (id) => data.exhibits.find((e) => e.id === id);
+// The dialog's close event (which puts focus back) comes a moment later: wait for it
+const fermerFiche = () => new Promise((resolve) => {
+  if (!$('fiche').open) return resolve();
+  $('fiche').addEventListener('close', () => resolve(), { once: true });
+  $('fiche').close();
+});
+const visitMode = () => current.mode || localStorage.getItem('mode') || suggestedMode();
+
+async function allerSalle(salleId) {
+  if (!findRoom(salleId)) throw new Error(`Salle inconnue : ${salleId}`);
+  await navigate(href(visitMode(), salleId));
+  // The visitor can cancel the room quiz (Escape): then they stay where they were
+  if (current.room !== salleId) throw new Error('Le visiteur est resté dans la salle où il était.');
+}
+
+async function allerOeuvre(oeuvreId) {
+  const e = findOeuvre(oeuvreId);
+  if (!e) throw new Error(`Œuvre inconnue : ${oeuvreId}`);
+  await fermerFiche();
+  if (current.room !== e.room || !current.mode) await allerSalle(e.room);
+  if (is3D(current.mode)) {
+    const i = exhibitsOf(e.room).indexOf(e);
+    silentFocus = true; // same as a visitor's Tab, without counting on the focus event (it waits while the window is in the background)
+    main.querySelectorAll('.stop')[i].focus();
+    silentFocus = false;
+    showStop(i);
+  } else {
+    const h2 = document.getElementById(e.id).querySelector('h2');
+    h2.focus();
+    announce(`${e.title}, ${e.year}. ${e.short}`);
+    focusOeuvre(e);
+  }
+}
+
+async function ouvrirFiche(oeuvreId) {
+  await allerOeuvre(oeuvreId);
+  const e = findOeuvre(oeuvreId);
+  if (is3D(current.mode)) {
+    const opened = new Promise((r) => window.addEventListener('musee:fiche', r, { once: true }));
+    main.querySelectorAll('.stop')[exhibitsOf(e.room).indexOf(e)].click(); // light look: the memory comes back first
+    await opened;
+  } else {
+    openFiche(e, document.getElementById(e.id).querySelector('h2'));
+  }
+}
+
+function voisine(step) {
+  const list = exhibitsOf(current.room);
+  if (!current.mode || !list.length) return fail('Il n’y a pas d’œuvre dans cette salle.');
+  const i = list.findIndex((e) => e.id === current.oeuvre);
+  const next = i === -1 ? list[step > 0 ? 0 : list.length - 1] : list[i + step];
+  if (!next) return fail(step > 0 ? 'C’était la dernière œuvre de la salle.' : 'C’était la première œuvre de la salle.');
+  return allerOeuvre(next.id);
+}
+
+window.musee = {
+  etat: () => ({ mode: current.mode, salle: current.mode ? current.room : null, oeuvre: current.oeuvre, ficheOuverte: $('fiche').open }),
+  salles: () => data.rooms.map(({ id, title, period, intro }) => ({ id, title, period, intro })),
+  oeuvres: (salleId) => {
+    if (!findRoom(salleId)) throw new Error(`Salle inconnue : ${salleId}`);
+    return exhibitsOf(salleId).map((e) => ({ ...e }));
+  },
+  allerSalle,
+  allerOeuvre,
+  suivante: () => voisine(1),
+  precedente: () => voisine(-1),
+  ouvrirFiche,
+  fermerFiche,
+  changerMode: (mode) => (MODES[mode] ? navigate(href(mode, current.mode ? current.room : 'hall')) : fail(`Mode inconnu : ${mode}`)),
+  ouvrirPorte: async (defiId) => {
+    const d = defis.find((x) => x.id === defiId);
+    if (!d) throw new Error(`Porte inconnue : ${defiId}`);
+    if (!d.href) throw new Error(`La porte « ${d.title} » n’est pas encore ouverte.`);
+    location.href = d.href;
+  },
+};
+
+// The voice guide is served by équipe B on the same domain; the museum works without it
+import(/* @vite-ignore */ '/guide/guide.js').catch(() => {});
+
 window.addEventListener('hashchange', route);
-route();
+loadVisitorExhibits(data.exhibits).finally(route);
