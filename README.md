@@ -9,7 +9,7 @@ Un musée virtuel en 3D, **ouvert et accessible à tous** : visite 3D (Three.js)
 |---|---|---|---|
 | A — Musée | Farouk (lead), Linda | Défi national : le musée | racine (`src/`, `content/`) |
 | B | Ahmed (sub-lead), Achref | Info ou intox ? · DocAgent · déploiement | `defis/info-ou-intox`, `defis/docagent` |
-| C | Ali (sub-lead), Chaima, Bochra, Eya, Dali | Des designs pro sans designer (Brandak) · IA qu'à demander (serveur MCP) | `defis/designs-brandak`, `defis/mcp` |
+| C | Ali (sub-lead), Chaima, Bochra, Eya, Dali | IA qu'à demander (serveur MCP) | `defis/mcp` |
 
 ## Règles (à lire avant de coder)
 
