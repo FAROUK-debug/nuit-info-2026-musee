@@ -8,8 +8,8 @@ Un musée virtuel en 3D, **ouvert et accessible à tous** : visite 3D (Three.js)
 | Équipe | Membres | Travail | Dossier |
 |---|---|---|---|
 | A — Musée | Farouk (lead), Linda | Défi national : le musée | racine (`src/`, `content/`) |
-| B | Ahmed (sub-lead), Achref | dRAMe · Copilote Responsable · Conforme by design · déploiement | `defis/drame`, `defis/copilote-responsable`, `defis/conforme-by-design` |
-| C | Ali (sub-lead), Chaima, Bochra, Eya, Dali | Info ou intox ? · Mascotte d'antan | `defis/info-ou-intox`, `defis/mascotte` |
+| B | Ahmed (sub-lead), Achref | Défis secondaires (à confirmer) · déploiement | `defis/<nom-du-defi>` |
+| C | Ali (sub-lead), Chaima, Bochra, Eya, Dali | Défis secondaires (à confirmer) | `defis/<nom-du-defi>` |
 
 ## Règles (à lire avant de coder)
 
@@ -27,10 +27,10 @@ Un musée virtuel en 3D, **ouvert et accessible à tous** : visite 3D (Three.js)
 
 ```bash
 git checkout main && git pull
-git checkout -b defi/mascotte-page
+git checkout -b defi/<nom>-page
 # ... travail ...
-git add . && git commit -m "mascotte: page de présentation"
-git push -u origin defi/mascotte-page
+git add . && git commit -m "<nom>: page de présentation"
+git push -u origin defi/<nom>-page
 # puis ouvrir la PR sur GitHub
 ```
 
