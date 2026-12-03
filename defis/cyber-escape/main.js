@@ -2,9 +2,16 @@ import { sha256, caesar, HASHES } from './escape.js';
 
 const $ = (id) => document.getElementById(id);
 const KEY = 'cyber-escape-solved';
-// Private browsing or blocked storage must not break the page.
-const solved = new Set((() => { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch { return []; } })());
-const say = (el, msg) => { el.textContent = ''; setTimeout(() => (el.textContent = msg), 50); }; // re-announce even the same message
+let saved = [];
+try { saved = JSON.parse(localStorage.getItem(KEY)) || []; } catch {} // private mode or blocked storage: start fresh
+const solved = new Set(saved);
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify([...solved])); } catch {} };
+
+// Empty, then refill next tick: screen readers re-announce the same message given twice.
+function say(el, msg) {
+  el.textContent = '';
+  setTimeout(() => (el.textContent = msg), 50);
+}
 let drawVault = null; // 3D door, if WebGL works
 
 function showLocks() {
@@ -58,8 +65,8 @@ for (const form of document.querySelectorAll('form[data-puzzle]')) {
       return input.focus();
     }
     let hash;
-    try { hash = await sha256(input.value); } catch {
-      return say(feedback, 'Vérification indisponible sur cette connexion : ouvrez le musée en HTTPS.'); // crypto.subtle needs HTTPS
+    try { hash = await sha256(input.value); } catch { // crypto.subtle only exists on HTTPS or localhost
+      return say(feedback, 'Vérification indisponible sur cette connexion (HTTPS requis).');
     }
     if (hash !== HASHES[id]) {
       input.setAttribute('aria-invalid', 'true');
@@ -67,7 +74,7 @@ for (const form of document.querySelectorAll('form[data-puzzle]')) {
       return input.focus();
     }
     solved.add(id);
-    try { localStorage.setItem(KEY, JSON.stringify([...solved])); } catch { /* progress just isn't kept */ }
+    save();
     markSolved(form);
     feedback.textContent = `Bravo, la serrure s'ouvre ! ${solved.size} sur 3.`;
     showLocks();
@@ -86,7 +93,7 @@ function markSolved(form) {
 }
 
 $('reset').addEventListener('click', () => {
-  localStorage.removeItem(KEY);
+  try { localStorage.removeItem(KEY); } catch {}
   location.reload();
 });
 
