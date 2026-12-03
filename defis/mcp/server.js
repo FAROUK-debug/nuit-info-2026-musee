@@ -3,6 +3,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { createServer } from 'node:http';
+import { timingSafeEqual } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
@@ -14,6 +15,8 @@ const CONTENT = process.env.CONTENT_FILE || `${here}/../../content/exhibits.json
 const GUESTBOOK = process.env.GUESTBOOK_FILE || `${here}/data/guestbook.json`;
 const MUSEUM_URL = (process.env.MUSEUM_URL || 'http://localhost:5173').replace(/\/$/, '');
 const TOKEN = process.env.MCP_TOKEN; // si défini, /mcp exige "Authorization: Bearer <token>"
+// Comparaison à temps constant : la durée ne révèle pas le début du token.
+const sameToken = (a = '', b) => { const x = Buffer.from(a), y = Buffer.from(b); return x.length === y.length && timingSafeEqual(x, y); };
 
 // Relu à chaque appel : une œuvre ajoutée par l'équipe musée est visible sans redémarrer.
 const museum = () => JSON.parse(readFileSync(CONTENT, 'utf8'));
@@ -46,7 +49,7 @@ export function signGuestbook(name, message) {
 
 // Texte libre mais propre : pas de HTML, pas de liens, pas de caractères de contrôle.
 const clean = (max) => z.string().trim().min(1).max(max)
-  .refine((s) => !/[<>]|https?:|www\.|[\u0000-\u001f]/i.test(s), 'Pas de HTML, de lien ni de caractère de contrôle.');
+  .refine((s) => !/<[a-z/!]|https?:|www\.|[\u0000-\u001f]/i.test(s), 'Pas de HTML, de lien ni de caractère de contrôle.');
 
 export function buildServer() {
   const server = new McpServer({ name: 'musee-2046', version: '1.0.0' });
@@ -140,7 +143,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       if (path === '/health') return res.writeHead(200).end('ok');
       if (path !== '/mcp') return res.writeHead(404).end();
       if (req.method !== 'POST') return res.writeHead(405, { Allow: 'POST' }).end(); // mode sans session : POST seulement
-      if (TOKEN && req.headers.authorization !== `Bearer ${TOKEN}`) return res.writeHead(401).end('Token manquant ou faux');
+      if (TOKEN && !sameToken(req.headers.authorization, `Bearer ${TOKEN}`)) return res.writeHead(401).end('Token manquant ou faux');
       // Sans session : un serveur neuf par requête, rien ne fuit d'un client à l'autre.
       const server = buildServer();
       const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: undefined });

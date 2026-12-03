@@ -38,7 +38,7 @@
       <div class="wheel">
         <label for="shift">Décalage de la roue : <output id="shift-value" for="shift">0</output></label>
         <input type="range" id="shift" min="0" max="25" value="0">
-        <p>Message décodé : <code id="decoded" aria-live="polite">OH PRW GH SDVVH HVW FLVHDXA</code></p>
+        <p>Message décodé : <code id="decoded">OH PRW GH SDVVH HVW FLVHDXA</code></p>
       </div>
       <details><summary>Indice 1</summary><p>Jules César utilisait ce chiffre avec un petit décalage, moins de 5.</p></details>
       <details><summary>Indice 2</summary><p>Avec un décalage de 3, le message devient lisible. La réponse est le dernier mot.</p></details>
@@ -105,7 +105,7 @@
         <p>Le base64 transforme du texte en lettres, chiffres et signes <code>=</code>. Il ne protège rien : n'importe qui peut le décoder.</p>
         <label for="b64-in">Texte en base64</label>
         <input id="b64-in" autocomplete="off" spellcheck="false">
-        <p>Texte décodé : <output id="b64-out" for="b64-in" aria-live="polite"></output></p>
+        <p>Texte décodé : <output id="b64-out" for="b64-in"></output></p>
       </details>
       <form data-puzzle="web" novalidate>
         <label for="web-answer">Clé de secours décodée</label>

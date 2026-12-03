@@ -2,7 +2,9 @@ import { sha256, caesar, HASHES } from './escape.js';
 
 const $ = (id) => document.getElementById(id);
 const KEY = 'cyber-escape-solved';
-const solved = new Set(JSON.parse(localStorage.getItem(KEY) || '[]'));
+// Private browsing or blocked storage must not break the page.
+const solved = new Set((() => { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch { return []; } })());
+const say = (el, msg) => { el.textContent = ''; setTimeout(() => (el.textContent = msg), 50); }; // re-announce even the same message
 let drawVault = null; // 3D door, if WebGL works
 
 function showLocks() {
@@ -52,16 +54,20 @@ for (const form of document.querySelectorAll('form[data-puzzle]')) {
     e.preventDefault();
     if (!input.value.trim()) {
       input.setAttribute('aria-invalid', 'true');
-      feedback.textContent = 'Écrivez une réponse avant d\'essayer.';
+      say(feedback, 'Écrivez une réponse avant d\'essayer.');
       return input.focus();
     }
-    if ((await sha256(input.value)) !== HASHES[id]) {
+    let hash;
+    try { hash = await sha256(input.value); } catch {
+      return say(feedback, 'Vérification indisponible sur cette connexion : ouvrez le musée en HTTPS.'); // crypto.subtle needs HTTPS
+    }
+    if (hash !== HASHES[id]) {
       input.setAttribute('aria-invalid', 'true');
-      feedback.textContent = `« ${input.value.trim()} » n'ouvre pas la serrure. Relisez l'énigme ou ouvrez un indice.`;
+      say(feedback, `« ${input.value.trim()} » n'ouvre pas la serrure. Relisez l'énigme ou ouvrez un indice.`);
       return input.focus();
     }
     solved.add(id);
-    localStorage.setItem(KEY, JSON.stringify([...solved]));
+    try { localStorage.setItem(KEY, JSON.stringify([...solved])); } catch { /* progress just isn't kept */ }
     markSolved(form);
     feedback.textContent = `Bravo, la serrure s'ouvre ! ${solved.size} sur 3.`;
     showLocks();
