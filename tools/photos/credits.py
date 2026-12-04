@@ -13,12 +13,12 @@ open('public/credits.html', 'w', encoding='utf8').write(f'''<!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Crédits des images — Musée 2046</title>
 <style>body{{font:1rem/1.6 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;background:#12161c;color:#eee}}a{{color:#f2c46f}}</style></head>
-<body><p><a href="./">← Retour au musée</a></p><h1>Crédits des images</h1>
+<body><nav><a href="./">← Retour au musée</a></nav><main><h1>Crédits des images</h1>
 <h2>Les œuvres</h2>
 <ul>
 {rows}</ul>
 <h2>Les salles en 3D</h2>
 <ul>
-{scans}</ul></body></html>
+{scans}</ul></main></body></html>
 ''')
 print('credits.html written')

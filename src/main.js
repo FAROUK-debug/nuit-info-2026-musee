@@ -65,10 +65,11 @@ function notice(msg) {
   $('notice').textContent = msg || '';
 }
 
-// ---- Routing: #/ = entry screen, #/<mode>/<room>. One visit: 3D (text only if WebGL fails) ----
+// ---- Routing: #/ = entry screen, #/<mode>/<room>. 3D, or the accessible text visit (chosen, or when WebGL fails) ----
 function parseHash() {
   const [mode, room] = location.hash.replace(/^#\/?/, '').split('/');
-  return { mode: MODES[mode] ? (fallback || !window.WebGL2RenderingContext ? 'texte' : '3d') : null, room: roomOrder.includes(room) ? room : 'hall' };
+  const texte = mode === 'texte' || fallback || !window.WebGL2RenderingContext;
+  return { mode: MODES[mode] ? (texte ? 'texte' : '3d') : null, room: roomOrder.includes(room) ? room : 'hall' };
 }
 const href = (mode, room) => `#/${mode}/${room}`;
 
@@ -140,6 +141,11 @@ function renderChrome() {
   $('stage').hidden = !is3D(mode);
   document.body.dataset.mode = is3D(mode) ? '3d' : mode || 'accueil';
   $('status').hidden = !mode;
+  // Switch between the two visits, in every state (the 3D link is gone when WebGL failed)
+  const sw = $('mode-switch'), toTexte = mode !== 'texte';
+  sw.hidden = !toTexte && (fallback || !window.WebGL2RenderingContext);
+  sw.textContent = toTexte ? 'Visite accessible' : 'Visite 3D';
+  sw.href = href(toTexte ? 'texte' : '3d', mode ? room : 'hall');
   if (!mode) return;
   const r = findRoom(room);
   $('st-room').textContent = room === 'hall' ? 'Le hall' : r.title.split(' — ')[0];
@@ -169,7 +175,8 @@ function renderAccueil() {
     <p class="lede">${esc(data.museum.story)}</p>
     <p class="score">Règle du jeu : seule la salle 1 est ouverte. Au fond de chaque salle, une porte lumineuse mène à la suivante.
       En sortant d’une salle, une question vous attend : vous avez ${score().credits} crédits pour en passer.</p>
-    <p><a class="play" href="${href('3d', 'hall')}">Entrer dans le musée</a></p>`;
+    <p><a class="play" href="${href('3d', 'hall')}">Entrer dans le musée</a></p>
+    <p><a href="${href('texte', 'hall')}">Visite accessible (texte seul)</a> : tout le contenu, au clavier et au lecteur d’écran.</p>`;
 }
 
 // Doors of the hall: one per room, then one per défi module
@@ -414,7 +421,7 @@ window.musee = {
   precedente: () => voisine(-1),
   ouvrirFiche,
   fermerFiche,
-  changerMode: (mode) => (MODES[mode] ? navigate(href(visitMode(), current.mode ? current.room : 'hall')) : fail(`Mode inconnu : ${mode}`)), // one visit now: 3D
+  changerMode: (mode) => (MODES[mode] ? navigate(href(mode === 'texte' ? 'texte' : '3d', current.mode ? current.room : 'hall')) : fail(`Mode inconnu : ${mode}`)), // 'points' now opens the 3D
   ouvrirPorte: async (defiId) => {
     const d = defis.find((x) => x.id === defiId);
     if (!d) throw new Error(`Porte inconnue : ${defiId}`);
