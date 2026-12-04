@@ -41,7 +41,8 @@ function markSeen(room) {
   try { localStorage.setItem(SEEN, JSON.stringify([...seen])); } catch { /* progress just isn't kept */ }
 }
 let porte = null; // room the visitor is walking into through a door
-const isOpen = (room) => room === 'hall' || room === ORDER[0] || seen.has(room) || porte === room;
+// The text visit never locks rooms: a screen-reader visitor picks any room from the list
+const isOpen = (room, mode = current.mode) => mode === 'texte' || room === 'hall' || room === ORDER[0] || seen.has(room) || porte === room;
 function lockedMsg(room) {
   const missing = ORDER.slice(0, ORDER.indexOf(room)).filter((r) => !seen.has(r)).length;
   return missing
@@ -92,7 +93,7 @@ async function route() {
     }
   }
   // A locked room (typed link, hall table, guide): stay where you were, Mnémo explains
-  if (mode && !isOpen(room)) {
+  if (mode && !isOpen(room, mode)) {
     sayLocked(room);
     history.replaceState(null, '', current.mode ? href(current.mode, current.room) : href(mode, 'hall'));
     if (!current.mode) route();
@@ -153,7 +154,7 @@ function renderChrome() {
   $('st-credits').textContent = `Crédits : ${score().credits}`;
   const mouse = matchMedia('(pointer: fine)').matches;
   $('hint').textContent = mouse
-    ? `Cliquez dans la salle pour viser à la souris · Z Q S D (W A S D) pour marcher · clic : ${room === 'hall' ? 'entrer' : 'ouvrir'} · Échap : libérer la souris`
+    ? `Cliquez dans la salle pour viser à la souris · Z Q S D (W A S D) pour marcher · A / E (Q / E) pour tourner · clic : ${room === 'hall' ? 'entrer' : 'ouvrir'} · Échap : libérer la souris`
     : room === 'hall' ? 'Glissez pour regarder · touchez le sol pour marcher · touchez une salle ouverte pour y entrer'
       : 'Glissez pour regarder · touchez le sol pour marcher · touchez une œuvre pour l’ouvrir · la porte lumineuse mène à la salle suivante';
 }
@@ -184,7 +185,7 @@ function hallDoors(mode) {
   const next = ORDER.findIndex((r) => !seen.has(r)); // first room not visited yet
   const arrowOn = next === -1 ? null : ORDER[Math.max(0, Math.min(next - 1, 3))]; // its door is in the room before it
   const rooms = ORDER.slice(0, 4).map((id) => {
-    const r = findRoom(id), locked = !isOpen(id);
+    const r = findRoom(id), locked = !isOpen(id, mode);
     const cover = data.exhibits.find((e) => e.id === COVERS[id]) || exhibitsOf(id).find((e) => e.image);
     return {
       label: `${r.title}${locked ? ' (fermée)' : ''}`, short: r.title.split(' — ')[0], sub: r.period, kind: 'room', room: id,
