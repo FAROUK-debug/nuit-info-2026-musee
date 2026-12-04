@@ -4,6 +4,7 @@ import '@fontsource-variable/fraunces';
 import './style.css';
 import data from '../content/exhibits.json';
 import { mascotte } from './mascotte.js';
+import '../defis/mascotte/mascotte.js'; // Mnémo, la mascotte (équipe C)
 import { ask, owed, visited, score } from './quiz.js';
 import { loadVisitorExhibits } from './visiteurs.js';
 
@@ -24,7 +25,35 @@ const MODES = {
   points: { label: 'Visite 3D légère', desc: 'Le même musée dessiné en points lumineux, comme un souvenir : rapide même sur un appareil ancien.' },
   texte: { label: 'Visite accessible', desc: 'Tout le contenu en texte, au clavier et au lecteur d’écran. La plus légère de toutes.' },
 };
-const is3D = (mode) => mode === '3d' || mode === 'points';
+const is3D = (mode) => mode === '3d';
+let fallback = false; // WebGL failed: the text visit stands in for the 3D
+
+// ---- Game rules: rooms open one after the other ----
+// Room 1 is open from the start. A room is open from the hall once visited; the first visit
+// of the next room is only through the glowing door at the far end of the previous one.
+const ORDER = data.rooms.filter((r) => r.id !== 'hall').map((r) => r.id); // salles 1→4, then the temporary room
+const COVERS = { '2006-2015': 'm-pesa', '2016-2025': 'trou-noir-image', '2026-2035': 'dictionnaire-cachalots', '2036-2046': 'humains-sur-mars' };
+const SEEN = 'salles-vues';
+const seen = new Set((() => { try { return JSON.parse(localStorage.getItem(SEEN)) || []; } catch { return []; } })());
+function markSeen(room) {
+  if (room === 'hall' || seen.has(room)) return;
+  seen.add(room);
+  try { localStorage.setItem(SEEN, JSON.stringify([...seen])); } catch { /* progress just isn't kept */ }
+}
+let porte = null; // room the visitor is walking into through a door
+// The text visit never locks rooms: a screen-reader visitor picks any room from the list
+const isOpen = (room, mode = current.mode) => mode === 'texte' || room === 'hall' || room === ORDER[0] || seen.has(room) || porte === room;
+function lockedMsg(room) {
+  const missing = ORDER.slice(0, ORDER.indexOf(room)).filter((r) => !seen.has(r)).length;
+  return missing
+    ? `Vous ne pouvez pas entrer dans cette salle avant d’avoir visité ${missing > 1 ? 'les salles précédentes' : 'la salle précédente'}.`
+    : 'Pour entrer dans cette salle, traversez la porte lumineuse au fond de la salle précédente.';
+}
+function sayLocked(room) {
+  const texte = lockedMsg(room);
+  mascotte('dire', { texte });
+  announce(texte);
+}
 
 export function announce(msg) {
   const a = $('announcer');
@@ -37,18 +66,11 @@ function notice(msg) {
   $('notice').textContent = msg || '';
 }
 
-// Suggested visit for this device; the visitor always chooses.
-function suggestedMode() {
-  if (!window.WebGL2RenderingContext) return 'texte';
-  // Missing deviceMemory/hardwareConcurrency (Safari, Firefox) counts as a strong device.
-  const weak = (navigator.deviceMemory && navigator.deviceMemory <= 4) || navigator.hardwareConcurrency <= 4;
-  return weak ? 'points' : '3d';
-}
-
-// ---- Routing: #/ = entry screen, #/<mode>/<room> (mode = 3d | points | texte) ----
+// ---- Routing: #/ = entry screen, #/<mode>/<room>. 3D, or the accessible text visit (chosen, or when WebGL fails) ----
 function parseHash() {
   const [mode, room] = location.hash.replace(/^#\/?/, '').split('/');
-  return { mode: MODES[mode] ? mode : null, room: roomOrder.includes(room) ? room : 'hall' };
+  const texte = mode === 'texte' || fallback || !window.WebGL2RenderingContext;
+  return { mode: MODES[mode] ? (texte ? 'texte' : '3d') : null, room: roomOrder.includes(room) ? room : 'hall' };
 }
 const href = (mode, room) => `#/${mode}/${room}`;
 
@@ -67,15 +89,24 @@ async function route() {
       console.error(err);
       notice("La 3D ne fonctionne pas sur cet appareil : voici la visite accessible, avec tout le contenu.");
       mode = 'texte';
+      fallback = true;
     }
   }
-  if (mode) localStorage.setItem('mode', mode);
+  // A locked room (typed link, hall table, guide): stay where you were, Mnémo explains
+  if (mode && !isOpen(room, mode)) {
+    sayLocked(room);
+    history.replaceState(null, '', current.mode ? href(current.mode, current.room) : href(mode, 'hall'));
+    if (!current.mode) route();
+    else routeDone();
+    return;
+  }
   // Leaving a room for another one: one question about the room just visited (Escape = stay)
   const due = mode && owed(room);
   if (due) {
     const ok = await ask(due, data.rooms.find((r) => r.id === due).title);
     if (seq !== routeSeq) return;
     if (!ok) {
+      porte = null;
       history.replaceState(null, '', current.mode ? href(current.mode, current.room) : href(mode, 'hall'));
       if (!current.mode) route();
       else routeDone();
@@ -90,6 +121,9 @@ async function route() {
   else renderTexte(room);
   if (mode) {
     visited(room);
+    markSeen(room);
+    porte = null;
+    renderChrome();
     if (changed) mascotte('salle', { salle: room, room, title: roomTitle(room), period: data.rooms.find((r) => r.id === room).period, mode, oeuvres: exhibitsOf(room).map((e) => e.title) });
   }
   if (changed) {
@@ -102,58 +136,62 @@ async function route() {
   routeDone();
 }
 
+// Top bar: where you are, rooms visited, quiz credits (seen before any question)
 function renderChrome() {
   const { mode, room } = current;
-  for (const m of Object.keys(MODES)) {
-    const a = $(`mode-${m}`);
-    a.href = href(m, room);
-    m === mode ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
-  }
   $('stage').hidden = !is3D(mode);
   document.body.dataset.mode = is3D(mode) ? '3d' : mode || 'accueil';
+  $('status').hidden = !mode;
+  // Switch between the two visits, in every state (the 3D link is gone when WebGL failed)
+  const sw = $('mode-switch'), toTexte = mode !== 'texte';
+  sw.hidden = !toTexte && (fallback || !window.WebGL2RenderingContext);
+  sw.textContent = toTexte ? 'Visite accessible' : 'Visite 3D';
+  sw.href = href(toTexte ? 'texte' : '3d', mode ? room : 'hall');
+  if (!mode) return;
+  const r = findRoom(room);
+  $('st-room').textContent = room === 'hall' ? 'Le hall' : r.title.split(' — ')[0];
+  $('st-rooms').textContent = `Salles : ${ORDER.slice(0, 4).filter((x) => seen.has(x)).length}/4`;
+  $('st-credits').textContent = `Crédits : ${score().credits}`;
+  const mouse = matchMedia('(pointer: fine)').matches;
+  $('hint').textContent = mouse
+    ? `Cliquez dans la salle pour viser à la souris · Z Q S D (W A S D) pour marcher · A / E (Q / E) pour tourner · clic : ${room === 'hall' ? 'entrer' : 'ouvrir'} · Échap : libérer la souris`
+    : room === 'hall' ? 'Glissez pour regarder · touchez le sol pour marcher · touchez une salle ouverte pour y entrer'
+      : 'Glissez pour regarder · touchez le sol pour marcher · touchez une œuvre pour l’ouvrir · la porte lumineuse mène à la salle suivante';
 }
 
 const roomTitle = (id) => (id === 'hall' ? data.museum.title : data.rooms.find((r) => r.id === id).title);
 
-const LANGUES = { fr: 'Français', en: 'English', ar: 'العربية' };
-const langue = () => { try { return localStorage.getItem('langue') || 'fr'; } catch { return 'fr'; } };
-
-// Visit progress, shown in the hall
+// Visit progress, shown in the text visit's hall
 function scoreHTML() {
   const s = score();
   if (!s.faites) return `<p class="score">Petit jeu : en quittant chaque salle, une question vous attend. Vous avez ${s.credits} crédits pour en passer.</p>`;
   return `<p class="score">${s.faites === s.total ? 'Visite terminée !' : 'Votre visite :'} ${s.faites} salle(s) sur ${s.total} · ${s.justes} bonne(s) réponse(s) · ${s.credits} crédit(s).</p>`;
 }
 
-// ---- Entry screen: story, guide language, three equal choices ----
+// ---- Entry screen: the story and one button ----
 function renderAccueil() {
-  const suggested = suggestedMode();
-  const last = localStorage.getItem('mode');
+  try { localStorage.setItem('langue', 'fr'); } catch { /* French is the default anyway */ }
   main.innerHTML = `
     <h1 tabindex="-1">${esc(data.museum.title)} <span class="period">${esc(data.museum.subtitle)}</span></h1>
     <p class="lede">${esc(data.museum.story)}</p>
-    <fieldset class="langues">
-      <legend>Langue de Mnémo, votre guide</legend>
-      ${Object.entries(LANGUES).map(([l, name]) => `<label><input type="radio" name="langue" value="${l}" ${l === langue() ? 'checked' : ''}> <span lang="${l}"${l === 'ar' ? ' dir="rtl"' : ''}>${name}</span></label>`).join('')}
-    </fieldset>
-    <h2>Choisissez votre visite</h2>
-    <p>Les trois visites montrent les mêmes salles et les mêmes œuvres. Vous pourrez changer à tout moment avec les boutons en haut de la page.</p>
-    <ul class="cards choices">${Object.entries(MODES).map(([m, { label, desc }]) => `<li><a href="${href(m, 'hall')}">
-      <strong>${label}</strong> <span>${desc}</span>
-      ${m === suggested ? '<em class="tag">Conseillée pour cet appareil</em>' : ''}
-      ${m === last && m !== suggested ? '<em class="tag">Votre dernier choix</em>' : ''}
-    </a></li>`).join('')}</ul>`;
-  main.querySelectorAll('input[name=langue]').forEach((r) => r.addEventListener('change', () => {
-    try { localStorage.setItem('langue', r.value); } catch { /* choice just isn't kept */ }
-    mascotte('langue', { lang: r.value });
-  }));
+    <p class="score">Règle du jeu : seule la salle 1 est ouverte. Au fond de chaque salle, une porte lumineuse mène à la suivante.
+      En sortant d’une salle, une question vous attend : vous avez ${score().credits} crédits pour en passer.</p>
+    <p><a class="play" href="${href('3d', 'hall')}">Entrer dans le musée</a></p>
+    <p><a href="${href('texte', 'hall')}">Visite accessible (texte seul)</a> : tout le contenu, au clavier et au lecteur d’écran.</p>`;
 }
 
 // Doors of the hall: one per room, then one per défi module
 function hallDoors(mode) {
-  const rooms = data.rooms.filter((r) => r.id !== 'hall').map((r) => ({
-    label: r.title, sub: r.period, href: href(mode, r.id), kind: 'room',
-  }));
+  const next = ORDER.findIndex((r) => !seen.has(r)); // first room not visited yet
+  const arrowOn = next === -1 ? null : ORDER[Math.max(0, Math.min(next - 1, 3))]; // its door is in the room before it
+  const rooms = ORDER.slice(0, 4).map((id) => {
+    const r = findRoom(id), locked = !isOpen(id, mode);
+    const cover = data.exhibits.find((e) => e.id === COVERS[id]) || exhibitsOf(id).find((e) => e.image);
+    return {
+      label: `${r.title}${locked ? ' (fermée)' : ''}`, short: r.title.split(' — ')[0], sub: r.period, kind: 'room', room: id,
+      href: locked ? null : href(mode, id), locked, seen: seen.has(id), current: id === arrowOn, image: cover?.image,
+    };
+  });
   const doors = defis.map((d) => ({
     label: d.title, sub: d.href ? `Défi — équipe ${d.team}` : 'Défi — bientôt ouvert', href: d.href, kind: 'defi', desc: d.description,
   }));
@@ -162,7 +200,7 @@ function hallDoors(mode) {
 
 function roomNav(mode, room) {
   const i = roomOrder.indexOf(room);
-  const link = (r, text) => (r ? `<li><a href="${href(mode, r.id)}">${text} : ${esc(r.title)}</a></li>` : '');
+  const link = (r, text) => (r ? `<li><a href="${href(mode, r.id)}" data-to="${r.id}">${text} : ${esc(r.title)}</a></li>` : '');
   return `<nav class="room-nav" aria-label="Autres salles"><ul>
     ${room !== 'hall' ? `<li><a href="${href(mode, 'hall')}">Retour au hall</a></li>` : ''}
     ${link(i > 1 && data.rooms[i - 1], 'Salle précédente')}
@@ -180,7 +218,8 @@ function renderTexte(roomId) {
       <p class="lede">${esc(data.museum.story)}</p>
       ${scoreHTML()}
       <h2>Les salles</h2>
-      <ul class="cards">${rooms.map((r) => `<li><a href="${r.href}"><strong>${esc(r.label)}</strong> <span>${esc(r.sub)}</span></a></li>`).join('')}</ul>
+      <ul class="cards">${rooms.map((r) => `<li>${r.href ? `<a href="${r.href}"><strong>${esc(r.label)}</strong> <span>${esc(r.sub)}</span></a>`
+        : `<p><strong>${esc(r.label)}</strong> <span>${esc(r.sub)} · visitez d’abord les salles précédentes</span></p>`}</li>`).join('')}</ul>
       <h2>Les portes des défis</h2>
       <ul class="cards">${doors.map((d) => `<li>${d.href
         ? `<a href="${esc(d.href)}"><strong>${esc(d.label)}</strong> <span>${esc(d.desc)}</span></a>`
@@ -217,23 +256,25 @@ function render3D(roomId, look) {
   const room = data.rooms.find((r) => r.id === roomId);
   let stops;
   if (roomId === 'hall') {
-    const { rooms, doors } = hallDoors(look);
-    stops = [...rooms, ...doors];
+    stops = hallDoors(look).rooms; // only the 4 rooms on the walls: the défis keep their own pages (and window.musee.ouvrirPorte)
   } else {
-    stops = exhibitsOf(roomId).map((e) => ({ label: e.title, sub: e.year, kind: 'exhibit', exhibit: e }));
+    const next = ORDER[ORDER.indexOf(roomId) + 1];
+    stops = [
+      ...exhibitsOf(roomId).map((e) => ({ label: e.title, sub: e.year, kind: 'exhibit', exhibit: e })),
+      next && { label: `Porte lumineuse : ${findRoom(next).title}`, sub: 'Salle suivante', kind: 'door', next: true, href: href(look, next), to: next },
+      { label: 'Porte du hall', sub: 'Retour au hall', kind: 'door', href: href(look, 'hall'), to: 'hall' },
+    ].filter(Boolean);
   }
   main.innerHTML = `
     <section class="hud" aria-labelledby="room-title">
       <h1 id="room-title" tabindex="-1">${esc(roomId === 'hall' ? data.museum.title : room.title)}</h1>
       <p class="period">${esc(room.period)}</p>
-      <p class="help">Tab ou flèches : avancer · Entrée : ${roomId === 'hall' ? 'entrer' : 'ouvrir la fiche'}</p>
-      ${roomId === 'hall' ? scoreHTML() : ''}
+      <p class="help">Tab ou flèches : avancer · Entrée : ${roomId === 'hall' ? 'entrer' : 'ouvrir la fiche ou passer la porte'}</p>
       <ul class="stops">${stops.map((s, i) => `<li>${
         s.kind === 'exhibit' ? `<button type="button" class="stop" data-i="${i}">${esc(s.label)}, ${s.sub}</button>`
-        : s.href ? `<a class="stop" data-i="${i}" href="${esc(s.href)}">${esc(s.label)} <span>${esc(s.sub)}</span></a>`
+        : s.href ? `<a class="stop" data-i="${i}" href="${esc(s.href)}"${s.to ? ` data-to="${s.to}"` : ''}>${esc(s.label)} <span>${esc(s.sub)}</span></a>`
         : `<button type="button" class="stop" data-i="${i}" aria-disabled="true">${esc(s.label)} <span>${esc(s.sub)}</span></button>`
       }</li>`).join('') || '<li>Les œuvres arrivent bientôt.</li>'}</ul>
-      ${roomNav(look, roomId)}
     </section>`;
 
   museum3d.showRoom(roomId, stops, look);
@@ -247,7 +288,11 @@ function render3D(roomId, look) {
     el.addEventListener('focus', () => { if (!silentFocus) showStop(i); });
     el.addEventListener('click', () => {
       museum3d.goTo(i);
-      if (!stops[i].exhibit) { if (!stops[i].href) announce(`${stops[i].label} : bientôt ouvert.`); return; }
+      if (!stops[i].exhibit) {
+        if (stops[i].locked) sayLocked(stops[i].room);
+        else if (!stops[i].href) announce(`${stops[i].label} : bientôt ouvert.`);
+        return;
+      }
       const wait = museum3d.restore(i); // light look: let the visitor see the memory come back first
       if (wait) announce('Le souvenir revient…');
       setTimeout(() => openFiche(stops[i].exhibit, el), wait);
@@ -259,7 +304,7 @@ function render3D(roomId, look) {
       els[(i + step + els.length) % els.length].focus();
     });
   });
-  announce(`${room.title}, ${stops.length} ${roomId === 'hall' ? 'portes' : 'œuvres'}.`);
+  announce(roomId === 'hall' ? `${room.title}. Seules les salles ouvertes se visitent.` : `${room.title}, ${exhibitsOf(roomId).length} œuvres. La porte lumineuse au fond mène à la salle suivante.`);
 }
 
 // ---- Exhibit card (native dialog: focus trap + Escape for free) ----
@@ -286,6 +331,9 @@ $('fiche').addEventListener('close', () => {
   silentFocus = false;
 });
 
+// A door (3D) or a "next room" link (text visit) lets the visitor into the room behind it
+main.addEventListener('click', (ev) => { const a = ev.target.closest('[data-to]'); if (a) porte = a.dataset.to; });
+
 // Skip link without breaking the hash router
 $('skip').addEventListener('click', (ev) => { ev.preventDefault(); main.focus(); });
 
@@ -311,10 +359,11 @@ const fermerFiche = () => new Promise((resolve) => {
   $('fiche').addEventListener('close', () => resolve(), { once: true });
   $('fiche').close();
 });
-const visitMode = () => current.mode || localStorage.getItem('mode') || suggestedMode();
+const visitMode = () => current.mode || (fallback ? 'texte' : '3d');
 
 async function allerSalle(salleId) {
   if (!findRoom(salleId)) throw new Error(`Salle inconnue : ${salleId}`);
+  if (!isOpen(salleId)) { sayLocked(salleId); throw new Error(lockedMsg(salleId)); }
   await navigate(href(visitMode(), salleId));
   // The visitor can cancel the room quiz (Escape): then they stay where they were
   if (current.room !== salleId) throw new Error('Le visiteur est resté dans la salle où il était.');
@@ -373,7 +422,7 @@ window.musee = {
   precedente: () => voisine(-1),
   ouvrirFiche,
   fermerFiche,
-  changerMode: (mode) => (MODES[mode] ? navigate(href(mode, current.mode ? current.room : 'hall')) : fail(`Mode inconnu : ${mode}`)),
+  changerMode: (mode) => (MODES[mode] ? navigate(href(mode === 'texte' ? 'texte' : '3d', current.mode ? current.room : 'hall')) : fail(`Mode inconnu : ${mode}`)), // 'points' now opens the 3D
   ouvrirPorte: async (defiId) => {
     const d = defis.find((x) => x.id === defiId);
     if (!d) throw new Error(`Porte inconnue : ${defiId}`);
@@ -383,7 +432,8 @@ window.musee = {
 };
 
 // The voice guide is served by équipe B on the same domain; the museum works without it
-import(/* @vite-ignore */ '/guide/guide.js').catch(() => {});
+const guideUrl = '/guide/guide.js'; // dans une variable : Vite ne cherche pas à le résoudre en dev
+import(/* @vite-ignore */ guideUrl).catch(() => {});
 
 window.addEventListener('hashchange', route);
 loadVisitorExhibits(data.exhibits).finally(route);

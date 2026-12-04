@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mnémo, la mascotte — Musée 2046</title>
+  <script type="module" src="/src/defi.js"></script>
+  <style>.rang { display: flex; flex-wrap: wrap; gap: .5rem; }</style>
+</head>
+<body>
+  <a class="skip" href="#main">Aller au contenu</a>
+  <header class="top">
+    <a class="brand" href="../../">Musée <span>2006 → 2046</span></a>
+    <nav aria-label="Retour"><a href="../../">Retour au hall du musée</a></nav>
+  </header>
+  <main id="main" tabindex="-1">
+    <h1>Mnémo, la mascotte du musée</h1>
+    <p class="lede">Démo : chaque bouton imite ce que fait un visiteur. Mnémo, en bas de l'écran, change d'époque avec la salle, retrouve la mémoire quand on lit les fiches, et sait se taire.</p>
+
+    <p>
+      <label for="langue">Langue de Mnémo</label>
+      <select id="langue">
+        <option value="fr">Français</option>
+        <option value="en">English</option>
+        <option value="ar">العربية</option>
+      </select>
+    </p>
+
+    <h2>1. Voyager dans le temps</h2>
+    <p>Entrez dans une salle : Mnémo prend le costume de l'époque (pixels en 2006, design plat en 2016, verre en 2026, hologramme en 2036).</p>
+    <p id="salles" class="rang"></p>
+
+    <h2>2. Lui rendre la mémoire</h2>
+    <p class="rang">
+      <button type="button" id="oeuvre">Tab : œuvre suivante</button>
+      <button type="button" id="fiche">Entrée : ouvrir sa fiche</button>
+      <button type="button" id="oubli">Tout oublier (recommencer)</button>
+    </p>
+
+    <h2>3. Le quiz de salle (4 crédits)</h2>
+    <p class="rang">
+      <button type="button" id="question">Le quiz s'ouvre</button>
+      <button type="button" id="juste">Bonne réponse</button>
+      <button type="button" id="faux">Mauvaise réponse</button>
+      <button type="button" id="passe">Passer</button>
+      <button type="button" id="fin">Tous les quiz finis</button>
+    </p>
+
+    <h2>4. La voix de l'équipe B</h2>
+    <p>Le guide vocal donne sa voix à Mnémo : Mnémo affiche le sous-titre et change de pose.</p>
+    <p class="rang">
+      <button type="button" id="g-ecoute">Le guide écoute</button>
+      <button type="button" id="g-parle">Le guide parle</button>
+      <button type="button" id="g-repos">Le guide se tait</button>
+    </p>
+
+    <h2>Journal du faux musée</h2>
+    <p id="journal" role="log" aria-live="polite">—</p>
+    <p>Restez sans bouger : Mnémo vous relance (45 s en « Bavarde », 12 s en mode Clippy). Alt+M le réduit ou le rappelle.</p>
+  </main>
+  <script type="module" src="./demo.js"></script>
+</body>
+</html>

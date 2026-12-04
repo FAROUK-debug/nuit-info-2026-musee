@@ -2,71 +2,151 @@
   "2006-2015": [
     {
       "question": "Qui a reçu le prix Nobel de chimie 2020 pour les ciseaux génétiques CRISPR-Cas9 ?",
-      "choices": ["Emmanuelle Charpentier et Jennifer Doudna", "Marie Curie et Rosalind Franklin", "Peter Higgs et François Englert"],
+      "choices": [
+        "Emmanuelle Charpentier et Jennifer Doudna",
+        "Marie Curie et Rosalind Franklin",
+        "Peter Higgs et François Englert"
+      ],
       "answer": 0,
       "explanation": "En 2012, elles ont montré qu'on peut couper l'ADN à un endroit choisi."
     },
     {
       "question": "Sur quoi le petit robot Philae s'est-il posé en 2014 ?",
-      "choices": ["Sur la Lune", "Sur une comète", "Sur Mars"],
+      "choices": [
+        "Sur la Lune",
+        "Sur une comète",
+        "Sur Mars"
+      ],
       "answer": 1,
       "explanation": "Philae s'est posé sur la comète 67P, après dix ans de voyage avec la sonde Rosetta."
+    },
+    {
+      "question": "Quel service lancé au Kenya en 2007 permet d'envoyer de l'argent par SMS ?",
+      "choices": [
+        "M-Pesa",
+        "Raspberry Pi",
+        "Foldscope"
+      ],
+      "answer": 0,
+      "explanation": "M-Pesa, lancé par Safaricom en 2007, permet d'envoyer de l'argent par SMS, sans compte en banque."
     }
   ],
   "2016-2025": [
     {
-      "question": "À quel jeu le programme AlphaGo a-t-il battu le champion Lee Sedol en 2016 ?",
-      "choices": ["Aux échecs", "Au go", "Au poker"],
-      "answer": 1,
-      "explanation": "AlphaGo a gagné 4 parties sur 5 au go, un jeu qu'on croyait trop complexe pour les machines."
-    },
-    {
       "question": "Que montre l'image publiée en 2019 par l'Event Horizon Telescope ?",
-      "choices": ["Une exoplanète", "Un trou noir", "Une comète"],
+      "choices": [
+        "Une exoplanète",
+        "Un trou noir",
+        "Une comète"
+      ],
       "answer": 1,
       "explanation": "C'est la première image d'un trou noir, au cœur de la galaxie M87."
+    },
+    {
+      "question": "Quel mot un étudiant a-t-il lu en 2023 dans un rouleau brûlé par le Vésuve ?",
+      "choices": [
+        "Pourpre",
+        "Soleil",
+        "Mémoire"
+      ],
+      "answer": 0,
+      "explanation": "Luke Farritor a lu « πορφύρας », pourpre, sans ouvrir le rouleau."
+    },
+    {
+      "question": "Quel pays a fait d'un fleuve une personne juridique en 2017 ?",
+      "choices": [
+        "Le Canada",
+        "La Nouvelle-Zélande",
+        "Le Brésil"
+      ],
+      "answer": 1,
+      "explanation": "La Nouvelle-Zélande a reconnu le fleuve Whanganui comme une personne en 2017."
     }
   ],
   "2026-2035": [
     {
       "question": "Quel programme prépare le retour des humains sur la Lune ?",
-      "choices": ["Apollo", "Artemis", "Rosetta"],
+      "choices": [
+        "Apollo",
+        "Artemis",
+        "Rosetta"
+      ],
       "answer": 1,
       "explanation": "Artemis, de la NASA et de ses partenaires, veut ramener des humains sur la Lune, plus de cinquante ans après Apollo."
     },
     {
-      "question": "Quelle part des terres et des mers le monde s'est-il engagé à protéger d'ici 2030 ?",
-      "choices": ["10 %", "30 %", "50 %"],
+      "question": "En quelle matière était fait LignoSat, le satellite japonais de 2024 ?",
+      "choices": [
+        "En verre",
+        "En bois",
+        "En papier"
+      ],
       "answer": 1,
-      "explanation": "C'est l'objectif « 30 % » du cadre mondial pour la biodiversité adopté en 2022."
+      "explanation": "LignoSat était en bois : en retombant, il brûle sans laisser de poussières de métal."
     }
   ],
   "2036-2046": [
     {
       "question": "Quel accord de 1987 a permis de commencer à réparer la couche d'ozone ?",
-      "choices": ["Le Protocole de Montréal", "L'Accord de Paris", "Le Traité de Rome"],
+      "choices": [
+        "Le Protocole de Montréal",
+        "L'Accord de Paris",
+        "Le Traité de Rome"
+      ],
       "answer": 0,
       "explanation": "Le Protocole de Montréal a interdit peu à peu les gaz qui détruisaient la couche d'ozone."
     },
     {
       "question": "Comment s'appelle le grand réacteur expérimental de fusion construit en France ?",
-      "choices": ["LIGO", "ITER", "CERN"],
+      "choices": [
+        "LIGO",
+        "ITER",
+        "CERN"
+      ],
       "answer": 1,
       "explanation": "ITER est un projet international qui veut prouver qu'on peut produire de l'énergie avec la fusion."
+    },
+    {
+      "question": "Quel animal est le suivant après la mouche, dans notre récit des cartes du cerveau ?",
+      "choices": [
+        "La souris",
+        "Le chat",
+        "Le dauphin"
+      ],
+      "answer": 0,
+      "explanation": "Dans notre récit, le cerveau entier d'une souris est cartographié en 2039."
     }
   ],
   "temporaire": [
     {
       "question": "Quel prix le Quartet du dialogue national tunisien a-t-il reçu en 2015 ?",
-      "choices": ["Le prix Nobel de la paix", "Le prix Nobel de chimie", "La Palme d'or"],
+      "choices": [
+        "Le prix Nobel de la paix",
+        "Le prix Nobel de chimie",
+        "La Palme d'or"
+      ],
       "answer": 0,
       "explanation": "Le Quartet a reçu le prix Nobel de la paix pour avoir réuni les Tunisiens autour du dialogue."
     },
     {
       "question": "Combien de lasers le National Ignition Facility a-t-il utilisés pour l'ignition de 2022 ?",
-      "choices": ["12", "192", "1 000"],
+      "choices": [
+        "12",
+        "192",
+        "1 000"
+      ],
       "answer": 1,
       "explanation": "192 lasers ont frappé une minuscule capsule d'hydrogène."
+    },
+    {
+      "question": "Comment s'appelle la sonde des Émirats arabes unis arrivée autour de Mars en 2021 ?",
+      "choices": [
+        "Hope",
+        "Curiosity",
+        "Rosetta"
+      ],
+      "answer": 0,
+      "explanation": "Hope (Al-Amal, « l'espoir ») est la première mission interplanétaire d'un pays arabe."
     }
   ]
 }
