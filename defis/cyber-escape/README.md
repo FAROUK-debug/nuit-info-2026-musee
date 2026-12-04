@@ -61,6 +61,7 @@ node defis/cyber-escape/check.mjs
 npm run build   # doit passer avant la PR
 ```
 
-La démo autonome du bundle v2 se lance depuis `defis/cyber-escape/integration/demo/` via un serveur local.
+La vérification SHA-256 utilise `crypto.subtle` : servez le défi en HTTPS (localhost convient en développement).
+La prévisualisation du v2 reste dans `defis/cyber-escape/integration/demo/` et renvoie au défi principal ; lancez-la via un serveur local.
 
 À vérifier : tout le parcours au clavier seul, avec NVDA si possible, zoom 200 %, largeur téléphone, et l'option « réduire les animations » de Windows.

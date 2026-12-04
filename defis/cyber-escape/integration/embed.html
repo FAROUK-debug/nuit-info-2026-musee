@@ -1,4 +1,4 @@
 <!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cyber Escape</title>
 <link rel="stylesheet" href="assets/cyber-escape.css"><body style="margin:0;background:#0f1524">
 <div id="ce"></div><script src="assets/cyber-escape.js"></script>
-<script>CyberEscape.mount('#ce',{onExit(){parent.postMessage({type:'cyber-escape:exit'},location.origin)}})</script></body></html>
+<script>CyberEscape.mount('#ce',{onExit(){if(parent!==window){parent.postMessage({type:'cyber-escape:exit'},location.origin)}else{location.href='../index.html'}}})</script></body></html>

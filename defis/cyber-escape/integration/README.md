@@ -2,6 +2,7 @@
 
 Files: `assets/cyber-escape.css` + `assets/cyber-escape.js` (no dependencies). Try `demo/index.html` via a local server
 (`python -m http.server 8080`). HTTPS or localhost is required (Web Crypto).
+The preview remains inside `defis/cyber-escape/`, embeds this challenge, and links back to the main challenge page.
 
 ## API
 `CyberEscape.mount(elementOrSelector, { onExit, key })` · `CyberEscape.unmount()` · `CyberEscape.reset()`
