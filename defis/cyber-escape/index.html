@@ -121,6 +121,22 @@
       <p>Ce que vous venez d'apprendre : un chiffre de César se casse en 26 essais, un journal de serveur raconte une attaque, et un champ caché n'est jamais secret.</p>
       <button type="button" id="reset">Refermer la chambre forte et recommencer</button>
     </section>
+
+    <section class="integration" aria-labelledby="integration-title">
+      <h2 id="integration-title">Mode infiltration : les archives attaquées</h2>
+      <p>Essayez une autre version de Cyber Escape, intégrée ici dans un cadre isolé.</p>
+      <button type="button" id="launch-integration" aria-expanded="false" aria-controls="integration-player">Lancer le mode infiltration</button>
+      <div id="integration-player" class="integration-player" hidden>
+        <p><button type="button" id="close-integration">Quitter le mode infiltration</button></p>
+        <iframe
+          id="integration-frame"
+          title="Cyber Escape : mode infiltration"
+          src="about:blank"
+          data-src="./integration/embed.html"
+          loading="lazy"
+        ></iframe>
+      </div>
+    </section>
   </main>
   <script type="module" src="./main.js"></script>
 </body>

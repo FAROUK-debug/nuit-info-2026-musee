@@ -97,4 +97,29 @@ $('reset').addEventListener('click', () => {
   location.reload();
 });
 
+const integrationFrame = $('integration-frame');
+const integrationLauncher = $('launch-integration');
+const integrationPlayer = $('integration-player');
+const closeIntegration = () => {
+  integrationFrame.src = 'about:blank';
+  integrationPlayer.hidden = true;
+  integrationLauncher.setAttribute('aria-expanded', 'false');
+  integrationLauncher.focus();
+};
+
+integrationLauncher.addEventListener('click', () => {
+  integrationPlayer.hidden = false;
+  integrationLauncher.setAttribute('aria-expanded', 'true');
+  integrationFrame.src = integrationFrame.dataset.src;
+  integrationFrame.focus();
+});
+$('close-integration').addEventListener('click', closeIntegration);
+window.addEventListener('message', (event) => {
+  if (
+    event.origin === location.origin &&
+    event.source === integrationFrame.contentWindow &&
+    event.data?.type === 'cyber-escape:exit'
+  ) closeIntegration();
+});
+
 showLocks();

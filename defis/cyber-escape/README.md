@@ -17,6 +17,7 @@
 - Le joueur soumet ses réponses et sait s'il a réussi : message sous chaque champ, serrures qui s'ouvrent, chambre forte ouverte à 3/3.
 - Lien avec le musée : les énigmes parlent des œuvres de `content/exhibits.json`.
 - Bonus 3D : porte de coffre en Three.js (`vault3d.js`), un voyant s'allume par serrure, la porte s'ouvre à la fin.
+- Variante intégrée : le bouton « Lancer le mode infiltration » ouvre le jeu v2 dans une iframe isolée (`integration/`). Le parcours d'origine reste disponible.
 
 ## Fichiers
 
@@ -28,6 +29,7 @@
 | `escape.js` | normalisation, SHA-256, César, empreintes des réponses | Ali |
 | `vault3d.js` | porte 3D (décorative) | Ali, Chaima |
 | `check.mjs` | auto-test : `node defis/cyber-escape/check.mjs` | — |
+| `integration/` | bundle v2, iframe et démo autonome | — |
 
 **Sécurité** : les réponses ne sont jamais dans le code du navigateur. Le JS compare l'empreinte SHA-256 de ce que tape le joueur avec l'empreinte stockée (`escape.js`). Accents, majuscules et espaces ne comptent pas. Limite connue : une réponse courte peut être retrouvée par force brute depuis son empreinte, c'est acceptable pour un jeu de musée (un vrai CTF vérifierait côté serveur).
 
@@ -58,5 +60,7 @@ npm run dev     # http://localhost:5173/defis/cyber-escape/
 node defis/cyber-escape/check.mjs
 npm run build   # doit passer avant la PR
 ```
+
+La démo autonome du bundle v2 se lance depuis `defis/cyber-escape/integration/demo/` via un serveur local.
 
 À vérifier : tout le parcours au clavier seul, avec NVDA si possible, zoom 200 %, largeur téléphone, et l'option « réduire les animations » de Windows.

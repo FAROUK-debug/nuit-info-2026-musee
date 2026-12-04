@@ -1,0 +1,11 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Démo d'intégration</title>
+<link rel="stylesheet" href="../assets/cyber-escape.css">
+<body style="margin:0;font-family:system-ui;background:#fff;color:#222">
+<header style="padding:12px 20px;background:#eee"><b>Musée de l'Humanité</b> <button id="open">Cyber Escape</button></header>
+<main id="home" style="padding:20px">Page d'accueil de ton application principale.</main>
+<section id="game" hidden><div id="ce"></div></section>
+<script src="../assets/cyber-escape.js"></script>
+<script>
+const home=document.getElementById('home'),game=document.getElementById('game');
+document.getElementById('open').onclick=()=>{home.hidden=true;game.hidden=false;CyberEscape.mount('#ce',{onExit(){CyberEscape.unmount();game.hidden=true;home.hidden=false}})};
+</script></body></html>
