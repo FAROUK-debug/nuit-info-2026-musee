@@ -11,9 +11,9 @@
   <header class="top">
     <a class="brand" href="#/" id="brand">Musée <span>2006 → 2046</span></a>
     <nav aria-label="Mode de visite" class="modes">
-      <a id="mode-3d" href="#/3d/hall">Visite 3D</a>
+      <a id="mode-3d" href="#/3d/hall"><span class="long">Visite&nbsp;</span>3D</a>
       <a id="mode-points" href="#/points/hall">3D légère</a>
-      <a id="mode-texte" href="#/texte/hall">Visite accessible</a>
+      <a id="mode-texte" href="#/texte/hall"><span class="long">Visite&nbsp;</span>accessible</a>
     </nav>
   </header>
   <p id="notice" class="notice" role="status" hidden></p>
@@ -28,6 +28,25 @@
     <button type="button" id="fiche-close">Fermer la fiche</button>
   </dialog>
 
+  <dialog id="quiz" aria-labelledby="quiz-title">
+    <form id="quiz-form" novalidate>
+      <h2 id="quiz-title"></h2>
+      <fieldset>
+        <legend id="quiz-q"></legend>
+        <div id="quiz-choices" class="quiz-choices"></div>
+      </fieldset>
+      <p id="quiz-feedback" role="status"></p>
+      <div class="quiz-actions">
+        <button type="submit" id="quiz-ok">Valider</button>
+        <button type="button" id="quiz-skip" class="secondary"></button>
+        <button type="button" id="quiz-next" hidden>Continuer la visite</button>
+      </div>
+      <p id="quiz-credits" class="meta"></p>
+    </form>
+  </dialog>
+
+  <!-- Voice guide (équipe B): mounts here; main.js loads /guide/guide.js if the server has it -->
+  <div id="guide-root"></div>
   <script type="module" src="/src/main.js"></script>
 </body>
 </html>
