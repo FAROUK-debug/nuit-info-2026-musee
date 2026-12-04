@@ -11,8 +11,7 @@
   <header class="top">
     <a class="brand" href="#/" id="brand">Musée <span>2006 → 2046</span></a>
     <nav aria-label="Mode de visite" class="modes">
-      <a id="mode-3d" href="#/3d/hall"><span class="long">Visite&nbsp;</span>3D</a>
-      <a id="mode-points" href="#/points/hall">3D légère</a>
+      <a id="mode-3d" href="#/3d/hall"><span class="long">Visite&nbsp;</span>360°</a>
       <a id="mode-texte" href="#/texte/hall"><span class="long">Visite&nbsp;</span>accessible</a>
     </nav>
   </header>
@@ -20,6 +19,26 @@
   <div id="stage" class="stage" hidden><canvas id="museum" aria-hidden="true"></canvas></div>
   <main id="main" tabindex="-1"></main>
   <div id="announcer" class="sr-only" aria-live="polite"></div>
+
+
+  <!-- 360° visit: the artwork told by Mnémo (bottom sheet on a phone, side panel on a computer) -->
+  <aside id="cartel" class="cartel" hidden aria-labelledby="c-title" tabindex="-1">
+    <button type="button" class="c-close" aria-label="Fermer et revenir dans la salle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+    <img class="c-img" alt="">
+    <p class="c-kicker"></p>
+    <h2 id="c-title" tabindex="-1"></h2>
+    <p class="c-short"></p>
+    <section class="c-voice" aria-label="Mnémo raconte">
+      <div class="c-row">
+        <img class="c-owl" src="assets/mascotte/montre.webp" alt="">
+        <button type="button" class="c-play" aria-label="Écouter Mnémo"></button>
+        <div class="c-meta"><strong>Mnémo raconte</strong><span class="c-bar"><i></i></span><span class="c-time"></span></div>
+      </div>
+      <p class="c-sub" aria-live="off"></p>
+    </section>
+    <section class="c-ask"><h3>Demandez à Mnémo</h3><ul class="c-chips"></ul></section>
+    <p class="c-source"></p>
+  </aside>
 
   <dialog id="fiche" aria-labelledby="fiche-title">
     <h2 id="fiche-title"></h2>
@@ -29,20 +48,27 @@
   </dialog>
 
   <dialog id="quiz" aria-labelledby="quiz-title">
-    <form id="quiz-form" novalidate>
-      <h2 id="quiz-title"></h2>
-      <fieldset>
-        <legend id="quiz-q"></legend>
-        <div id="quiz-choices" class="quiz-choices"></div>
-      </fieldset>
-      <p id="quiz-feedback" role="status"></p>
-      <div class="quiz-actions">
-        <button type="submit" id="quiz-ok">Valider</button>
-        <button type="button" id="quiz-skip" class="secondary"></button>
-        <button type="button" id="quiz-next" hidden>Continuer la visite</button>
+    <div class="quiz-wrap">
+      <div class="quiz-mnemo">
+        <img id="quiz-owl" src="assets/mascotte/reflechit.webp" alt="">
+        <p class="quiz-says"><button type="button" id="quiz-replay" class="quiz-replay" aria-label="Réécouter la question"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><span>Mnémo lit la question</span></p>
       </div>
-      <p id="quiz-credits" class="meta"></p>
-    </form>
+      <form id="quiz-form" class="quiz-card" novalidate>
+        <p class="quiz-kicker" id="quiz-kicker"></p>
+        <h2 id="quiz-title"></h2>
+        <fieldset>
+          <legend id="quiz-q"></legend>
+          <div id="quiz-choices" class="quiz-choices"></div>
+        </fieldset>
+        <p id="quiz-feedback" role="status"></p>
+        <div class="quiz-actions">
+          <button type="submit" id="quiz-ok">Valider</button>
+          <button type="button" id="quiz-skip" class="secondary"></button>
+          <button type="button" id="quiz-next" hidden>Continuer la visite</button>
+        </div>
+        <p id="quiz-credits" class="meta"></p>
+      </form>
+    </div>
   </dialog>
 
   <!-- Voice guide (équipe B): mounts here; main.js loads /guide/guide.js if the server has it -->

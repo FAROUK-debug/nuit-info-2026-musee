@@ -14,17 +14,17 @@ const main = $('main');
 const roomOrder = data.rooms.map((r) => r.id);
 const exhibitsOf = (roomId) => data.exhibits.filter((e) => e.room === roomId).sort((a, b) => a.year - b.year);
 
-let museum3d = null; // created on first 3D visit, then reused for both looks
+let v360 = null; // the 360° visit module (three.js), loaded on the first 3D visit
+let closeCartel = () => {};
 let current = { mode: null, room: null, oeuvre: null };
 let showStop = null; // 3D: move the camera to stop i, announce it, tell the guide (set by render3D)
 let silentFocus = false; // focus moved by script: don't move the camera or re-announce
 
 const MODES = {
-  '3d': { label: 'Visite 3D', desc: 'Le musée en 3D complète, pour un ordinateur ou un téléphone récent.' },
-  points: { label: 'Visite 3D légère', desc: 'Le même musée dessiné en points lumineux, comme un souvenir : rapide même sur un appareil ancien.' },
+  '3d': { label: 'Visite 360°', desc: 'Les salles en images à 360°, rendues dans Blender : avancez avec les boutons, touchez une œuvre et Mnémo vous la raconte.' },
   texte: { label: 'Visite accessible', desc: 'Tout le contenu en texte, au clavier et au lecteur d’écran. La plus légère de toutes.' },
 };
-const is3D = (mode) => mode === '3d' || mode === 'points';
+const is3D = (mode) => mode === '3d';
 
 export function announce(msg) {
   const a = $('announcer');
@@ -42,13 +42,15 @@ function suggestedMode() {
   if (!window.WebGL2RenderingContext) return 'texte';
   // Missing deviceMemory/hardwareConcurrency (Safari, Firefox) counts as a strong device.
   const weak = (navigator.deviceMemory && navigator.deviceMemory <= 4) || navigator.hardwareConcurrency <= 4;
-  return weak ? 'points' : '3d';
+  return '3d'; // the 360° panoramas are light enough for old phones too
 }
 
 // ---- Routing: #/ = entry screen, #/<mode>/<room> (mode = 3d | points | texte) ----
 function parseHash() {
-  const [mode, room] = location.hash.replace(/^#\/?/, '').split('/');
-  return { mode: MODES[mode] ? mode : null, room: roomOrder.includes(room) ? room : 'hall' };
+  let [mode, room] = location.hash.replace(/^#\/?/, '').split('/');
+  if (mode === 'points') mode = '3d'; // old links to the light 3D look
+  // No entry menu any more (Ahmed, 04-12): the museum opens straight on the 360° hall, in French
+  return { mode: MODES[mode] ? mode : '3d', room: roomOrder.includes(room) ? room : 'hall' };
 }
 const href = (mode, room) => `#/${mode}/${room}`;
 
@@ -58,16 +60,21 @@ async function route() {
   if ($('quiz').open) $('quiz').close();
   let { mode, room } = parseHash();
   notice('');
-  if (is3D(mode) && !museum3d) {
+  if (is3D(mode) && !v360) {
     try {
-      const { createMuseum3D } = await import('./scene.js'); // three.js only loads for the 3D visits
-      museum3d = createMuseum3D($('museum'), (i) => main.querySelectorAll('.stop')[i]?.click());
+      v360 = await import('./visite360.js'); // three.js only loads for the 360° visit
       if (seq !== routeSeq) return;
     } catch (err) {
       console.error(err);
       notice("La 3D ne fonctionne pas sur cet appareil : voici la visite accessible, avec tout le contenu.");
       mode = 'texte';
     }
+  }
+  // A room without rendered panoramas (or the temporary exhibition, shown inside the hall) never
+  // gets a black screen: its accessible visit opens instead.
+  if (is3D(mode) && v360 && !v360.salleExiste(room)) {
+    notice("Cette salle n'a pas encore sa visite 360° : voici sa visite accessible, avec tout le contenu.");
+    mode = 'texte';
   }
   if (mode) localStorage.setItem('mode', mode);
   // Leaving a room for another one: one question about the room just visited (Escape = stay)
@@ -85,8 +92,9 @@ async function route() {
   const changed = mode !== current.mode || room !== current.room;
   current = { mode, room, oeuvre: changed ? null : current.oeuvre };
   renderChrome();
+  if (!is3D(mode)) closeCartel();
   if (!mode) renderAccueil();
-  else if (is3D(mode)) render3D(room, mode);
+  else if (is3D(mode)) render3D(room);
   else renderTexte(room);
   if (mode) {
     visited(room);
@@ -213,54 +221,14 @@ function bodyHTML(e) {
 }
 
 // ---- 3D visit: the canvas is decoration, the DOM list below drives it ----
-function render3D(roomId, look) {
-  const room = data.rooms.find((r) => r.id === roomId);
-  let stops;
-  if (roomId === 'hall') {
-    const { rooms, doors } = hallDoors(look);
-    stops = [...rooms, ...doors];
-  } else {
-    stops = exhibitsOf(roomId).map((e) => ({ label: e.title, sub: e.year, kind: 'exhibit', exhibit: e }));
-  }
-  main.innerHTML = `
-    <section class="hud" aria-labelledby="room-title">
-      <h1 id="room-title" tabindex="-1">${esc(roomId === 'hall' ? data.museum.title : room.title)}</h1>
-      <p class="period">${esc(room.period)}</p>
-      <p class="help">Tab ou flèches : avancer · Entrée : ${roomId === 'hall' ? 'entrer' : 'ouvrir la fiche'}</p>
-      ${roomId === 'hall' ? scoreHTML() : ''}
-      <ul class="stops">${stops.map((s, i) => `<li>${
-        s.kind === 'exhibit' ? `<button type="button" class="stop" data-i="${i}">${esc(s.label)}, ${s.sub}</button>`
-        : s.href ? `<a class="stop" data-i="${i}" href="${esc(s.href)}">${esc(s.label)} <span>${esc(s.sub)}</span></a>`
-        : `<button type="button" class="stop" data-i="${i}" aria-disabled="true">${esc(s.label)} <span>${esc(s.sub)}</span></button>`
-      }</li>`).join('') || '<li>Les œuvres arrivent bientôt.</li>'}</ul>
-      ${roomNav(look, roomId)}
-    </section>`;
-
-  museum3d.showRoom(roomId, stops, look);
-  const els = [...main.querySelectorAll('.stop')];
-  showStop = (i) => {
-    museum3d.goTo(i);
-    announce(stops[i].exhibit ? `${stops[i].label}, ${stops[i].sub}. ${stops[i].exhibit.short}` : `${stops[i].label}. ${stops[i].sub}`);
-    if (stops[i].exhibit) focusOeuvre(stops[i].exhibit);
-  };
-  els.forEach((el, i) => {
-    el.addEventListener('focus', () => { if (!silentFocus) showStop(i); });
-    el.addEventListener('click', () => {
-      museum3d.goTo(i);
-      if (!stops[i].exhibit) { if (!stops[i].href) announce(`${stops[i].label} : bientôt ouvert.`); return; }
-      const wait = museum3d.restore(i); // light look: let the visitor see the memory come back first
-      if (wait) announce('Le souvenir revient…');
-      setTimeout(() => openFiche(stops[i].exhibit, el), wait);
-    });
-    el.addEventListener('keydown', (ev) => {
-      const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[ev.key];
-      if (!step) return;
-      ev.preventDefault();
-      els[(i + step + els.length) % els.length].focus();
-    });
-  });
-  announce(`${room.title}, ${stops.length} ${roomId === 'hall' ? 'portes' : 'œuvres'}.`);
+function render3D(roomId) {
+  closeCartel();
+  const v = v360.render360(main, { room: roomId, data, href, mode: '3d', mascotte, score });
+  showStop = v.showStop;
+  closeCartel = v.close;
+  announce(`${roomTitle(roomId)}.`);
 }
+
 
 // ---- Exhibit card (native dialog: focus trap + Escape for free) ----
 let opener = null, ficheOeuvre = null;

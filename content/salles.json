@@ -1,0 +1,350 @@
+{
+ "2006-2015": {
+  "stops": [
+   [
+    0,
+    1.6,
+    -0.0
+   ],
+   [
+    0,
+    1.6,
+    8.6
+   ],
+   [
+    0,
+    1.6,
+    18.4
+   ]
+  ],
+  "hotspots": [
+   {
+    "kind": "oeuvre",
+    "id": "boson-de-higgs",
+    "pos": [
+     -6.82,
+     2.55,
+     6.3
+    ]
+   },
+   {
+    "kind": "oeuvre",
+    "id": "rosetta-philae",
+    "pos": [
+     6.82,
+     2.55,
+     6.3
+    ]
+   },
+   {
+    "kind": "oeuvre",
+    "id": "ondes-gravitationnelles",
+    "pos": [
+     -6.82,
+     2.55,
+     13
+    ]
+   },
+   {
+    "kind": "oeuvre",
+    "id": "accord-de-paris",
+    "pos": [
+     6.82,
+     2.55,
+     13
+    ]
+   },
+   {
+    "kind": "oeuvre",
+    "id": "crispr-cas9",
+    "pos": [
+     2.0,
+     2.8,
+     12.5
+    ]
+   },
+   {
+    "kind": "porte",
+    "id": "2016-2025",
+    "pos": [
+     0,
+     2.1,
+     24
+    ]
+   }
+  ]
+ },
+ "2016-2025": {
+  "stops": [
+   [
+    0,
+    1.6,
+    -0.0
+   ],
+   [
+    0,
+    1.6,
+    8.6
+   ],
+   [
+    0,
+    1.6,
+    18.4
+   ]
+  ],
+  "hotspots": [
+   {
+    "kind": "oeuvre",
+    "id": "alphago",
+    "pos": [
+     -6.82,
+     2.55,
+     6.3
+    ]
+   },
+   {
+    "kind": "oeuvre",
+    "id": "trou-noir-image",
+    "pos": [
+     6.82,
+     2.55,
+     6.3
+    ]
+   },
+   {
+    "kind": "oeuvre",
+    "id": "vaccins-arn",
+    "pos": [
+     -6.82,
+     2.55,
+     13
+    ]
+   },
+   {
+    "kind": "oeuvre",
+    "id": "alphafold",
+    "pos": [
+     6.82,
+     2.55,
+     13
+    ]
+   },
+   {
+    "kind": "oeuvre",
+    "id": "jwst-premieres-images",
+    "pos": [
+     2.0,
+     2.8,
+     12.5
+    ]
+   },
+   {
+    "kind": "porte",
+    "id": "2026-2035",
+    "pos": [
+     0,
+     2.1,
+     24
+    ]
+   }
+  ]
+ },
+ "2026-2035": {
+  "stops": [
+   [
+    0,
+    1.6,
+    -0.0
+   ],
+   [
+    0,
+    1.6,
+    8.6
+   ],
+   [
+    0,
+    1.6,
+    18.4
+   ]
+  ],
+  "hotspots": [
+   {
+    "kind": "oeuvre",
+    "id": "traduction-langue-des-signes",
+    "pos": [
+     -6.82,
+     2.55,
+     6.3
+    ]
+   },
+   {
+    "kind": "oeuvre",
+    "id": "oceans-proteges",
+    "pos": [
+     6.82,
+     2.55,
+     6.3
+    ]
+   },
+   {
+    "kind": "oeuvre",
+    "id": "paludisme-recul",
+    "pos": [
+     -6.82,
+     2.55,
+     13
+    ]
+   },
+   {
+    "kind": "oeuvre",
+    "id": "electricite-pour-tous",
+    "pos": [
+     6.82,
+     2.55,
+     13
+    ]
+   },
+   {
+    "kind": "oeuvre",
+    "id": "retour-lune",
+    "pos": [
+     2.0,
+     2.8,
+     12.5
+    ]
+   },
+   {
+    "kind": "porte",
+    "id": "2036-2046",
+    "pos": [
+     0,
+     2.1,
+     24
+    ]
+   }
+  ]
+ },
+ "2036-2046": {
+  "stops": [
+   [
+    0,
+    1.6,
+    -0.0
+   ],
+   [
+    0,
+    1.6,
+    8.6
+   ],
+   [
+    0,
+    1.6,
+    18.4
+   ]
+  ],
+  "hotspots": [
+   {
+    "kind": "oeuvre",
+    "id": "humains-sur-mars",
+    "pos": [
+     -6.82,
+     2.55,
+     6.3
+    ]
+   },
+   {
+    "kind": "oeuvre",
+    "id": "couche-ozone",
+    "pos": [
+     6.82,
+     2.55,
+     6.3
+    ]
+   },
+   {
+    "kind": "oeuvre",
+    "id": "ecole-toutes-langues",
+    "pos": [
+     -6.82,
+     2.55,
+     13
+    ]
+   },
+   {
+    "kind": "oeuvre",
+    "id": "memoire-commune",
+    "pos": [
+     6.82,
+     2.55,
+     13
+    ]
+   },
+   {
+    "kind": "oeuvre",
+    "id": "fusion-electricite",
+    "pos": [
+     2.0,
+     2.8,
+     12.5
+    ]
+   },
+   {
+    "kind": "porte",
+    "id": "hall",
+    "pos": [
+     0,
+     2.1,
+     24
+    ]
+   }
+  ]
+ },
+ "hall": {
+  "stops": [
+   [
+    0,
+    1.6,
+    -0.0
+   ],
+   [
+    0,
+    1.6,
+    8.6
+   ],
+   [
+    0,
+    1.6,
+    18.4
+   ]
+  ],
+  "hotspots": [
+   {
+    "kind": "oeuvre",
+    "id": "quartet-tunisien",
+    "pos": [
+     -6.82,
+     2.55,
+     6.3
+    ]
+   },
+   {
+    "kind": "oeuvre",
+    "id": "fusion-ignition",
+    "pos": [
+     6.82,
+     2.55,
+     6.3
+    ]
+   },
+   {
+    "kind": "porte",
+    "id": "2006-2015",
+    "pos": [
+     0,
+     2.1,
+     24
+    ]
+   }
+  ]
+ }
+}

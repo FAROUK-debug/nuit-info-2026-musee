@@ -1,0 +1,222 @@
+{
+ "crispr-cas9": [
+  {
+   "question": "D'où provient l'outil CRISPR-Cas9 ?",
+   "answer": "Bonjour ! Il vient d'un système de défense des bactéries contre les virus."
+  },
+  {
+   "question": "À quoi sert cet outil aujourd'hui ?",
+   "answer": "Il sert à la recherche sur les maladies génétiques et à l'agriculture. Il pose aussi des questions éthiques sur la modification du vivant."
+  }
+ ],
+ "rosetta-philae": [
+  {
+   "question": "D'où s'est détaché Philae pour atterrir ?",
+   "answer": "Philae a quitté la sonde Rosetta de l'Agence spatiale européenne. Cette sonde avait voyagé pendant dix ans pour rejoindre la comète."
+  },
+  {
+   "question": "Pourquoi étudie-t-on les comètes ?",
+   "answer": "Elles gardent des matériaux de la naissance du Système solaire. Les étudier permet ainsi de lire nos origines."
+  }
+ ],
+ "boson-de-higgs": [
+  {
+   "question": "À quoi sert le boson de Higgs ?",
+   "answer": "Cette particule explique pourquoi la matière a une masse. Elle a été prédite en 1964."
+  },
+  {
+   "question": "Qui a reçu le prix Nobel en 2013 ?",
+   "answer": "François Englert et Peter Higgs ont reçu ce prix de physique. Ils ont été récompensés pour l'avoir imaginé."
+  }
+ ],
+ "ondes-gravitationnelles": [
+  {
+   "question": "D'où provient cette vibration de l'espace-temps ?",
+   "answer": "Elle provient de la fusion de deux trous noirs. Cet événement s'est produit à environ 1,3 milliard d'années-lumière."
+  },
+  {
+   "question": "Qui a prédit ces ondes gravitationnelles ?",
+   "answer": "C'est Einstein qui les a prédites en 1916. Il ne croyait pourtant pas qu'on réussirait à les mesurer un jour."
+  }
+ ],
+ "accord-de-paris": [
+  {
+   "question": "Quel est l'objectif de température fixé ?",
+   "answer": "L'accord vise à maintenir le réchauffement bien en dessous de 2 °C par rapport à l'ère préindustrielle. Il prévoit aussi de poursuivre les efforts pour le limiter à 1,5 °C."
+  },
+  {
+   "question": "À quelle fréquence les pays renforcent-ils leurs objectifs ?",
+   "answer": "Chaque pays présente ses propres objectifs. Ils doivent ensuite les renforcer tous les cinq ans."
+  }
+ ],
+ "alphago": [
+  {
+   "question": "Qui a développé le programme AlphaGo ?",
+   "answer": "Ce programme d'IA a été conçu par DeepMind. Il a battu le champion Lee Sedol à Séoul."
+  },
+  {
+   "question": "Comment AlphaGo a-t-il appris à jouer ?",
+   "answer": "Il a d'abord étudié des parties humaines. Ensuite, le programme a progressé en jouant contre lui-même."
+  }
+ ],
+ "trou-noir-image": [
+  {
+   "question": "Que montre exactement cette première image ?",
+   "answer": "Elle montre un anneau de lumière autour d'une ombre. C'est l'ombre du trou noir géant au cœur de la galaxie M87."
+  },
+  {
+   "question": "Comment a-t-on réussi à le photographier ?",
+   "answer": "Huit observatoires répartis sur plusieurs continents ont observé ensemble. Ils ont ainsi formé un réseau de radiotélescopes de la taille de la Terre."
+  }
+ ],
+ "vaccins-arn": [
+  {
+   "question": "Qui a permis d'utiliser l'ARN messager ?",
+   "answer": "Katalin Karikó et Drew Weissman ont trouvé comment le rendre utilisable sans déclencher d'inflammation. Ils ont reçu le prix Nobel de médecine en 2023."
+  },
+  {
+   "question": "Quand les premiers vaccins ont-ils été autorisés ?",
+   "answer": "Les premiers vaccins à ARN messager contre la Covid-19 ont été autorisés en décembre 2020. Cela s'est fait moins d'un an après le début de la pandémie."
+  }
+ ],
+ "jwst-premieres-images": [
+  {
+   "question": "Comment le télescope observe-t-il l'Univers ?",
+   "answer": "Le télescope spatial James Webb observe en infrarouge. Il voit ainsi des galaxies formées quelques centaines de millions d'années après le Big Bang."
+  },
+  {
+   "question": "Quelles agences ont participé à ce projet ?",
+   "answer": "Ce projet réunit la NASA, l'ESA et l'Agence spatiale canadienne. C'est le fruit de plus de vingt ans de travail mené par des milliers de personnes."
+  }
+ ],
+ "alphafold": [
+  {
+   "question": "À quoi sert de connaître cette forme 3D ?",
+   "answer": "Cela aide à comprendre les maladies. Cela permet aussi de concevoir des médicaments."
+  },
+  {
+   "question": "Qui a reçu le prix Nobel de chimie ?",
+   "answer": "Le prix Nobel de chimie 2024 récompense Demis Hassabis, John Jumper et David Baker."
+  }
+ ],
+ "retour-lune": [
+  {
+   "question": "Où l'équipage se poserait-il sur la Lune ?",
+   "answer": "Selon ce récit d'anticipation, les astronautes se poseraient près du pôle Sud. Ils y chercheraient de la glace d'eau cachée dans les cratères."
+  },
+  {
+   "question": "Quel serait le but de cette mission ?",
+   "answer": "Le but serait d'apprendre à vivre loin de la Terre. L'équipage utiliserait aussi la glace d'eau des cratères."
+  }
+ ],
+ "traduction-langue-des-signes": [
+  {
+   "question": "Que permettraient ces lunettes d'anticipation ?",
+   "answer": "Selon notre récit, ces lunettes traduiraient en direct les langues des signes en parole et inversement. Elles rendraient les écoles, les hôpitaux et les services publics accessibles sans interprète."
+  },
+  {
+   "question": "Avec qui ces outils seraient-ils construits ?",
+   "answer": "Ces outils ouverts seraient conçus avec les communautés sourdes et pas à leur place. Ils permettraient de traduire une conversation dans les deux sens."
+  }
+ ],
+ "oceans-proteges": [
+  {
+   "question": "Quel objectif serait atteint selon ce récit ?",
+   "answer": "Au moins 30 % des terres et des mers seraient protégés d'ici 2030. Ce scénario s'inspirerait d'un engagement réel."
+  },
+  {
+   "question": "Quels bénéfices apporteraient ces réserves marines reliées ?",
+   "answer": "Les poissons, coraux et herbiers pourraient se reconstituer dans ces espaces. De plus, la pêche locale y gagnerait."
+  }
+ ],
+ "paludisme-recul": [
+  {
+   "question": "Comment le paludisme reculerait-il selon l'œuvre ?",
+   "answer": "D'après notre récit d'anticipation, les vaccins, les moustiquaires et les traitements rapides feront chuter les décès d'enfants à presque zéro. Ces moyens seront distribués largement dans les pays les plus touchés."
+  },
+  {
+   "question": "Qui sera principalement sauvé dans ce récit ?",
+   "answer": "Ce seront presque tous les enfants qui ne mourront plus du paludisme selon cette anticipation. La maladie ne tuera presque plus d'enfants grâce aux vaccins et aux moustiquaires."
+  }
+ ],
+ "electricite-pour-tous": [
+  {
+   "question": "Quelles technologies permettraient d'alimenter chaque foyer ?",
+   "answer": "Des panneaux solaires bon marché, des batteries et des mini-réseaux atteindraient les derniers villages. Ces installations apporteraient ainsi une énergie moderne à tous."
+  },
+  {
+   "question": "Quels seront les bénéfices pour le quotidien ?",
+   "answer": "Cette électricité alimentera des frigos pour vaccins et des pompes pour l'eau. Elle apportera aussi de la lumière pour étudier le soir."
+  }
+ ],
+ "humains-sur-mars": [
+  {
+   "question": "Que feront les astronautes sur Mars ?",
+   "answer": "Selon notre récit d'anticipation, ils chercheraient des traces de vie ancienne. Ils testeraient aussi la fabrication d'oxygène depuis l'atmosphère martienne."
+  },
+  {
+   "question": "Combien de temps durera le voyage aller ?",
+   "answer": "Le voyage devrait durer environ six mois dans chaque sens. L'équipage resterait ensuite un mois sur place."
+  }
+ ],
+ "couche-ozone": [
+  {
+   "question": "Quand la couche d'ozone sera-t-elle réparée ?",
+   "answer": "Selon les scientifiques, elle retrouverait son état de 1980 vers 2040 sur la plus grande partie du globe. La guérison sera toutefois plus tardive au-dessus des pôles."
+  },
+  {
+   "question": "Quel accord permettra cette réparation planétaire ?",
+   "answer": "Ce sera grâce au Protocole de Montréal, signé en 1987. Cet accord mondial aura permis d'interdire peu à peu les gaz destructeurs."
+  }
+ ],
+ "ecole-toutes-langues": [
+  {
+   "question": "Sur quel appareil cette école fonctionnera-t-elle ?",
+   "answer": "Elle marchera sur un vieux téléphone, même sans connexion permanente. Des enseignants humains y resteraient toujours au centre."
+  },
+  {
+   "question": "Quelles langues y seront enseignées ?",
+   "answer": "Des milliers de langues y seraient proposées pour les cours de base. Cela inclurait les langues rares ainsi que les langues des signes."
+  }
+ ],
+ "fusion-electricite": [
+  {
+   "question": "Cette énergie produira-t-elle des déchets dangereux ?",
+   "answer": "Selon notre récit d'anticipation, cette centrale ne produirait aucun déchet à vie longue ni de CO2. Elle assemblerait des atomes légers pour fournir de l'électricité sans ces pollutions."
+  },
+  {
+   "question": "Que ferait la première centrale de démonstration ?",
+   "answer": "Dans notre récit, cette première centrale alimenterait toute une ville. Elle enverrait ainsi pour la première fois cette électricité sur le réseau."
+  }
+ ],
+ "memoire-commune": [
+  {
+   "question": "Que rassemblera cette archive ouverte en 2046 ?",
+   "answer": "Elle rassemblera les réussites humaines avec leurs sources pour qu'on puisse les vérifier. Tout le monde y aura accès en texte comme en 3D."
+  },
+  {
+   "question": "Pourquoi créerez-vous cette archive en 2046 ?",
+   "answer": "Les souvenirs numériques s'effaceraient faute d'avoir été entretenus. Ce musée en serait alors le premier prototype."
+  }
+ ],
+ "quartet-tunisien": [
+  {
+   "question": "Qui compose le Quartet tunisien ?",
+   "answer": "Il réunit l'UGTT, l'UTICA, la Ligue tunisienne des droits de l'homme et l'Ordre national des avocats. Ces quatre organisations représentent les travailleurs, le patronat, les droits humains et les avocats."
+  },
+  {
+   "question": "Qu'a permis le dialogue de 2013 ?",
+   "answer": "Il a réuni les partis autour d'une même table alors que le pays risquait la violence. Ce dialogue a permis d'adopter une nouvelle Constitution et d'organiser des élections libres."
+  }
+ ],
+ "fusion-ignition": [
+  {
+   "question": "Qu'est-ce que l'ignition ?",
+   "answer": "C'est lorsqu'une expérience de fusion produit plus d'énergie que celle apportée par les lasers. Elle était recherchée depuis des décennies."
+  },
+  {
+   "question": "Peut-on déjà construire une centrale ?",
+   "answer": "Non, on en est encore loin. Les lasers consomment en effet bien plus d'électricité."
+  }
+ ]
+}
