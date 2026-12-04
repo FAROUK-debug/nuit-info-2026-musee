@@ -7,7 +7,9 @@ import { PRESETS } from './presets.js';
 import { UI } from './i18n.js';
 import './intox.css'; // after /src/defi.js (loaded first in <head>), so these rules win
 
-const API_URL = '/api/intox';
+// Same domain as the museum by default. For a backend on another origin (local FastAPI on :8000, say), build with
+// VITE_INTOX_API_URL=http://localhost:8000/api/intox ; that server must then allow this origin (CORS, see README).
+const API_URL = import.meta.env?.VITE_INTOX_API_URL || '/api/intox';
 const API_TIMEOUT_MS = 20000;
 const MIN_CARACTERES = 40;
 const ETATS = ['ok', 'probleme', 'non_verifie'];
@@ -98,7 +100,9 @@ async function analyser({ silencieux = false } = {}) {
     result.trace = { ...result.trace, duree_ms: result.trace?.duree_ms ?? Math.round(performance.now() - t0) };
     dernier = { result, texte, mode };
     rendre(dernier);
-    status.textContent = '';
+    annoncer(dernier);
+    // move focus to the result heading, except when only the language changed (focus stays on the FR/EN button)
+    if (!silencieux) $('#resultat-titre').focus();
   } catch (e) {
     if (e.name === 'AbortError' || controller.signal.aborted) return;
     status.textContent = '';
@@ -118,6 +122,11 @@ async function analyser({ silencieux = false } = {}) {
 // A 5xx or a timeout may be temporary, so those are retried on the next analysis.
 let serveurAbsent = false;
 
+function replier(raison) {
+  console.info(`[intox] mode démo local : ${raison} (${API_URL})`);
+  return null;
+}
+
 async function appelerServeur(texte, signal) {
   if (serveurAbsent) return null;
   const timeout = new AbortController();
@@ -125,42 +134,79 @@ async function appelerServeur(texte, signal) {
   const onAbort = () => timeout.abort();
   signal.addEventListener('abort', onAbort);
   try {
-    const res = await fetch(API_URL, {
+    const envoyer = (corps) => fetch(API_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({ texte: texte.slice(0, MAX_CARACTERES), lang }),
+      body: JSON.stringify(corps),
       signal: timeout.signal,
     });
+    const corps = { texte: texte.slice(0, MAX_CARACTERES) };
+    let res = await envoyer({ ...corps, lang });
+    // FastAPI answers 422 with a list in "detail" when its model forbids extra fields: the contract is only {texte}
+    if (res.status === 422) {
+      const body = await res.clone().json().catch(() => ({}));
+      if (Array.isArray(body.detail)) res = await envoyer(corps);
+    }
     if ([400, 413, 422].includes(res.status)) {
       const body = await res.json().catch(() => ({}));
       const detail = typeof body.detail === 'string' ? body.detail : typeof body.erreur === 'string' ? body.erreur : `HTTP ${res.status}`;
       throw Object.assign(new Error(detail), { userMessage: UI[lang].errServer(detail) });
     }
-    if (res.status === 404 || res.status === 405) { serveurAbsent = true; return null; }
-    if (!res.ok) return null;
+    if (res.status === 404 || res.status === 405) { serveurAbsent = true; return replier(`pas de route (HTTP ${res.status})`); }
+    if (!res.ok) return replier(`HTTP ${res.status}`);
     const json = await res.json().catch(() => null);
-    if (!formeValide(json)) { serveurAbsent = true; return null; }
-    return json;
+    if (!json) { serveurAbsent = true; return replier("la réponse n'est pas du JSON"); }
+    const probleme = formeInvalide(json);
+    if (probleme) { serveurAbsent = true; return replier(`réponse hors contrat : ${probleme}`); }
+    return completer(json);
   } catch (e) {
     if (e.userMessage) throw e;
-    return null; // network error, timeout, CORS, HTML page instead of JSON…
+    if (e.name === 'AbortError' && signal.aborted) throw e;
+    return replier(`${e.name === 'AbortError' ? 'délai dépassé' : 'réseau ou CORS'} : ${e.message}`);
   } finally {
     clearTimeout(timer);
     signal.removeEventListener('abort', onAbort);
   }
 }
 
-function formeValide(r) {
-  return !!r && typeof r === 'object'
-    && Number.isFinite(r.score) && typeof r.niveau === 'string'
-    && Number.isFinite(r.criteres_verifies) && Number.isFinite(r.criteres_non_verifies)
-    && Array.isArray(r.criteres) && r.criteres.length > 0
-    && r.criteres.every((c) => c && typeof c.label === 'string' && ETATS.includes(c.etat) && Number.isFinite(c.points) && typeof c.raison === 'string')
-    && Array.isArray(r.incertain) && r.incertain.every((s) => typeof s === 'string')
-    && (r.trace == null || typeof r.trace === 'object');
+// Returns what breaks the POST /api/intox contract, or '' when the answer can be shown. Optional fields
+// (raison, citation, poids, par, trace) may be null or missing: the page fills them in.
+function formeInvalide(r) {
+  if (typeof r !== 'object' || Array.isArray(r)) return 'pas un objet';
+  if (!Number.isFinite(r.score)) return 'score';
+  if (typeof r.niveau !== 'string') return 'niveau';
+  if (!Number.isFinite(r.criteres_verifies) || !Number.isFinite(r.criteres_non_verifies)) return 'criteres_verifies / criteres_non_verifies';
+  if (!Array.isArray(r.criteres) || !r.criteres.length) return 'criteres';
+  const mauvais = r.criteres.find((c) => !c || typeof c.label !== 'string' || !ETATS.includes(c.etat) || !Number.isFinite(c.points));
+  if (mauvais) return `critère ${mauvais?.id ?? '?'} (label, etat ou points)`;
+  if (r.incertain != null && !(Array.isArray(r.incertain) && r.incertain.every((s) => typeof s === 'string'))) return 'incertain';
+  if (r.trace != null && typeof r.trace !== 'object') return 'trace';
+  return '';
+}
+
+const POIDS = Object.fromEntries(CRITERES.map((c) => [c.id, c]));
+function completer(r) {
+  return {
+    ...r,
+    incertain: r.incertain ?? [],
+    criteres: r.criteres.map((c) => ({
+      ...c,
+      poids: c.poids ?? POIDS[c.id]?.poids ?? 0,
+      par: c.par ?? POIDS[c.id]?.par ?? 'règle',
+      raison: typeof c.raison === 'string' ? c.raison : '',
+      citation: typeof c.citation === 'string' && c.citation ? c.citation : null,
+    })),
+  };
 }
 
 // ---------- rendering ----------
+
+// One complete sentence for screen readers (#status is role="status"): score, verdict, criteria counted, mode.
+function annoncer({ result: r, mode }) {
+  const T = UI[lang];
+  const score = Math.max(0, Math.min(100, Math.round(r.score)));
+  status.textContent = T.done(score, T.niveaux[r.niveau] || r.niveau, r.criteres_verifies, r.criteres_non_verifies, mode === 'local');
+}
 
 function rendre({ result: r, texte, mode }) {
   const T = UI[lang];
