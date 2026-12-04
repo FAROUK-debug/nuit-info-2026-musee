@@ -287,6 +287,7 @@ window.mascotte = {
     else if (d.juste) say(t().juste(d), 'content', 1);
     else say(t().faux, 'reflechit', 0); // une erreur aide toujours, même en « discrète »
   },
+  dire(d) { say(d.texte, 'reflechit', 0, true); }, // le musée a un message pour le visiteur (salle fermée…)
   fin(d) {
     const modale = document.querySelector('dialog[open]');
     if (modale) return modale.addEventListener('close', () => window.mascotte.fin(d), { once: true });

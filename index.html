@@ -3,22 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Musée virtuel des réussites de l'Humanité, 2006 → 2046. Visite 3D ou visite accessible.">
+  <meta name="description" content="Musée virtuel des réussites de l'Humanité, 2006 → 2046. Une visite en 3D, de salle en salle.">
   <title>Musée des réussites de l'Humanité — 2046</title>
 </head>
 <body>
   <a class="skip" href="#main" id="skip">Aller au contenu</a>
   <header class="top">
     <a class="brand" href="#/" id="brand">Musée <span>2006 → 2046</span></a>
-    <nav aria-label="Mode de visite" class="modes">
-      <a id="mode-3d" href="#/3d/hall"><span class="long">Visite&nbsp;</span>3D</a>
-      <a id="mode-points" href="#/points/hall">3D légère</a>
-      <a id="mode-texte" href="#/texte/hall"><span class="long">Visite&nbsp;</span>accessible</a>
-    </nav>
+    <p class="status" id="status" hidden><span id="st-room"></span> <span id="st-rooms"></span> <span id="st-credits"></span></p>
+    <a class="photo-credits" href="credits.html">Crédits photos</a>
   </header>
   <p id="notice" class="notice" role="status" hidden></p>
   <div id="stage" class="stage" hidden><canvas id="museum" aria-hidden="true"></canvas></div>
   <main id="main" tabindex="-1"></main>
+  <p id="hint" class="hint"></p>
+  <div class="crosshair" aria-hidden="true"></div>
   <div id="announcer" class="sr-only" aria-live="polite"></div>
 
   <dialog id="fiche" aria-labelledby="fiche-title">
@@ -31,6 +30,7 @@
   <dialog id="quiz" aria-labelledby="quiz-title">
     <form id="quiz-form" novalidate>
       <h2 id="quiz-title"></h2>
+      <p id="quiz-credits" class="quiz-credits"></p>
       <fieldset>
         <legend id="quiz-q"></legend>
         <div id="quiz-choices" class="quiz-choices"></div>
@@ -41,7 +41,6 @@
         <button type="button" id="quiz-skip" class="secondary"></button>
         <button type="button" id="quiz-next" hidden>Continuer la visite</button>
       </div>
-      <p id="quiz-credits" class="meta"></p>
     </form>
   </dialog>
 

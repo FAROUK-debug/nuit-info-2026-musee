@@ -18,6 +18,8 @@ if (data) {
     if (e.image && !e.alt) errors.push(`${at} : image sans « alt »`);
     if (e.image && !existsSync(new URL(`../public/${e.image}`, import.meta.url))) errors.push(`${at} : image introuvable public/${e.image}`);
     if (!e.source?.label) errors.push(`${at} : source manquante`);
+    if (e.credit && !e.credit.text) errors.push(`${at} : « credit » sans texte`);
+    if (e.credit?.url && !/^https:\/\//.test(e.credit.url)) errors.push(`${at} : lien de crédit invalide`);
     if (typeof e.fiction !== 'boolean') errors.push(`${at} : « fiction » doit être true ou false`);
   }
   if (quiz) for (const [room, qs] of Object.entries(quiz)) {

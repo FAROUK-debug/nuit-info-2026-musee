@@ -2,6 +2,14 @@ import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { MeshSurfaceSampler } from 'three/addons/math/MeshSurfaceSampler.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RectAreaLightUniformsLib } from 'three/addons/lights/RectAreaLightUniformsLib.js';
+import { HDRLoader } from 'three/addons/loaders/HDRLoader.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { SMAAPass } from 'three/addons/postprocessing/SMAAPass.js';
 
 // Realistic gallery (blender/build_gallery.py, light baked on the GPU). Keep in sync with that script:
 // 22 m long on X, walls at z = ±4, 4.5 m high, five picture bays per long wall, doorway in the far wall (x = 11).
@@ -30,6 +38,18 @@ export function createMuseum3D(canvas, onPick) {
 
   const camera = new THREE.PerspectiveCamera(55, 1, 0.1, 100);
   camera.position.set(0, 1.6, 0);
+
+  // Gallery look: soft corner shadows (GTAO, desktop only: too heavy for phones) + glow around the ceiling strips
+  const phone = matchMedia('(pointer: coarse)').matches;
+  // GTAO turns the frame black on a multisampled target, so desktop smooths edges with SMAA instead
+  const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: phone ? 4 : 0 }));
+  composer.addPass(new RenderPass(scene, camera));
+  const ao = phone ? null : new GTAOPass(scene, camera, 1, 1);
+  if (ao) { ao.blendIntensity = 0.8; ao.updateGtaoMaterial({ radius: 0.5, distanceFallOff: 1, thickness: 1 }); composer.addPass(ao); }
+  composer.addPass(new UnrealBloomPass(new THREE.Vector2(1, 1), 0.25, 0.4, 2.5));
+  composer.addPass(new OutputPass());
+  if (!phone) composer.addPass(new SMAAPass());
+  let post = false; // on in the photo-real gallery, off for the rotunda / light look
   const lookAt = new THREE.Vector3(0, 1.4, -5);
   camera.lookAt(lookAt);
 
@@ -41,6 +61,8 @@ export function createMuseum3D(canvas, onPick) {
   // ---- render on demand (saves battery, nothing moves unless asked) ----
   let queued = false, tween = null;
   let anims = []; // per-frame callbacks (t from 0 to 1), used by restore()
+  let loops = []; // callbacks run every frame while the room shows (bouncing arrows, glowing doors)
+  let doors = []; // { x, i }: walking up to x (|z| < 1.2) goes through the door of stop i
   function render() {
     queued = false;
     const now = performance.now();
@@ -50,6 +72,8 @@ export function createMuseum3D(canvas, onPick) {
       return t < 1;
     });
     if (anims.length) requestRender();
+    if (loops.length) { loops.forEach((f) => f(now / 1000)); requestRender(); }
+    if (held.size && walkable.length) walkStep(now); else lastStep = 0;
     if (tween) {
       const t = Math.min(1, (performance.now() - tween.start) / 700);
       const k = t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2; // ease-in-out
@@ -58,7 +82,8 @@ export function createMuseum3D(canvas, onPick) {
       if (t === 1) tween = null; else requestRender();
     }
     camera.lookAt(lookAt);
-    renderer.render(scene, camera);
+    if (post) composer.render(); else renderer.render(scene, camera);
+    doorCheck();
   }
   function requestRender() { if (!queued) { queued = true; requestAnimationFrame(render); } }
 
@@ -66,11 +91,10 @@ export function createMuseum3D(canvas, onPick) {
     const { clientWidth: w, clientHeight: h } = canvas;
     if (!w || !h) return;
     renderer.setSize(w, h, false);
+    composer.setPixelRatio(renderer.getPixelRatio()); composer.setSize(w, h);
     camera.aspect = w / h;
-    // On a wide screen the room list covers the left: centre the view in the free space on its right
-    const hud = document.querySelector('.hud')?.getBoundingClientRect().right ?? 0;
-    if (hud && w > hud * 1.6) camera.setViewOffset(w, h, -hud / 2, 0, w, h);
-    else camera.clearViewOffset();
+    // Phone held upright: widen the view so the room still fits across (as wide as a 1.2 screen, capped at 80°)
+    camera.fov = Math.min(80, THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(27.5)) * Math.max(1, 1.2 / camera.aspect))));
     camera.updateProjectionMatrix();
     requestRender();
   }
@@ -91,14 +115,19 @@ export function createMuseum3D(canvas, onPick) {
       // Env map so metal materials reflect something instead of rendering black
       const pmrem = new THREE.PMREMGenerator(renderer);
       envMap = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-      pmrem.dispose();
+      // Then swap in a real 360° photo of a sculpture gallery (Poly Haven, CC0) for the reflections; never shown as background
+      new HDRLoader().load('assets/env/sculpture_exhibition_1k.hdr', (hdr) => {
+        envMap = pmrem.fromEquirectangular(hdr).texture; hdr.dispose(); pmrem.dispose();
+        if (scene.environment) { scene.environment = envMap; requestRender(); }
+      }, undefined, () => pmrem.dispose());
     }
     scene.environment = points ? null : envMap;
     scene.environmentIntensity = 0.6;
     renderer.setPixelRatio(points ? 1 : Math.min(devicePixelRatio, 2));
     scene.fog = real ? null : fog;
+    post = real;
     room = new THREE.Group();
-    views = []; picks = []; memories = []; anims = []; walkable = [];
+    views = []; picks = []; memories = []; anims = []; walkable = []; loops = []; doors = [];
     const accent = ROOM_COLORS[roomId] ?? 0xf2b544;
     if (real) buildGallery(roomId, stops, look, accent);
     else buildRotunda(stops, accent, points);
@@ -110,14 +139,29 @@ export function createMuseum3D(canvas, onPick) {
   let gallery = null, galleryLoad = null, galleryFailed = false, walkable = [];
   function loadGallery() {
     galleryLoad ??= new GLTFLoader().loadAsync('assets/3d/galerie.glb').then(({ scene: g }) => {
+      // Floor, walls and ceiling wear photographed textures (Poly Haven scans, CC0), lit live;
+      // the benches keep their baked look.
       g.traverse((o) => {
         if (!o.isMesh) return;
-        // The light is already in the texture: show it as is, no lighting to compute
-        o.material = new THREE.MeshBasicMaterial({ map: o.material.map });
+        if (SURFACES.includes(o.name)) boxUV(o.geometry);
+        else o.material = new THREE.MeshBasicMaterial({ map: o.material.map });
       });
+      RectAreaLightUniformsLib.init();
+      for (const z of [-1.5, 1.5]) { // the two daylight slots in the ceiling, as real soft lights
+        const l = new THREE.RectAreaLight(0xfff3e4, 5, 21, 0.96);
+        l.position.set(0, 4.45, z); l.lookAt(0, 0, z); g.add(l);
+      }
+      // Real scanned objects: plants either side of each door, a marble bust on a plinth mid-room
+      const add = (url, x, z, ry = 0, y = 0) => new GLTFLoader().loadAsync(url).then(({ scene: m }) => {
+        m.position.set(x, y, z); m.rotation.y = ry; g.add(m); requestRender();
+      }).catch(() => {});
+      for (const [x, z] of [[10.45, -1.85], [10.45, 1.85], [-10.5, -3.45], [-10.5, 3.45]]) add('assets/models/potted_plant_02/potted_plant_02_2k.gltf', x, z);
+      const plinth = new THREE.Mesh(new THREE.BoxGeometry(0.5, 1.05, 0.5), new THREE.MeshStandardMaterial({ color: 0xeeeae2, roughness: 0.4 }));
+      plinth.position.set(-1.8, 0.525, 0); g.add(plinth);
+      add('assets/models/marble_bust_01/marble_bust_01_2k.gltf', -1.8, 0, -Math.PI / 2, 1.05);
       // Daylight strips in the ceiling, where the baked area lights are
       for (const z of [-1.5, 1.5]) {
-        const strip = new THREE.Mesh(new THREE.PlaneGeometry(21.5, 0.96), new THREE.MeshBasicMaterial({ color: 0xfff8ee, toneMapped: false }));
+        const strip = new THREE.Mesh(new THREE.PlaneGeometry(21.5, 0.96), new THREE.MeshBasicMaterial({ color: new THREE.Color(0xfff8ee).multiplyScalar(3) }));
         strip.rotation.x = Math.PI / 2; strip.position.set(0, 4.78, z);
         g.add(strip);
       }
@@ -127,12 +171,59 @@ export function createMuseum3D(canvas, onPick) {
     return galleryLoad;
   }
 
+  // ---- Photographed surfaces: the hall in cream marble and warm plaster, the rooms in oak parquet and white stucco ----
+  const SURFACES = ['Floor', 'Walls', 'Ceiling', 'Corridor'];
+  // UVs in metres from each face's direction (the model's own UVs were made for the old bake)
+  function boxUV(geo) {
+    const p = geo.attributes.position, n = geo.attributes.normal, uv = new Float32Array(p.count * 2);
+    for (let i = 0; i < p.count; i++) {
+      const ax = Math.abs(n.getX(i)), ay = Math.abs(n.getY(i)), az = Math.abs(n.getZ(i));
+      const [u, v] = ay >= ax && ay >= az ? [p.getX(i), p.getZ(i)] : ax >= az ? [p.getZ(i), p.getY(i)] : [p.getX(i), p.getY(i)];
+      uv[i * 2] = u; uv[i * 2 + 1] = v;
+    }
+    geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+  }
+  const texLoader = new THREE.TextureLoader(), texCache = {};
+  function scanned(name, metres, opts = {}) { // a material from a photographed texture set
+    const t = (kind, color) => {
+      const tex = texCache[name + kind] ??= texLoader.load(`assets/tex/${name}_${kind}.jpg`, requestRender);
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(1 / metres, 1 / metres);
+      tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+      if (color) tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    };
+    return new THREE.MeshStandardMaterial({ map: t('Diffuse', true), normalMap: t('nor_gl'), roughnessMap: t('Rough'), ...opts });
+  }
+  let looks = null;
+  function surfaceLook(roomId, accent) {
+    looks ??= {
+      hall: { Floor: scanned('marble_01', 3, { envMapIntensity: 0.8 }), Walls: scanned('beige_wall_001', 3), Ceiling: scanned('white_stucco', 3, { emissive: 0xfff4e6, emissiveIntensity: 0.55 }) },
+      room: { Floor: scanned('herringbone_parquet', 2.2, { envMapIntensity: 0.5 }), Walls: scanned('white_stucco', 2.5), Ceiling: scanned('white_stucco', 3, { emissive: 0xfff4e6, emissiveIntensity: 0.55 }) },
+    };
+    const set = looks[roomId === 'hall' ? 'hall' : 'room'];
+    set.Walls.color.set(0xffffff).lerp(new THREE.Color(accent), roomId === 'hall' ? 0 : 0.12); // each room lightly painted in its colour
+    return { ...set, Corridor: set.Walls }; // one mesh with walls and floor: plaster reads right through the doorway
+  }
+
+  // Museum lighting: a warm pool of light on the wall around every picture, as from a ceiling spot
+  let poolTex = null;
+  function lightPool() {
+    poolTex ??= textTexture(256, 256, (ctx, w, h) => {
+      const gr = ctx.createRadialGradient(w / 2, h * 0.42, 0, w / 2, h * 0.42, w / 2);
+      gr.addColorStop(0, 'rgba(255,226,180,0.55)'); gr.addColorStop(0.55, 'rgba(255,220,170,0.2)'); gr.addColorStop(1, 'rgba(255,220,170,0)');
+      ctx.clearRect(0, 0, w, h); ctx.fillStyle = gr; ctx.fillRect(0, 0, w, h);
+    });
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 3.4), new THREE.MeshBasicMaterial({ map: poolTex, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
+    m.position.z = 0.004;
+    return m;
+  }
+
   function buildGallery(roomId, stops, look, accent) {
     const r = room;
-    // Room colour: walls lightly painted, like the rooms of a real museum
     loadGallery().then((g) => {
       if (room !== r) return;
-      g.getObjectByName('Walls').material.color.set(0xffffff).lerp(new THREE.Color(accent), 0.22);
+      const mats = surfaceLook(roomId, accent);
+      g.traverse((o) => { if (o.isMesh && mats[o.name]) o.material = mats[o.name]; });
       walkable = [g.getObjectByName('Floor')];
       r.add(g);
       requestRender();
@@ -143,16 +234,32 @@ export function createMuseum3D(canvas, onPick) {
     });
     r.add(new THREE.HemisphereLight(0xfff4e0, 0x3a2a1c, 0.8)); // frames are real 3D: a little light for them
     r.add(roomTitle(accent));
+    let wall = 0;
     stops.forEach((s, i) => {
-      const bay = slot(i);
-      const item = s.kind === 'exhibit' ? framedPicture(s.exhibit) : framedDoor(s, accent);
-      item.position.copy(bay.pos);
-      item.rotation.y = bay.rotY;
+      let item, view;
+      if (s.kind === 'room') {
+        // Hall: each room hangs on the side walls like a big picture, mid-hall so all four show from the entrance
+        const bay = slot(4 + wall++);
+        item = roomTable(s); item.position.set(bay.pos.x, 0, bay.pos.z); item.rotation.y = bay.rotY; view = bay.view;
+      } else if (s.kind === 'door') {
+        const far = s.next;
+        item = far ? exitDoor(accent) : backDoor();
+        const x = far ? 10.95 : -10.97;
+        item.position.set(x, 0, 0); item.rotation.y = far ? -Math.PI / 2 : Math.PI / 2;
+        view = { pos: new THREE.Vector3(far ? 6.3 : -6.3, 1.6, 0), look: new THREE.Vector3(x, 1.75, 0) };
+        doors.push({ x: far ? 10.25 : -10.3, i });
+      } else {
+        const bay = slot(wall++);
+        item = s.kind === 'exhibit' ? framedPicture(s.exhibit) : framedDoor(s, accent);
+        item.position.copy(bay.pos); item.rotation.y = bay.rotY; view = bay.view;
+      }
       item.traverse((o) => { if (o.isMesh) { o.userData.i = i; picks.push(o); } });
+      if (s.kind !== 'door') { const pool = lightPool(); pool.position.y = s.kind === 'room' ? 1.95 : 0.25; item.add(pool); } // added after picks: the glow is not clickable
       r.add(item);
-      views.push(bay.view);
+      views.push(view);
     });
-    jump({ pos: new THREE.Vector3(-10, 1.65, 0), look: new THREE.Vector3(0, 1.5, 0) }); // from the entrance, the whole room
+    jump({ pos: new THREE.Vector3(-9.6, 1.65, 0), look: new THREE.Vector3(0, 1.5, 0) }); // from the entrance, the whole room
+    doorUsed = false;
   }
 
   // Stops alternate left and right as the visitor walks in; 11th and 12th go beside the far doorway.
@@ -178,6 +285,7 @@ export function createMuseum3D(canvas, onPick) {
     const paint = () => { draw(c.getContext('2d'), w, h); tex.needsUpdate = true; requestRender(); };
     paint();
     document.fonts?.ready.then(paint);
+    tex.userData.paint = paint; // to redraw later (an image finished loading)
     return tex;
   }
   function wrap(ctx, text, maxW) {
@@ -266,6 +374,92 @@ export function createMuseum3D(canvas, onPick) {
     pic.position.z = 0.015;
     g.add(pic);
     return g;
+  }
+
+  // A bouncing arrow (like in a game) that says "go here"
+  function arrow(color = 0xf2b544) {
+    const m = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.34, 24), new THREE.MeshBasicMaterial({ color, toneMapped: false }));
+    m.rotation.z = Math.PI; // point down
+    const y = () => m.userData.y;
+    if (!reduceMotion.matches) loops.push((t) => { m.position.y = y() + Math.sin(t * 4) * 0.09; m.rotation.y = t * 1.5; });
+    return m;
+  }
+
+  // Hall picture of a room: its photo, its number and years, and a lock until the room is open
+  function roomTable(s) {
+    const g = new THREE.Group();
+    const W = 1.7, H = 1.28;
+    const board = new THREE.Group(); board.position.y = 1.1 + H / 2;
+    frame(board, W, H);
+    const img = new Image();
+    const tex = textTexture(1024, 770, (ctx, w, h) => {
+      ctx.fillStyle = '#1d232c'; ctx.fillRect(0, 0, w, h);
+      if (img.complete && img.naturalWidth) { // cover-crop, like a profile photo
+        const k = Math.max(w / img.naturalWidth, (h - 190) / img.naturalHeight), iw = img.naturalWidth * k, ih = img.naturalHeight * k;
+        ctx.drawImage(img, (w - iw) / 2, (h - 190 - ih) / 2, iw, ih);
+      }
+      if (s.locked) { ctx.fillStyle = 'rgba(10,12,16,.62)'; ctx.fillRect(0, 0, w, h - 190); }
+      ctx.fillStyle = '#12161c'; ctx.fillRect(0, h - 190, w, 190);
+      ctx.fillStyle = '#f5f1e8'; ctx.textAlign = 'center';
+      ctx.font = `600 72px ${DISPLAY}`; ctx.fillText(s.short || s.label, w / 2, h - 110);
+      ctx.font = `700 52px ${BODY}`; ctx.fillStyle = s.locked ? '#9aa4b0' : '#f2b544';
+      ctx.fillText(s.locked ? `${s.sub} · fermée` : s.seen ? `${s.sub} · visitée` : s.sub, w / 2, h - 40);
+      if (s.locked) { // padlock
+        const cx = w / 2, cy = (h - 190) / 2 + 40;
+        ctx.strokeStyle = '#f5f1e8'; ctx.lineWidth = 26; ctx.beginPath(); ctx.arc(cx, cy - 70, 70, Math.PI, 0); ctx.stroke();
+        ctx.fillStyle = '#f5f1e8'; ctx.fillRect(cx - 115, cy - 70, 230, 170);
+        ctx.fillStyle = '#12161c'; ctx.beginPath(); ctx.arc(cx, cy, 22, 0, Math.PI * 2); ctx.fill(); ctx.fillRect(cx - 9, cy, 18, 55);
+      }
+    });
+    if (s.image) { img.onload = () => tex.userData.paint(); img.src = s.image; }
+    const pic = new THREE.Mesh(new THREE.PlaneGeometry(W - 0.16, H - 0.16), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false }));
+    pic.position.z = 0.015; board.add(pic);
+    g.add(board);
+    if (s.current) { const a = arrow(); a.userData.y = 1.1 + H + 0.4; a.position.y = a.userData.y; g.add(a); }
+    return g;
+  }
+
+  // Far doorway: a glowing frame in the room colour, an arrow above, "next room" written on the floor
+  function exitDoor(accent) {
+    const g = new THREE.Group();
+    const glow = new THREE.MeshBasicMaterial({ color: accent, toneMapped: false, transparent: true });
+    for (const [w, h, x, y] of [[2.7, 0.16, 0, 3.25], [0.16, 3.25, -1.27, 1.62], [0.16, 3.25, 1.27, 1.62]]) {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.06), glow); m.position.set(x, y, 0.04); g.add(m);
+    }
+    if (!reduceMotion.matches) loops.push((t) => { glow.opacity = 0.65 + Math.sin(t * 3) * 0.35; });
+    // glowing veil in the opening; clicking it goes through
+    const hit = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 3.2), new THREE.MeshBasicMaterial({ color: accent, transparent: true, opacity: 0.22, depthWrite: false, toneMapped: false }));
+    hit.position.set(0, 1.6, 0.05); g.add(hit);
+    const a = arrow(accent); a.userData.y = 2.75; a.position.set(0, 2.75, 0.3); g.add(a);
+    return g;
+  }
+
+  // Door back to the hall, on the wall behind the visitor
+  function backDoor() {
+    const g = new THREE.Group();
+    const wood = new THREE.MeshStandardMaterial({ color: 0x5a3a22, roughness: 0.6 });
+    const leaf = new THREE.Mesh(new THREE.BoxGeometry(1.6, 2.6, 0.06), wood); leaf.position.set(0, 1.3, 0.03); g.add(leaf);
+    for (const [w, h, x, y] of [[1.9, 0.12, 0, 2.66], [0.12, 2.66, -0.88, 1.33], [0.12, 2.66, 0.88, 1.33]]) {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.1), FRAME); m.position.set(x, y, 0.05); g.add(m);
+    }
+    const knob = new THREE.Mesh(new THREE.SphereGeometry(0.05, 16, 12), new THREE.MeshStandardMaterial({ color: 0xd4af37, metalness: 1, roughness: 0.3 }));
+    knob.position.set(0.6, 1.2, 0.1); g.add(knob);
+    const tex = textTexture(800, 200, (ctx, w, h) => {
+      ctx.fillStyle = '#12161c'; ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = '#f5f1e8'; ctx.textAlign = 'center'; ctx.font = `600 88px ${DISPLAY}`; ctx.fillText('← Hall', w / 2, 130);
+    });
+    const sign = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 0.25), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false }));
+    sign.position.set(0, 2.95, 0.03); g.add(sign);
+    return g;
+  }
+
+  // Walking up to a door goes through it (once per room)
+  let doorUsed = false;
+  function doorCheck() {
+    if (doorUsed || tween || !doors.length) return;
+    const p = camera.position;
+    const d = doors.find((x) => Math.abs(p.z) < 1.2 && (x.x > 0 ? p.x >= x.x : p.x <= x.x));
+    if (d) { doorUsed = true; held.clear(); pick(d.i); }
   }
 
   // Room name above the far doorway
@@ -397,7 +591,7 @@ export function createMuseum3D(canvas, onPick) {
     return g;
   }
 
-  function jump(v) { camera.position.copy(v.pos); lookAt.copy(v.look); }
+  function jump(v) { tween = null; camera.position.copy(v.pos); lookAt.copy(v.look); } // also stops a glide still going from the last room
 
   function goTo(i) { if (views[i]) goView(views[i]); }
   function goView(v) {
@@ -419,10 +613,31 @@ export function createMuseum3D(canvas, onPick) {
     ray.setFromCamera(ndc, camera);
     return ray.intersectObjects(objs)[0];
   }
+  // ---- Mouse look on a computer, like a game: click the room to aim with the mouse, Escape lets go ----
+  const aiming = () => document.pointerLockElement === canvas;
+  const centre = new THREE.Vector2(0, 0);
+  function pick(i) { if (aiming()) document.exitPointerLock(); onPick(i); } // a card or the quiz needs the mouse back
+  function aimBy(dx, dy) {
+    tween = null;
+    const dir = lookAt.clone().sub(camera.position);
+    const yaw = Math.atan2(dir.x, dir.z) - dx;
+    const pitch = THREE.MathUtils.clamp(Math.atan2(dir.y, Math.hypot(dir.x, dir.z)) - dy, -0.6, 0.6);
+    lookAt.copy(camera.position).add(new THREE.Vector3(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch)).multiplyScalar(4));
+    ray.setFromCamera(centre, camera);
+    document.body.classList.toggle('aim-on', !!ray.intersectObjects(picks)[0]); // crosshair lights up on something to open
+    requestRender();
+  }
+  document.addEventListener('pointerlockchange', () => {
+    document.body.classList.toggle('aim', aiming());
+    if (!aiming()) document.body.classList.remove('aim-on');
+    marker.visible = false; requestRender();
+  });
+
   let drag = null;
   canvas.addEventListener('pointerdown', (ev) => { drag = { x: ev.clientX, y: ev.clientY, moved: 0 }; });
   addEventListener('pointerup', () => { setTimeout(() => (drag = null)); });
   canvas.addEventListener('pointermove', (ev) => {
+    if (aiming()) return aimBy(ev.movementX * 0.0022, ev.movementY * 0.0022);
     if (drag && walkable.length) {
       const dx = ev.clientX - drag.x, dy = ev.clientY - drag.y;
       drag.moved += Math.abs(dx) + Math.abs(dy);
@@ -446,15 +661,62 @@ export function createMuseum3D(canvas, onPick) {
   });
   canvas.addEventListener('pointerleave', () => { if (marker.visible) { marker.visible = false; requestRender(); } });
   canvas.addEventListener('click', (ev) => {
+    if (aiming()) { // click = open what the crosshair points at
+      ray.setFromCamera(centre, camera);
+      const hit = ray.intersectObjects(picks)[0];
+      if (hit) pick(hit.object.userData.i);
+      return;
+    }
     if (drag?.moved > 4) return;
-    const hit = cast(ev, picks);
-    if (hit) return onPick(hit.object.userData.i);
+    if (ev.pointerType === 'mouse' && walkable.length && canvas.requestPointerLock && !lockRefused) {
+      // Some embedded browsers refuse pointer lock: then the mouse simply clicks, like a touch
+      Promise.resolve(canvas.requestPointerLock()).catch(() => { lockRefused = true; tap(ev); });
+      return;
+    }
+    tap(ev);
+  });
+  let lockRefused = false;
+  function tap(ev) {
+    const hit = cast(ev, picks); // tap a picture to open it, tap the floor to walk there
+    if (hit) return pick(hit.object.userData.i);
     const floor = walkable.length && cast(ev, walkable);
     if (!floor) return;
     const to = new THREE.Vector3(THREE.MathUtils.clamp(floor.point.x, -10.4, 10.4), 1.6, THREE.MathUtils.clamp(floor.point.z, -3.3, 3.3));
     const look = lookAt.clone().add(to).sub(camera.position); // keep looking the same way
     goView({ pos: to, look });
+  }
+
+  // ---- Keyboard walk in the gallery (by key position: W A S D on QWERTY = Z Q S D on AZERTY) ----
+  // W/S: forward and back, A/D: step sideways, Q/E: turn (AZERTY: Z S, Q D, A E). Arrows stay with the DOM list.
+  const held = new Set();
+  let lastStep = 0;
+  const WALK = { KeyW: 1, KeyS: -1 }, SIDE = { KeyD: 1, KeyA: -1 }, TURN = { KeyQ: 1, KeyE: -1 };
+  function walkStep(now) {
+    const dt = lastStep ? Math.min(0.05, (now - lastStep) / 1000) : 0;
+    lastStep = now;
+    tween = null;
+    const dir = lookAt.clone().sub(camera.position);
+    let move = 0, side = 0, turn = 0;
+    for (const k of held) { move += WALK[k] || 0; side += SIDE[k] || 0; turn += TURN[k] || 0; }
+    if (turn) dir.applyAxisAngle(new THREE.Vector3(0, 1, 0), turn * 1.6 * dt);
+    const flat = new THREE.Vector3(dir.x, 0, dir.z).normalize();
+    const step = new THREE.Vector3(flat.x * move - flat.z * side, 0, flat.z * move + flat.x * side);
+    if (step.lengthSq() > 1) step.normalize(); // diagonals no faster
+    camera.position.addScaledVector(step, 2.2 * dt);
+    camera.position.x = THREE.MathUtils.clamp(camera.position.x, -10.4, 10.4);
+    camera.position.z = THREE.MathUtils.clamp(camera.position.z, -3.3, 3.3);
+    lookAt.copy(camera.position).add(dir);
+    requestRender();
+  }
+  addEventListener('keydown', (ev) => {
+    if (!walkable.length || !(ev.code in WALK || ev.code in SIDE || ev.code in TURN) || ev.ctrlKey || ev.metaKey || ev.altKey) return;
+    if (ev.target.closest?.('input, textarea, select, [contenteditable], dialog') || document.querySelector('dialog[open]')) return;
+    ev.preventDefault();
+    held.add(ev.code);
+    requestRender();
   });
+  addEventListener('keyup', (ev) => held.delete(ev.code));
+  addEventListener('blur', () => held.clear());
 
   return { showRoom, goTo, restore };
 }
