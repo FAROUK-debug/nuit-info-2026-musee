@@ -49,8 +49,9 @@
       </div>
     </form>
 
-    <section id="resultat" class="resultat" aria-live="polite" aria-label="Résultat" data-i18n-aria="resultTitle">
-      <p id="status" class="status"></p>
+    <section id="resultat" class="resultat" aria-label="Résultat" data-i18n-aria="resultTitle">
+      <!-- the only live region: one short sentence, not the whole result card -->
+      <p id="status" class="status" role="status" aria-live="polite" aria-atomic="true"></p>
       <div id="score-wrap" hidden>
       <h2 id="resultat-titre" tabindex="-1" data-i18n="resultTitle">Résultat</h2>
       <div class="score-card" id="score-card">
